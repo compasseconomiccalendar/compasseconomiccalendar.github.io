@@ -12,271 +12,16 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 X-WR-TIMEZONE:UTC
 BEGIN:VEVENT
-SUMMARY:Treasury Auction: 13-Week Bill
-DTSTART:20261130T163000Z
-DTEND:20261130T170000Z
-DTSTAMP:20261129T210137Z
-UID:treasury-auction-912797WD5-2026-11-30@compasseconomiccalendar.github.i
- o
-CATEGORIES:treasury_auction,impact-low
-DESCRIPTION:Competitive bidding for the 13-Week Bill closes at 11:30 ET. A
-  weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
- y pressures index futures.\n\nMarket impact: LOW\nScheduled: 11:30 ET on 2
- 026-11-30\nSecurity: 13-Week Bill\nCUSIP: 912797WD5\n\nVerify: https://www
- .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
- nal and educational purposes only. Not investment advice. Times are subjec
- t to change\; verify against official sources before trading.
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
-END:VEVENT
-BEGIN:VEVENT
 SUMMARY:Treasury Auction: 26-Week Bill
-DTSTART:20261130T163000Z
-DTEND:20261130T170000Z
-DTSTAMP:20261129T210137Z
-UID:treasury-auction-912797XF9-2026-11-30@compasseconomiccalendar.github.i
+DTSTART:20261207T163000Z
+DTEND:20261207T170000Z
+DTSTAMP:20261206T205924Z
+UID:treasury-auction-912797VF1-2026-12-07@compasseconomiccalendar.github.i
  o
 CATEGORIES:treasury_auction,impact-low
 DESCRIPTION:Competitive bidding for the 26-Week Bill closes at 11:30 ET. A
   weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
  y pressures index futures.\n\nMarket impact: LOW\nScheduled: 11:30 ET on 2
- 026-11-30\nSecurity: 26-Week Bill\nCUSIP: 912797XF9\n\nVerify: https://www
- .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
- nal and educational purposes only. Not investment advice. Times are subjec
- t to change\; verify against official sources before trading.
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:Vice Chair for Supervision Bowman testifies: Hearing on Oversight 
- of Prudential Regulators
-DTSTART:20261201T150000Z
-DTEND:20261201T153000Z
-DTSTAMP:20261129T210137Z
-UID:fed-testimony-bowman-2026-12-01-1000@compasseconomiccalendar.github.io
-CATEGORIES:fomc_testimony,impact-medium
-DESCRIPTION:Testimony - Vice Chair for Supervision Michelle W. Bowman. Bef
- ore the U.S. House Financial Services Committee. Congressional testimony f
- rom a Board member\; questions often stray onto rates and the outlook.\n\n
- Market impact: MEDIUM\nScheduled: 10:00 ET on 2026-12-01\n\nVerify: https:
- //www.federalreserve.gov/newsevents/calendar.htm\n\nFor informational and 
- educational purposes only. Not investment advice. Times are subject to cha
- nge\; verify against official sources before trading.
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-URL:https://www.federalreserve.gov/newsevents/calendar.htm
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:JOLTS Job Openings
-DTSTART:20261201T150000Z
-DTEND:20261201T153000Z
-DTSTAMP:20261129T210137Z
-UID:fred-jolts-2026-12-01@compasseconomiccalendar.github.io
-CATEGORIES:macro_release_jolts,impact-medium
-DESCRIPTION:BLS survey of job openings\, hires and quits\, released at 10:
- 00am ET -- note the later time than most BLS releases. The openings-to-une
- mployed ratio is a labour-market tightness gauge the Fed cites.\n\nMarket 
- impact: MEDIUM\nScheduled: 10:00 ET on 2026-12-01\n\nVerify: https://fred.
- stlouisfed.org/releases/192\nPrimary source: https://www.bls.gov/schedule/
- news_release/jolts.htm\n\nThis product uses the FRED® API but is not endo
- rsed or certified by the Federal Reserve Bank of St. Louis.\n\nFor informa
- tional and educational purposes only. Not investment advice. Times are sub
- ject to change\; verify against official sources before trading.
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-URL:https://fred.stlouisfed.org/releases/192
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:ISM Manufacturing PMI (estimated)
-DTSTART:20261201T150000Z
-DTEND:20261201T153000Z
-DTSTAMP:20261129T210137Z
-UID:ism-manufacturing-pmi-2026-12-01@compasseconomiccalendar.github.io
-CATEGORIES:ism_manufacturing_pmi,impact-high
-DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
- ed on the first business day of the month at 10:00am ET. A sub-50 print re
- ads as contraction. Date is estimated from ISM's usual pattern -- confirm 
- against ism.ws before trading it.\n\nMarket impact: HIGH\nScheduled: 10:00
-  ET on 2026-12-01\n\nVerify: https://www.ismworld.org/supply-management-ne
- ws-and-reports/reports/ism-report-on-business/\n\nFor informational and ed
- ucational purposes only. Not investment advice. Times are subject to chang
- e\; verify against official sources before trading.
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-URL:https://www.ismworld.org/supply-management-news-and-reports/reports/is
- m-report-on-business/
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:Treasury Auction: 6-Week Bill
-DTSTART:20261201T163000Z
-DTEND:20261201T170000Z
-DTSTAMP:20261129T210137Z
-UID:treasury-auction-912797VT1-2026-12-01@compasseconomiccalendar.github.i
- o
-CATEGORIES:treasury_auction,impact-low
-DESCRIPTION:Competitive bidding for the 6-Week Bill closes at 11:30 ET. A 
- weak auction (low bid-to-cover\, high tail) pushes yields up and typically
-  pressures index futures.\n\nMarket impact: LOW\nScheduled: 11:30 ET on 20
- 26-12-01\nSecurity: 6-Week Bill\nCUSIP: 912797VT1\n\nVerify: https://www.t
- reasurydirect.gov/auctions/announcements-data-results/\n\nFor informationa
- l and educational purposes only. Not investment advice. Times are subject 
- to change\; verify against official sources before trading.
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:Treasury Auction: 17-Week Bill
-DTSTART:20261202T180000Z
-DTEND:20261202T183000Z
-DTSTAMP:20261129T210137Z
-UID:treasury-auction-912797XQ5-2026-12-02@compasseconomiccalendar.github.i
- o
-CATEGORIES:treasury_auction,impact-low
-DESCRIPTION:Competitive bidding for the 17-Week Bill closes at 13:00 ET. A
-  weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
- y pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 2
- 026-12-02\nSecurity: 17-Week Bill\nCUSIP: 912797XQ5\n\nVerify: https://www
- .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
- nal and educational purposes only. Not investment advice. Times are subjec
- t to change\; verify against official sources before trading.
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:Initial Jobless Claims
-DTSTART:20261203T133000Z
-DTEND:20261203T140000Z
-DTSTAMP:20261129T210137Z
-UID:fred-jobless-claims-2026-12-03@compasseconomiccalendar.github.io
-CATEGORIES:macro_release_jobless_claims,impact-medium
-DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
- very Thursday at 8:30am ET. The highest-frequency read on the labour marke
- t\; the four-week average is what traders watch for a trend.\n\nMarket imp
- act: MEDIUM\nScheduled: 08:30 ET on 2026-12-03\n\nVerify: https://fred.stl
- ouisfed.org/releases/180\nPrimary source: https://www.dol.gov/ui/data.pdf\
- n\nThis product uses the FRED® API but is not endorsed or certified by th
- e Federal Reserve Bank of St. Louis.\n\nFor informational and educational 
- purposes only. Not investment advice. Times are subject to change\; verify
-  against official sources before trading.
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-URL:https://fred.stlouisfed.org/releases/180
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:Factory Orders (M3)
-DTSTART:20261203T150000Z
-DTEND:20261203T153000Z
-DTSTAMP:20261129T210137Z
-UID:fred-factory-orders-2026-12-03@compasseconomiccalendar.github.io
-CATEGORIES:macro_release_factory_orders,impact-medium
-DESCRIPTION:Census Bureau M3 survey: shipments\, inventories and new order
- s for manufactured goods\, released at 10:00am ET. Core capital goods orde
- rs are read as a proxy for business investment intentions. The advance dur
- able goods report precedes this by a few days.\n\nMarket impact: MEDIUM\nS
- cheduled: 10:00 ET on 2026-12-03\n\nVerify: https://fred.stlouisfed.org/re
- leases/95\nPrimary source: https://www.census.gov/manufacturing/m3/index.h
- tml\n\nThis product uses the FRED® API but is not endorsed or certified b
- y the Federal Reserve Bank of St. Louis.\n\nFor informational and educatio
- nal purposes only. Not investment advice. Times are subject to change\; ve
- rify against official sources before trading.
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-URL:https://fred.stlouisfed.org/releases/95
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:ISM Services PMI (estimated)
-DTSTART:20261203T150000Z
-DTEND:20261203T153000Z
-DTSTAMP:20261129T210137Z
-UID:ism-services-pmi-2026-12-03@compasseconomiccalendar.github.io
-CATEGORIES:ism_services_pmi,impact-high
-DESCRIPTION:Purchasing managers' index for services\, normally released on
-  the third business day of the month at 10:00am ET. Services are the bulk 
- of the US economy\, so this often outweighs the manufacturing print. Date 
- is estimated -- confirm against ism.ws before trading it.\n\nMarket impact
- : HIGH\nScheduled: 10:00 ET on 2026-12-03\n\nVerify: https://www.ismworld.
- org/supply-management-news-and-reports/reports/ism-report-on-business/\n\n
- For informational and educational purposes only. Not investment advice. Ti
- mes are subject to change\; verify against official sources before trading
- .
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-URL:https://www.ismworld.org/supply-management-news-and-reports/reports/is
- m-report-on-business/
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:Treasury Auction: 4-Week Bill
-DTSTART:20261203T180000Z
-DTEND:20261203T183000Z
-DTSTAMP:20261129T210137Z
-UID:treasury-auction-912797WN3-2026-12-03@compasseconomiccalendar.github.i
- o
-CATEGORIES:treasury_auction,impact-low
-DESCRIPTION:Competitive bidding for the 4-Week Bill closes at 13:00 ET. A 
- weak auction (low bid-to-cover\, high tail) pushes yields up and typically
-  pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 20
- 26-12-03\nSecurity: 4-Week Bill\nCUSIP: 912797WN3\n\nVerify: https://www.t
- reasurydirect.gov/auctions/announcements-data-results/\n\nFor informationa
- l and educational purposes only. Not investment advice. Times are subject 
- to change\; verify against official sources before trading.
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:Treasury Auction: 8-Week Bill
-DTSTART:20261203T180000Z
-DTEND:20261203T183000Z
-DTSTAMP:20261129T210137Z
-UID:treasury-auction-912797WS2-2026-12-03@compasseconomiccalendar.github.i
- o
-CATEGORIES:treasury_auction,impact-low
-DESCRIPTION:Competitive bidding for the 8-Week Bill closes at 13:00 ET. A 
- weak auction (low bid-to-cover\, high tail) pushes yields up and typically
-  pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 20
- 26-12-03\nSecurity: 8-Week Bill\nCUSIP: 912797WS2\n\nVerify: https://www.t
- reasurydirect.gov/auctions/announcements-data-results/\n\nFor informationa
- l and educational purposes only. Not investment advice. Times are subject 
- to change\; verify against official sources before trading.
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:Employment Situation (Nonfarm Payrolls)
-DTSTART:20261204T133000Z
-DTEND:20261204T140000Z
-DTSTAMP:20261129T210137Z
-UID:fred-employment-situation-2026-12-04@compasseconomiccalendar.github.io
-CATEGORIES:macro_release_employment_situation,impact-high
-DESCRIPTION:Monthly jobs report from the BLS: nonfarm payrolls\, unemploym
- ent rate and average hourly earnings. Typically the highest-volatility sch
- eduled release of the month for index futures.\n\nMarket impact: HIGH\nSch
- eduled: 08:30 ET on 2026-12-04\n\nVerify: https://fred.stlouisfed.org/rele
- ases/50\nPrimary source: https://www.bls.gov/schedule/news_release/empsit.
- htm\n\nThis product uses the FRED® API but is not endorsed or certified b
- y the Federal Reserve Bank of St. Louis.\n\nFor informational and educatio
- nal purposes only. Not investment advice. Times are subject to change\; ve
- rify against official sources before trading.
-STATUS:CONFIRMED
-TRANSP:TRANSPARENT
-URL:https://fred.stlouisfed.org/releases/50
-END:VEVENT
-BEGIN:VEVENT
-SUMMARY:Treasury Auction: 26-Week Bill
-DTSTART:20261207T180000Z
-DTEND:20261207T183000Z
-DTSTAMP:20261129T210137Z
-UID:treasury-auction-912797VF1-2026-12-07@compasseconomiccalendar.github.i
- o
-CATEGORIES:treasury_auction,impact-low
-DESCRIPTION:Competitive bidding for the 26-Week Bill closes at 13:00 ET. A
-  weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
- y pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 2
  026-12-07\nSecurity: 26-Week Bill\nCUSIP: 912797VF1\n\nVerify: https://www
  .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
  nal and educational purposes only. Not investment advice. Times are subjec
@@ -287,15 +32,15 @@ URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Treasury Auction: 13-Week Bill
-DTSTART:20261207T180000Z
-DTEND:20261207T183000Z
-DTSTAMP:20261129T210137Z
+DTSTART:20261207T163000Z
+DTEND:20261207T170000Z
+DTSTAMP:20261206T205924Z
 UID:treasury-auction-912797WK9-2026-12-07@compasseconomiccalendar.github.i
  o
 CATEGORIES:treasury_auction,impact-low
-DESCRIPTION:Competitive bidding for the 13-Week Bill closes at 13:00 ET. A
+DESCRIPTION:Competitive bidding for the 13-Week Bill closes at 11:30 ET. A
   weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
- y pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 2
+ y pressures index futures.\n\nMarket impact: LOW\nScheduled: 11:30 ET on 2
  026-12-07\nSecurity: 13-Week Bill\nCUSIP: 912797WK9\n\nVerify: https://www
  .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
  nal and educational purposes only. Not investment advice. Times are subjec
@@ -308,7 +53,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Auction: 3-Year Note
 DTSTART:20261207T180000Z
 DTEND:20261207T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:treasury-auction-91282CSB8-2026-12-07@compasseconomiccalendar.github.i
  o
 CATEGORIES:treasury_auction,impact-medium
@@ -327,7 +72,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-meeting-day1-2026-12-08@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -342,15 +87,15 @@ URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Treasury Auction: 6-Week Bill
-DTSTART:20261208T180000Z
-DTEND:20261208T183000Z
-DTSTAMP:20261129T210137Z
+DTSTART:20261208T163000Z
+DTEND:20261208T170000Z
+DTSTAMP:20261206T205924Z
 UID:treasury-auction-912797TM9-2026-12-08@compasseconomiccalendar.github.i
  o
 CATEGORIES:treasury_auction,impact-low
-DESCRIPTION:Competitive bidding for the 6-Week Bill closes at 13:00 ET. A 
+DESCRIPTION:Competitive bidding for the 6-Week Bill closes at 11:30 ET. A 
  weak auction (low bid-to-cover\, high tail) pushes yields up and typically
-  pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 20
+  pressures index futures.\n\nMarket impact: LOW\nScheduled: 11:30 ET on 20
  26-12-08\nSecurity: 6-Week Bill\nCUSIP: 912797TM9\n\nVerify: https://www.t
  reasurydirect.gov/auctions/announcements-data-results/\n\nFor informationa
  l and educational purposes only. Not investment advice. Times are subject 
@@ -363,7 +108,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Auction: 9-Year 11-Month Note
 DTSTART:20261208T180000Z
 DTEND:20261208T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:treasury-auction-91282CRX1-2026-12-08@compasseconomiccalendar.github.i
  o
 CATEGORIES:treasury_auction,impact-medium
@@ -380,10 +125,29 @@ TRANSP:TRANSPARENT
 URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Treasury Auction: 17-Week Bill
+DTSTART:20261209T180000Z
+DTEND:20261209T183000Z
+DTSTAMP:20261206T205924Z
+UID:treasury-auction-912797XR3-2026-12-09@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 17-Week Bill closes at 13:00 ET. A
+  weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
+ y pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 2
+ 026-12-09\nSecurity: 17-Week Bill\nCUSIP: 912797XR3\n\nVerify: https://www
+ .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
+ nal and educational purposes only. Not investment advice. Times are subjec
+ t to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:FOMC Summary of Economic Projections (Dot Plot)
 DTSTART:20261209T190000Z
 DTEND:20261209T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-sep-2026-12-09@compasseconomiccalendar.github.io
 CATEGORIES:fomc_sep,impact-high
 DESCRIPTION:Quarterly Summary of Economic Projections\, including the dot 
@@ -401,7 +165,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20261209T190000Z
 DTEND:20261209T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-statement-2026-12-09@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -420,7 +184,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20261209T193000Z
 DTEND:20261209T203000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-presser-2026-12-09@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -438,7 +202,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Liquidity Roll (/ES\, /NQ\, /MES\, /MNQ) → Z6 back month
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-liquidity-roll-2026-12@compasseconomiccalendar.github.io
 CATEGORIES:futures_liquidity_roll,impact-medium
 DESCRIPTION:Volume and open interest migrate to the back-month contract ar
@@ -456,7 +220,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20261210T133000Z
 DTEND:20261210T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fred-cpi-2026-12-10@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -475,7 +239,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20261210T133000Z
 DTEND:20261210T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fred-jobless-claims-2026-12-10@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -492,10 +256,48 @@ TRANSP:TRANSPARENT
 URL:https://fred.stlouisfed.org/releases/180
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Treasury Auction: 4-Week Bill
+DTSTART:20261210T180000Z
+DTEND:20261210T183000Z
+DTSTAMP:20261206T205924Z
+UID:treasury-auction-912797WP8-2026-12-10@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 4-Week Bill closes at 13:00 ET. A 
+ weak auction (low bid-to-cover\, high tail) pushes yields up and typically
+  pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 20
+ 26-12-10\nSecurity: 4-Week Bill\nCUSIP: 912797WP8\n\nVerify: https://www.t
+ reasurydirect.gov/auctions/announcements-data-results/\n\nFor informationa
+ l and educational purposes only. Not investment advice. Times are subject 
+ to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 8-Week Bill
+DTSTART:20261210T180000Z
+DTEND:20261210T183000Z
+DTSTAMP:20261206T205924Z
+UID:treasury-auction-912797WY9-2026-12-10@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 8-Week Bill closes at 13:00 ET. A 
+ weak auction (low bid-to-cover\, high tail) pushes yields up and typically
+  pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 20
+ 26-12-10\nSecurity: 8-Week Bill\nCUSIP: 912797WY9\n\nVerify: https://www.t
+ reasurydirect.gov/auctions/announcements-data-results/\n\nFor informationa
+ l and educational purposes only. Not investment advice. Times are subject 
+ to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Treasury Auction: 29-Year 11-Month Bond
 DTSTART:20261210T180000Z
 DTEND:20261210T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:treasury-auction-912810UY2-2026-12-10@compasseconomiccalendar.github.i
  o
 CATEGORIES:treasury_auction,impact-high
@@ -515,7 +317,7 @@ BEGIN:VEVENT
 SUMMARY:CME Official Roll Date (/ES\, /NQ\, /MES\, /MNQ)
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-official-roll-2026-12@compasseconomiccalendar.github.io
 CATEGORIES:futures_official_roll,impact-low
 DESCRIPTION:CME's stated roll date for equity index products: the Monday p
@@ -530,10 +332,48 @@ TRANSP:TRANSPARENT
 URL:https://www.cmegroup.com/trading/equity-index/rolldates.html
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Treasury Auction: 13-Week Bill
+DTSTART:20261214T180000Z
+DTEND:20261214T183000Z
+DTSTAMP:20261206T205924Z
+UID:treasury-auction-912797UD7-2026-12-14@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 13-Week Bill closes at 13:00 ET. A
+  weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
+ y pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 2
+ 026-12-14\nSecurity: 13-Week Bill\nCUSIP: 912797UD7\n\nVerify: https://www
+ .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
+ nal and educational purposes only. Not investment advice. Times are subjec
+ t to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 26-Week Bill
+DTSTART:20261214T180000Z
+DTEND:20261214T183000Z
+DTSTAMP:20261206T205924Z
+UID:treasury-auction-912797XM4-2026-12-14@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 26-Week Bill closes at 13:00 ET. A
+  weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
+ y pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 2
+ 026-12-14\nSecurity: 26-Week Bill\nCUSIP: 912797XM4\n\nVerify: https://www
+ .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
+ nal and educational purposes only. Not investment advice. Times are subjec
+ t to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Producer Price Index (PPI)
 DTSTART:20261215T133000Z
 DTEND:20261215T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fred-ppi-2026-12-15@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_ppi,impact-medium
 DESCRIPTION:Wholesale/producer inflation from the BLS. Watched as a lead-i
@@ -549,10 +389,29 @@ TRANSP:TRANSPARENT
 URL:https://fred.stlouisfed.org/releases/46
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Treasury Auction: 6-Week Bill
+DTSTART:20261215T180000Z
+DTEND:20261215T183000Z
+DTSTAMP:20261206T205924Z
+UID:treasury-auction-912797VU8-2026-12-15@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 6-Week Bill closes at 13:00 ET. A 
+ weak auction (low bid-to-cover\, high tail) pushes yields up and typically
+  pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 20
+ 26-12-15\nSecurity: 6-Week Bill\nCUSIP: 912797VU8\n\nVerify: https://www.t
+ reasurydirect.gov/auctions/announcements-data-results/\n\nFor informationa
+ l and educational purposes only. Not investment advice. Times are subject 
+ to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Retail Sales (Advance)
 DTSTART:20261216T133000Z
 DTEND:20261216T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fred-retail-sales-2026-12-16@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_retail_sales,impact-high
 DESCRIPTION:Census Bureau advance estimate of monthly retail and food serv
@@ -572,7 +431,7 @@ BEGIN:VEVENT
 SUMMARY:Industrial Production & Capacity Utilization
 DTSTART:20261216T141500Z
 DTEND:20261216T144500Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fed-industrial-production-2026-12-16@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_industrial_production,impact-medium
 DESCRIPTION:Monthly output of factories\, mines and utilities\, and how mu
@@ -590,7 +449,7 @@ BEGIN:VEVENT
 SUMMARY:Housing Starts & Building Permits
 DTSTART:20261217T133000Z
 DTEND:20261217T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fred-housing-starts-2026-12-17@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_housing_starts,impact-medium
 DESCRIPTION:Census report on new homes started and permits issued. The mos
@@ -609,7 +468,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20261217T133000Z
 DTEND:20261217T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fred-jobless-claims-2026-12-17@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -629,7 +488,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Expiration (/ES\, /NQ\, /MES\, /MNQ) — Z6
 DTSTART:20261218T143000Z
 DTEND:20261218T150000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-expiration-2026-12@compasseconomiccalendar.github.io
 CATEGORIES:futures_expiration,impact-medium
 DESCRIPTION:Front-month contract expires\, settling to the Special Opening
@@ -646,7 +505,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20261218T210000Z
 DTEND:20261218T213000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:quad-witching-2026-12@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -664,7 +523,7 @@ BEGIN:VEVENT
 SUMMARY:GDP (Third Estimate)
 DTSTART:20261223T133000Z
 DTEND:20261223T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fred-gdp-2026-12-23@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-low
 DESCRIPTION:Third estimate of quarterly GDP. The quarter is three months s
@@ -683,7 +542,7 @@ BEGIN:VEVENT
 SUMMARY:Housing Starts & Building Permits
 DTSTART:20261223T133000Z
 DTEND:20261223T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fred-housing-starts-2026-12-23@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_housing_starts,impact-medium
 DESCRIPTION:Census report on new homes started and permits issued. The mos
@@ -702,7 +561,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20261223T133000Z
 DTEND:20261223T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fred-pce-2026-12-23@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -721,7 +580,7 @@ BEGIN:VEVENT
 SUMMARY:Factory Orders (M3)
 DTSTART:20261223T150000Z
 DTEND:20261223T153000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fred-factory-orders-2026-12-23@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_factory_orders,impact-medium
 DESCRIPTION:Census Bureau M3 survey: shipments\, inventories and new order
@@ -742,7 +601,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20261224T133000Z
 DTEND:20261224T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fred-jobless-claims-2026-12-24@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -762,7 +621,7 @@ BEGIN:VEVENT
 SUMMARY:Early Close (1:00pm ET) — Christmas Eve
 DTSTART:20261224T180000Z
 DTEND:20261224T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:market-early-close-2026-12-24@compasseconomiccalendar.github.io
 CATEGORIES:market_early_close,impact-low
 DESCRIPTION:US equity markets close at 1:00pm ET for Christmas Eve. Volume
@@ -779,7 +638,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Christmas Day
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:market-holiday-2026-12-25@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Christmas Day. CME equity ind
@@ -796,7 +655,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Dec 9 meeting)
 DTSTART:20261230T190000Z
 DTEND:20261230T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-minutes-2026-12-09@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended December 9\, released a
@@ -816,7 +675,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20261231T133000Z
 DTEND:20261231T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fred-jobless-claims-2026-12-31@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -836,7 +695,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — New Year's Day
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:market-holiday-2027-01-01@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for New Year's Day. CME equity in
@@ -853,7 +712,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270104T150000Z
 DTEND:20270104T153000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-manufacturing-pmi-2027-01-04@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -873,7 +732,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270106T150000Z
 DTEND:20270106T153000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-services-pmi-2027-01-06@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -894,7 +753,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20270115T210000Z
 DTEND:20270115T213000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:monthly-opex-2027-01@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -911,7 +770,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Martin Luther King Jr. Day
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:market-holiday-2027-01-18@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Martin Luther King Jr. Day. C
@@ -928,7 +787,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-meeting-day1-2027-01-26@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -945,7 +804,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270127T190000Z
 DTEND:20270127T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-statement-2027-01-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -963,7 +822,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270127T193000Z
 DTEND:20270127T203000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-presser-2027-01-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -981,7 +840,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270201T150000Z
 DTEND:20270201T153000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-manufacturing-pmi-2027-02-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -1001,7 +860,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Quarterly Refunding Announcement
 DTSTART:20270203T133000Z
 DTEND:20270203T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:treasury-refunding-2027-02-03@compasseconomiccalendar.github.io
 CATEGORIES:treasury_quarterly_refunding,impact-high
 DESCRIPTION:Treasury announces the size and composition of the coming quar
@@ -1020,7 +879,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270203T150000Z
 DTEND:20270203T153000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-services-pmi-2027-02-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1041,7 +900,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Presidents' Day
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:market-holiday-2027-02-15@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Presidents' Day. CME equity i
@@ -1058,7 +917,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Jan 27 meeting)
 DTSTART:20270217T190000Z
 DTEND:20270217T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-minutes-2027-01-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended January 27\, released a
@@ -1078,7 +937,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20270219T210000Z
 DTEND:20270219T213000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:monthly-opex-2027-02@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -1095,7 +954,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270301T150000Z
 DTEND:20270301T153000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-manufacturing-pmi-2027-03-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -1115,7 +974,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270303T150000Z
 DTEND:20270303T153000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-services-pmi-2027-03-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1136,7 +995,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Liquidity Roll (/ES\, /NQ\, /MES\, /MNQ) → H7 back month
 DTSTART;VALUE=DATE:20270311
 DTEND;VALUE=DATE:20270312
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-liquidity-roll-2027-03@compasseconomiccalendar.github.io
 CATEGORIES:futures_liquidity_roll,impact-medium
 DESCRIPTION:Volume and open interest migrate to the back-month contract ar
@@ -1154,7 +1013,7 @@ BEGIN:VEVENT
 SUMMARY:CME Official Roll Date (/ES\, /NQ\, /MES\, /MNQ)
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-official-roll-2027-03@compasseconomiccalendar.github.io
 CATEGORIES:futures_official_roll,impact-low
 DESCRIPTION:CME's stated roll date for equity index products: the Monday p
@@ -1172,7 +1031,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20270316
 DTEND;VALUE=DATE:20270317
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-meeting-day1-2027-03-16@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -1189,7 +1048,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Summary of Economic Projections (Dot Plot)
 DTSTART:20270317T180000Z
 DTEND:20270317T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-sep-2027-03-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_sep,impact-high
 DESCRIPTION:Quarterly Summary of Economic Projections\, including the dot 
@@ -1207,7 +1066,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270317T180000Z
 DTEND:20270317T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-statement-2027-03-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -1226,7 +1085,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270317T183000Z
 DTEND:20270317T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-presser-2027-03-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -1244,7 +1103,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Expiration (/ES\, /NQ\, /MES\, /MNQ) — H7
 DTSTART:20270319T133000Z
 DTEND:20270319T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-expiration-2027-03@compasseconomiccalendar.github.io
 CATEGORIES:futures_expiration,impact-medium
 DESCRIPTION:Front-month contract expires\, settling to the Special Opening
@@ -1261,7 +1120,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20270319T200000Z
 DTEND:20270319T203000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:quad-witching-2027-03@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -1279,7 +1138,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Good Friday
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:market-holiday-2027-03-26@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Good Friday. CME equity index
@@ -1296,7 +1155,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270401T140000Z
 DTEND:20270401T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-manufacturing-pmi-2027-04-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -1316,7 +1175,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270405T140000Z
 DTEND:20270405T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-services-pmi-2027-04-05@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1337,7 +1196,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Mar 17 meeting)
 DTSTART:20270407T180000Z
 DTEND:20270407T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-minutes-2027-03-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended March 17\, released at 
@@ -1357,7 +1216,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20270416T200000Z
 DTEND:20270416T203000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:monthly-opex-2027-04@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -1374,7 +1233,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20270427
 DTEND;VALUE=DATE:20270428
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-meeting-day1-2027-04-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -1391,7 +1250,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270428T180000Z
 DTEND:20270428T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-statement-2027-04-28@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -1409,7 +1268,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270428T183000Z
 DTEND:20270428T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-presser-2027-04-28@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -1427,7 +1286,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270503T140000Z
 DTEND:20270503T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-manufacturing-pmi-2027-05-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -1447,7 +1306,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Quarterly Refunding Announcement
 DTSTART:20270505T123000Z
 DTEND:20270505T130000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:treasury-refunding-2027-05-05@compasseconomiccalendar.github.io
 CATEGORIES:treasury_quarterly_refunding,impact-high
 DESCRIPTION:Treasury announces the size and composition of the coming quar
@@ -1466,7 +1325,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270505T140000Z
 DTEND:20270505T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-services-pmi-2027-05-05@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1487,7 +1346,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Apr 28 meeting)
 DTSTART:20270519T180000Z
 DTEND:20270519T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-minutes-2027-04-28@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended April 28\, released at 
@@ -1507,7 +1366,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20270521T200000Z
 DTEND:20270521T203000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:monthly-opex-2027-05@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -1524,7 +1383,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Memorial Day
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270601
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:market-holiday-2027-05-31@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Memorial Day. CME equity inde
@@ -1541,7 +1400,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270601T140000Z
 DTEND:20270601T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-manufacturing-pmi-2027-06-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -1561,7 +1420,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270603T140000Z
 DTEND:20270603T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-services-pmi-2027-06-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1582,7 +1441,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20270608
 DTEND;VALUE=DATE:20270609
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-meeting-day1-2027-06-08@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -1599,7 +1458,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Summary of Economic Projections (Dot Plot)
 DTSTART:20270609T180000Z
 DTEND:20270609T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-sep-2027-06-09@compasseconomiccalendar.github.io
 CATEGORIES:fomc_sep,impact-high
 DESCRIPTION:Quarterly Summary of Economic Projections\, including the dot 
@@ -1617,7 +1476,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270609T180000Z
 DTEND:20270609T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-statement-2027-06-09@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -1636,7 +1495,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270609T183000Z
 DTEND:20270609T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-presser-2027-06-09@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -1654,7 +1513,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Liquidity Roll (/ES\, /NQ\, /MES\, /MNQ) → M7 back month
 DTSTART;VALUE=DATE:20270610
 DTEND;VALUE=DATE:20270611
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-liquidity-roll-2027-06@compasseconomiccalendar.github.io
 CATEGORIES:futures_liquidity_roll,impact-medium
 DESCRIPTION:Volume and open interest migrate to the back-month contract ar
@@ -1672,7 +1531,7 @@ BEGIN:VEVENT
 SUMMARY:CME Official Roll Date (/ES\, /NQ\, /MES\, /MNQ)
 DTSTART;VALUE=DATE:20270614
 DTEND;VALUE=DATE:20270615
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-official-roll-2027-06@compasseconomiccalendar.github.io
 CATEGORIES:futures_official_roll,impact-low
 DESCRIPTION:CME's stated roll date for equity index products: the Monday p
@@ -1690,7 +1549,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Juneteenth
 DTSTART;VALUE=DATE:20270618
 DTEND;VALUE=DATE:20270619
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:market-holiday-2027-06-18@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Juneteenth. CME equity index 
@@ -1707,7 +1566,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Expiration (/ES\, /NQ\, /MES\, /MNQ) — M7
 DTSTART:20270618T133000Z
 DTEND:20270618T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-expiration-2027-06@compasseconomiccalendar.github.io
 CATEGORIES:futures_expiration,impact-medium
 DESCRIPTION:Front-month contract expires\, settling to the Special Opening
@@ -1724,7 +1583,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20270618T200000Z
 DTEND:20270618T203000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:quad-witching-2027-06@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -1742,7 +1601,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Jun 9 meeting)
 DTSTART:20270630T180000Z
 DTEND:20270630T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-minutes-2027-06-09@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended June 9\, released at 2:
@@ -1762,7 +1621,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270701T140000Z
 DTEND:20270701T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-manufacturing-pmi-2027-07-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -1782,7 +1641,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Independence Day
 DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:market-holiday-2027-07-05@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Independence Day. CME equity 
@@ -1799,7 +1658,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270706T140000Z
 DTEND:20270706T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-services-pmi-2027-07-06@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1820,7 +1679,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20270716T200000Z
 DTEND:20270716T203000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:monthly-opex-2027-07@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -1837,7 +1696,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20270727
 DTEND;VALUE=DATE:20270728
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-meeting-day1-2027-07-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -1854,7 +1713,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270728T180000Z
 DTEND:20270728T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-statement-2027-07-28@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -1872,7 +1731,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270728T183000Z
 DTEND:20270728T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-presser-2027-07-28@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -1890,7 +1749,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270802T140000Z
 DTEND:20270802T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-manufacturing-pmi-2027-08-02@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -1910,7 +1769,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Quarterly Refunding Announcement
 DTSTART:20270804T123000Z
 DTEND:20270804T130000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:treasury-refunding-2027-08-04@compasseconomiccalendar.github.io
 CATEGORIES:treasury_quarterly_refunding,impact-high
 DESCRIPTION:Treasury announces the size and composition of the coming quar
@@ -1929,7 +1788,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270804T140000Z
 DTEND:20270804T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-services-pmi-2027-08-04@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1950,7 +1809,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Jul 28 meeting)
 DTSTART:20270818T180000Z
 DTEND:20270818T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-minutes-2027-07-28@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended July 28\, released at 2
@@ -1970,7 +1829,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20270820T200000Z
 DTEND:20270820T203000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:monthly-opex-2027-08@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -1987,7 +1846,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270901T140000Z
 DTEND:20270901T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-manufacturing-pmi-2027-09-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -2007,7 +1866,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270903T140000Z
 DTEND:20270903T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-services-pmi-2027-09-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -2028,7 +1887,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Labor Day
 DTSTART;VALUE=DATE:20270906
 DTEND;VALUE=DATE:20270907
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:market-holiday-2027-09-06@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Labor Day. CME equity index f
@@ -2045,7 +1904,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Liquidity Roll (/ES\, /NQ\, /MES\, /MNQ) → U7 back month
 DTSTART;VALUE=DATE:20270909
 DTEND;VALUE=DATE:20270910
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-liquidity-roll-2027-09@compasseconomiccalendar.github.io
 CATEGORIES:futures_liquidity_roll,impact-medium
 DESCRIPTION:Volume and open interest migrate to the back-month contract ar
@@ -2063,7 +1922,7 @@ BEGIN:VEVENT
 SUMMARY:CME Official Roll Date (/ES\, /NQ\, /MES\, /MNQ)
 DTSTART;VALUE=DATE:20270913
 DTEND;VALUE=DATE:20270914
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-official-roll-2027-09@compasseconomiccalendar.github.io
 CATEGORIES:futures_official_roll,impact-low
 DESCRIPTION:CME's stated roll date for equity index products: the Monday p
@@ -2081,7 +1940,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20270914
 DTEND;VALUE=DATE:20270915
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-meeting-day1-2027-09-14@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -2098,7 +1957,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Summary of Economic Projections (Dot Plot)
 DTSTART:20270915T180000Z
 DTEND:20270915T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-sep-2027-09-15@compasseconomiccalendar.github.io
 CATEGORIES:fomc_sep,impact-high
 DESCRIPTION:Quarterly Summary of Economic Projections\, including the dot 
@@ -2116,7 +1975,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270915T180000Z
 DTEND:20270915T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-statement-2027-09-15@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -2135,7 +1994,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270915T183000Z
 DTEND:20270915T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-presser-2027-09-15@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -2153,7 +2012,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Expiration (/ES\, /NQ\, /MES\, /MNQ) — U7
 DTSTART:20270917T133000Z
 DTEND:20270917T140000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-expiration-2027-09@compasseconomiccalendar.github.io
 CATEGORIES:futures_expiration,impact-medium
 DESCRIPTION:Front-month contract expires\, settling to the Special Opening
@@ -2170,7 +2029,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20270917T200000Z
 DTEND:20270917T203000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:quad-witching-2027-09@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -2188,7 +2047,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20271001T140000Z
 DTEND:20271001T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-manufacturing-pmi-2027-10-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -2208,7 +2067,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20271005T140000Z
 DTEND:20271005T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-services-pmi-2027-10-05@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -2229,7 +2088,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Sep 15 meeting)
 DTSTART:20271006T180000Z
 DTEND:20271006T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-minutes-2027-09-15@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended September 15\, released
@@ -2249,7 +2108,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20271015T200000Z
 DTEND:20271015T203000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:monthly-opex-2027-10@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -2266,7 +2125,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20271026
 DTEND;VALUE=DATE:20271027
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-meeting-day1-2027-10-26@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -2283,7 +2142,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20271027T180000Z
 DTEND:20271027T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-statement-2027-10-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -2301,7 +2160,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20271027T183000Z
 DTEND:20271027T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-presser-2027-10-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -2319,7 +2178,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20271101T140000Z
 DTEND:20271101T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-manufacturing-pmi-2027-11-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -2339,7 +2198,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Quarterly Refunding Announcement
 DTSTART:20271103T123000Z
 DTEND:20271103T130000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:treasury-refunding-2027-11-03@compasseconomiccalendar.github.io
 CATEGORIES:treasury_quarterly_refunding,impact-high
 DESCRIPTION:Treasury announces the size and composition of the coming quar
@@ -2358,7 +2217,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20271103T140000Z
 DTEND:20271103T143000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-services-pmi-2027-11-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -2379,7 +2238,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20271116
 DTEND;VALUE=DATE:20271117
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-meeting-day1-2027-11-16@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -2396,7 +2255,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Oct 27 meeting)
 DTSTART:20271117T190000Z
 DTEND:20271117T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-minutes-2027-10-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended October 27\, released a
@@ -2416,7 +2275,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20271117T190000Z
 DTEND:20271117T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-statement-2027-11-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -2434,7 +2293,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20271117T193000Z
 DTEND:20271117T203000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-presser-2027-11-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -2452,7 +2311,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20271119T210000Z
 DTEND:20271119T213000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:monthly-opex-2027-11@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -2469,7 +2328,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Thanksgiving Day
 DTSTART;VALUE=DATE:20271125
 DTEND;VALUE=DATE:20271126
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:market-holiday-2027-11-25@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Thanksgiving Day. CME equity 
@@ -2486,7 +2345,7 @@ BEGIN:VEVENT
 SUMMARY:Early Close (1:00pm ET) — Day after Thanksgiving
 DTSTART:20271126T180000Z
 DTEND:20271126T183000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:market-early-close-2027-11-26@compasseconomiccalendar.github.io
 CATEGORIES:market_early_close,impact-low
 DESCRIPTION:US equity markets close at 1:00pm ET for Day after Thanksgivin
@@ -2503,7 +2362,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20271201T150000Z
 DTEND:20271201T153000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-manufacturing-pmi-2027-12-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -2523,7 +2382,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20271203T150000Z
 DTEND:20271203T153000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:ism-services-pmi-2027-12-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -2544,7 +2403,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Nov 17 meeting)
 DTSTART:20271208T190000Z
 DTEND:20271208T193000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:fomc-minutes-2027-11-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended November 17\, released 
@@ -2564,7 +2423,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Liquidity Roll (/ES\, /NQ\, /MES\, /MNQ) → Z7 back month
 DTSTART;VALUE=DATE:20271209
 DTEND;VALUE=DATE:20271210
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-liquidity-roll-2027-12@compasseconomiccalendar.github.io
 CATEGORIES:futures_liquidity_roll,impact-medium
 DESCRIPTION:Volume and open interest migrate to the back-month contract ar
@@ -2582,7 +2441,7 @@ BEGIN:VEVENT
 SUMMARY:CME Official Roll Date (/ES\, /NQ\, /MES\, /MNQ)
 DTSTART;VALUE=DATE:20271213
 DTEND;VALUE=DATE:20271214
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-official-roll-2027-12@compasseconomiccalendar.github.io
 CATEGORIES:futures_official_roll,impact-low
 DESCRIPTION:CME's stated roll date for equity index products: the Monday p
@@ -2600,7 +2459,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Expiration (/ES\, /NQ\, /MES\, /MNQ) — Z7
 DTSTART:20271217T143000Z
 DTEND:20271217T150000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:futures-expiration-2027-12@compasseconomiccalendar.github.io
 CATEGORIES:futures_expiration,impact-medium
 DESCRIPTION:Front-month contract expires\, settling to the Special Opening
@@ -2617,7 +2476,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20271217T210000Z
 DTEND:20271217T213000Z
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:quad-witching-2027-12@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -2635,7 +2494,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Christmas Day
 DTSTART;VALUE=DATE:20271224
 DTEND;VALUE=DATE:20271225
-DTSTAMP:20261129T210137Z
+DTSTAMP:20261206T205924Z
 UID:market-holiday-2027-12-24@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Christmas Day. CME equity ind
@@ -2647,5 +2506,46 @@ DESCRIPTION:US equity markets are closed for Christmas Day. CME equity ind
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 URL:https://www.nyse.com/markets/hours-calendars
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:ISM Manufacturing PMI (estimated)
+DTSTART:20280103T150000Z
+DTEND:20280103T153000Z
+DTSTAMP:20261206T205924Z
+UID:ism-manufacturing-pmi-2028-01-03@compasseconomiccalendar.github.io
+CATEGORIES:ism_manufacturing_pmi,impact-high
+DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
+ ed on the first business day of the month at 10:00am ET. A sub-50 print re
+ ads as contraction. Date is estimated from ISM's usual pattern -- confirm 
+ against ism.ws before trading it.\n\nMarket impact: HIGH\nScheduled: 10:00
+  ET on 2028-01-03\n\nVerify: https://www.ismworld.org/supply-management-ne
+ ws-and-reports/reports/ism-report-on-business/\n\nFor informational and ed
+ ucational purposes only. Not investment advice. Times are subject to chang
+ e\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.ismworld.org/supply-management-news-and-reports/reports/is
+ m-report-on-business/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:ISM Services PMI (estimated)
+DTSTART:20280105T150000Z
+DTEND:20280105T153000Z
+DTSTAMP:20261206T205924Z
+UID:ism-services-pmi-2028-01-05@compasseconomiccalendar.github.io
+CATEGORIES:ism_services_pmi,impact-high
+DESCRIPTION:Purchasing managers' index for services\, normally released on
+  the third business day of the month at 10:00am ET. Services are the bulk 
+ of the US economy\, so this often outweighs the manufacturing print. Date 
+ is estimated -- confirm against ism.ws before trading it.\n\nMarket impact
+ : HIGH\nScheduled: 10:00 ET on 2028-01-05\n\nVerify: https://www.ismworld.
+ org/supply-management-news-and-reports/reports/ism-report-on-business/\n\n
+ For informational and educational purposes only. Not investment advice. Ti
+ mes are subject to change\; verify against official sources before trading
+ .
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.ismworld.org/supply-management-news-and-reports/reports/is
+ m-report-on-business/
 END:VEVENT
 END:VCALENDAR

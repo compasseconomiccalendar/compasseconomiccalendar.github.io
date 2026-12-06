@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-11-29T21:01:37Z",
+  "generated_at_utc": "2026-12-06T20:59:24Z",
   "window": {
-    "start": "2026-11-29",
-    "end": "2027-12-30"
+    "start": "2026-12-06",
+    "end": "2028-01-06"
   },
   "timezone_note": "All timestamps are UTC. Eastern release times were converted via the IANA America/New_York zone, so DST is already accounted for.",
   "disclaimer": "For informational and educational purposes only. Not investment advice. Times are subject to change; verify against official sources before trading.",
@@ -32,22 +32,16 @@
     }
   ],
   "counts": {
-    "total": 141,
+    "total": 136,
     "by_event_type": {
       "treasury_auction": 12,
-      "fomc_testimony": 1,
-      "macro_release_jolts": 1,
-      "ism_manufacturing_pmi": 13,
-      "macro_release_jobless_claims": 5,
-      "macro_release_factory_orders": 2,
-      "ism_services_pmi": 13,
-      "macro_release_employment_situation": 1,
       "fomc_meeting_day_1": 9,
       "fomc_sep": 4,
       "fomc_statement": 9,
       "fomc_press_conference": 9,
       "futures_liquidity_roll": 5,
       "macro_release_cpi": 1,
+      "macro_release_jobless_claims": 4,
       "futures_official_roll": 5,
       "macro_release_ppi": 1,
       "macro_release_retail_sales": 1,
@@ -57,20 +51,23 @@
       "quad_witching": 5,
       "macro_release_gdp": 1,
       "macro_release_pce": 1,
+      "macro_release_factory_orders": 1,
       "market_early_close": 2,
       "market_holiday": 11,
       "fomc_minutes": 9,
+      "ism_manufacturing_pmi": 13,
+      "ism_services_pmi": 13,
       "monthly_opex": 8,
       "treasury_quarterly_refunding": 4
     },
     "by_market_impact": {
       "low": 37,
-      "medium": 42,
-      "high": 62
+      "medium": 38,
+      "high": 61
     }
   },
   "coverage": {
-    "window_end": "2027-12-30",
+    "window_end": "2028-01-06",
     "families": {
       "fomc": {
         "horizon": "reported",
@@ -81,23 +78,23 @@
       },
       "macro_releases": {
         "horizon": "reported",
-        "event_count": 16,
-        "first_event": "2026-12-01",
+        "event_count": 12,
+        "first_event": "2026-12-10",
         "confirmed_through": "2026-12-31",
         "complete_to_window_end": false
       },
       "fed_board": {
         "horizon": "reported",
-        "event_count": 2,
-        "first_event": "2026-12-01",
+        "event_count": 1,
+        "first_event": "2026-12-16",
         "confirmed_through": "2026-12-16",
         "complete_to_window_end": false
       },
       "ism": {
         "horizon": "computed",
         "event_count": 26,
-        "first_event": "2026-12-01",
-        "confirmed_through": "2027-12-03",
+        "first_event": "2027-01-04",
+        "confirmed_through": "2028-01-05",
         "complete_to_window_end": true
       },
       "market_sessions": {
@@ -110,8 +107,8 @@
       "treasury_auctions": {
         "horizon": "reported",
         "event_count": 12,
-        "first_event": "2026-11-30",
-        "confirmed_through": "2026-12-10",
+        "first_event": "2026-12-07",
+        "confirmed_through": "2026-12-15",
         "complete_to_window_end": false
       },
       "treasury_refunding": {
@@ -130,9 +127,9 @@
       }
     },
     "warnings": [
-      "macro_releases: upstream has published dates only through 2026-12-31, 364 days short of the window end 2027-12-30. Treat later months as incomplete, not empty.",
-      "fed_board: upstream has published dates only through 2026-12-16, 379 days short of the window end 2027-12-30. Treat later months as incomplete, not empty.",
-      "treasury_auctions: upstream has published dates only through 2026-12-10, 385 days short of the window end 2027-12-30. Treat later months as incomplete, not empty."
+      "macro_releases: upstream has published dates only through 2026-12-31, 371 days short of the window end 2028-01-06. Treat later months as incomplete, not empty.",
+      "fed_board: upstream has published dates only through 2026-12-16, 386 days short of the window end 2028-01-06. Treat later months as incomplete, not empty.",
+      "treasury_auctions: upstream has published dates only through 2026-12-15, 387 days short of the window end 2028-01-06. Treat later months as incomplete, not empty."
     ]
   },
   "market_hours": {
@@ -154,348 +151,18 @@
   },
   "events": [
     {
-      "id": "treasury-auction-912797WD5-2026-11-30",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 13-Week Bill",
-      "start_utc": "2026-11-30T16:30:00Z",
-      "end_utc": "2026-11-30T17:00:00Z",
-      "all_day": false,
-      "date_et": "2026-11-30",
-      "time_et": "11:30",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 13-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "13-Week",
-      "cusip": "912797WD5",
-      "announcement_date": "2026-11-25",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-912797XF9-2026-11-30",
+      "id": "treasury-auction-912797VF1-2026-12-07",
       "event_type": "treasury_auction",
       "title": "Treasury Auction: 26-Week Bill",
-      "start_utc": "2026-11-30T16:30:00Z",
-      "end_utc": "2026-11-30T17:00:00Z",
+      "start_utc": "2026-12-07T16:30:00Z",
+      "end_utc": "2026-12-07T17:00:00Z",
       "all_day": false,
-      "date_et": "2026-11-30",
+      "date_et": "2026-12-07",
       "time_et": "11:30",
       "market_impact": "low",
       "source": "TreasuryDirect",
       "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
       "note": "Competitive bidding for the 26-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "26-Week",
-      "cusip": "912797XF9",
-      "announcement_date": "2026-11-25",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "fed-testimony-bowman-2026-12-01-1000",
-      "event_type": "fomc_testimony",
-      "title": "Vice Chair for Supervision Bowman testifies: Hearing on Oversight of Prudential Regulators",
-      "start_utc": "2026-12-01T15:00:00Z",
-      "end_utc": "2026-12-01T15:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-01",
-      "time_et": "10:00",
-      "market_impact": "medium",
-      "source": "federalreserve.gov",
-      "source_url": "https://www.federalreserve.gov/newsevents/calendar.htm",
-      "note": "Testimony - Vice Chair for Supervision Michelle W. Bowman. Before the U.S. House Financial Services Committee. Congressional testimony from a Board member; questions often stray onto rates and the outlook.",
-      "official_role": "Vice Chair for Supervision",
-      "official_name": "Bowman"
-    },
-    {
-      "id": "fred-jolts-2026-12-01",
-      "event_type": "macro_release_jolts",
-      "title": "JOLTS Job Openings",
-      "start_utc": "2026-12-01T15:00:00Z",
-      "end_utc": "2026-12-01T15:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-01",
-      "time_et": "10:00",
-      "market_impact": "medium",
-      "source": "FRED",
-      "source_url": "https://fred.stlouisfed.org/releases/192",
-      "note": "BLS survey of job openings, hires and quits, released at 10:00am ET -- note the later time than most BLS releases. The openings-to-unemployed ratio is a labour-market tightness gauge the Fed cites.",
-      "fred_release_id": 192,
-      "primary_source_url": "https://www.bls.gov/schedule/news_release/jolts.htm",
-      "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-      "typical_move": {
-        "ratio": 1.06,
-        "notable": false,
-        "move_notable": false,
-        "vol_notable": false,
-        "summary": "Historically moves about as much as a normal day.",
-        "window": "recent",
-        "sample_start": "2023-11-02",
-        "vol_window": "full",
-        "spx": {
-          "median_abs_pct": 0.512,
-          "ratio": 1.06,
-          "n": 34
-        },
-        "ndx": {
-          "median_abs_pct": 0.793,
-          "ratio": 1.15,
-          "n": 34
-        },
-        "vol_crush": {
-          "median_pct": -0.704,
-          "excess_pct": -0.043,
-          "n": 119
-        }
-      }
-    },
-    {
-      "id": "ism-manufacturing-pmi-2026-12-01",
-      "event_type": "ism_manufacturing_pmi",
-      "title": "ISM Manufacturing PMI (estimated)",
-      "start_utc": "2026-12-01T15:00:00Z",
-      "end_utc": "2026-12-01T15:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-01",
-      "time_et": "10:00",
-      "market_impact": "high",
-      "source": "computed",
-      "source_url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/",
-      "note": "Purchasing managers' index for manufacturing, normally released on the first business day of the month at 10:00am ET. A sub-50 print reads as contraction. Date is estimated from ISM's usual pattern -- confirm against ism.ws before trading it.",
-      "computed": true,
-      "approximate": true
-    },
-    {
-      "id": "treasury-auction-912797VT1-2026-12-01",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 6-Week Bill",
-      "start_utc": "2026-12-01T16:30:00Z",
-      "end_utc": "2026-12-01T17:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-01",
-      "time_et": "11:30",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 6-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "6-Week",
-      "cusip": "912797VT1",
-      "announcement_date": "2026-11-25",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-912797XQ5-2026-12-02",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 17-Week Bill",
-      "start_utc": "2026-12-02T18:00:00Z",
-      "end_utc": "2026-12-02T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-02",
-      "time_et": "13:00",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 17-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "17-Week",
-      "cusip": "912797XQ5",
-      "announcement_date": "2026-12-01",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "fred-jobless-claims-2026-12-03",
-      "event_type": "macro_release_jobless_claims",
-      "title": "Initial Jobless Claims",
-      "start_utc": "2026-12-03T13:30:00Z",
-      "end_utc": "2026-12-03T14:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-03",
-      "time_et": "08:30",
-      "market_impact": "medium",
-      "source": "FRED",
-      "source_url": "https://fred.stlouisfed.org/releases/180",
-      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend.",
-      "fred_release_id": 180,
-      "primary_source_url": "https://www.dol.gov/ui/data.pdf",
-      "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-      "typical_move": {
-        "ratio": 1.05,
-        "notable": false,
-        "move_notable": false,
-        "vol_notable": false,
-        "summary": "Historically moves about as much as a normal day.",
-        "window": "recent",
-        "sample_start": "2023-11-02",
-        "vol_window": "full",
-        "spx": {
-          "median_abs_pct": 0.51,
-          "ratio": 1.05,
-          "n": 149
-        },
-        "ndx": {
-          "median_abs_pct": 0.687,
-          "ratio": 1.0,
-          "n": 150
-        },
-        "vol_crush": {
-          "median_pct": -0.673,
-          "excess_pct": -0.012,
-          "n": 520
-        }
-      }
-    },
-    {
-      "id": "fred-factory-orders-2026-12-03",
-      "event_type": "macro_release_factory_orders",
-      "title": "Factory Orders (M3)",
-      "start_utc": "2026-12-03T15:00:00Z",
-      "end_utc": "2026-12-03T15:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-03",
-      "time_et": "10:00",
-      "market_impact": "medium",
-      "source": "FRED",
-      "source_url": "https://fred.stlouisfed.org/releases/95",
-      "note": "Census Bureau M3 survey: shipments, inventories and new orders for manufactured goods, released at 10:00am ET. Core capital goods orders are read as a proxy for business investment intentions. The advance durable goods report precedes this by a few days.",
-      "fred_release_id": 95,
-      "primary_source_url": "https://www.census.gov/manufacturing/m3/index.html",
-      "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-      "typical_move": {
-        "ratio": 1.07,
-        "notable": false,
-        "move_notable": false,
-        "vol_notable": false,
-        "summary": "Historically moves about as much as a normal day.",
-        "window": "recent",
-        "sample_start": "2023-11-02",
-        "vol_window": "full",
-        "spx": {
-          "median_abs_pct": 0.52,
-          "ratio": 1.07,
-          "n": 74
-        },
-        "ndx": {
-          "median_abs_pct": 0.793,
-          "ratio": 1.15,
-          "n": 74
-        },
-        "vol_crush": {
-          "median_pct": -1.107,
-          "excess_pct": -0.446,
-          "n": 246
-        }
-      }
-    },
-    {
-      "id": "ism-services-pmi-2026-12-03",
-      "event_type": "ism_services_pmi",
-      "title": "ISM Services PMI (estimated)",
-      "start_utc": "2026-12-03T15:00:00Z",
-      "end_utc": "2026-12-03T15:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-03",
-      "time_et": "10:00",
-      "market_impact": "high",
-      "source": "computed",
-      "source_url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/",
-      "note": "Purchasing managers' index for services, normally released on the third business day of the month at 10:00am ET. Services are the bulk of the US economy, so this often outweighs the manufacturing print. Date is estimated -- confirm against ism.ws before trading it.",
-      "computed": true,
-      "approximate": true
-    },
-    {
-      "id": "treasury-auction-912797WN3-2026-12-03",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 4-Week Bill",
-      "start_utc": "2026-12-03T18:00:00Z",
-      "end_utc": "2026-12-03T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-03",
-      "time_et": "13:00",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 4-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "4-Week",
-      "cusip": "912797WN3",
-      "announcement_date": "2026-12-01",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-912797WS2-2026-12-03",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 8-Week Bill",
-      "start_utc": "2026-12-03T18:00:00Z",
-      "end_utc": "2026-12-03T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-03",
-      "time_et": "13:00",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 8-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "8-Week",
-      "cusip": "912797WS2",
-      "announcement_date": "2026-12-01",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "fred-employment-situation-2026-12-04",
-      "event_type": "macro_release_employment_situation",
-      "title": "Employment Situation (Nonfarm Payrolls)",
-      "start_utc": "2026-12-04T13:30:00Z",
-      "end_utc": "2026-12-04T14:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-04",
-      "time_et": "08:30",
-      "market_impact": "high",
-      "source": "FRED",
-      "source_url": "https://fred.stlouisfed.org/releases/50",
-      "note": "Monthly jobs report from the BLS: nonfarm payrolls, unemployment rate and average hourly earnings. Typically the highest-volatility scheduled release of the month for index futures.",
-      "fred_release_id": 50,
-      "primary_source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
-      "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-      "typical_move": {
-        "ratio": 1.72,
-        "notable": true,
-        "move_notable": true,
-        "vol_notable": true,
-        "summary": "Historically moves about 1.7x as much as a normal day. Implied volatility usually drops into it (-2.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
-        "window": "recent",
-        "sample_start": "2023-11-02",
-        "vol_window": "full",
-        "spx": {
-          "median_abs_pct": 0.834,
-          "ratio": 1.72,
-          "n": 35
-        },
-        "ndx": {
-          "median_abs_pct": 1.206,
-          "ratio": 1.75,
-          "n": 35
-        },
-        "vol_crush": {
-          "median_pct": -2.913,
-          "excess_pct": -2.252,
-          "n": 118
-        }
-      }
-    },
-    {
-      "id": "treasury-auction-912797VF1-2026-12-07",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 26-Week Bill",
-      "start_utc": "2026-12-07T18:00:00Z",
-      "end_utc": "2026-12-07T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-07",
-      "time_et": "13:00",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 26-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
       "security_type": "Bill",
       "security_term": "26-Week",
       "cusip": "912797VF1",
@@ -506,15 +173,15 @@
       "id": "treasury-auction-912797WK9-2026-12-07",
       "event_type": "treasury_auction",
       "title": "Treasury Auction: 13-Week Bill",
-      "start_utc": "2026-12-07T18:00:00Z",
-      "end_utc": "2026-12-07T18:30:00Z",
+      "start_utc": "2026-12-07T16:30:00Z",
+      "end_utc": "2026-12-07T17:00:00Z",
       "all_day": false,
       "date_et": "2026-12-07",
-      "time_et": "13:00",
+      "time_et": "11:30",
       "market_impact": "low",
       "source": "TreasuryDirect",
       "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 13-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "note": "Competitive bidding for the 13-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
       "security_type": "Bill",
       "security_term": "13-Week",
       "cusip": "912797WK9",
@@ -560,15 +227,15 @@
       "id": "treasury-auction-912797TM9-2026-12-08",
       "event_type": "treasury_auction",
       "title": "Treasury Auction: 6-Week Bill",
-      "start_utc": "2026-12-08T18:00:00Z",
-      "end_utc": "2026-12-08T18:30:00Z",
+      "start_utc": "2026-12-08T16:30:00Z",
+      "end_utc": "2026-12-08T17:00:00Z",
       "all_day": false,
       "date_et": "2026-12-08",
-      "time_et": "13:00",
+      "time_et": "11:30",
       "market_impact": "low",
       "source": "TreasuryDirect",
       "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 6-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "note": "Competitive bidding for the 6-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
       "security_type": "Bill",
       "security_term": "6-Week",
       "cusip": "912797TM9",
@@ -592,6 +259,25 @@
       "security_term": "9-Year 11-Month",
       "cusip": "91282CRX1",
       "announcement_date": "2026-12-03",
+      "part_of_quarterly_refunding": false
+    },
+    {
+      "id": "treasury-auction-912797XR3-2026-12-09",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 17-Week Bill",
+      "start_utc": "2026-12-09T18:00:00Z",
+      "end_utc": "2026-12-09T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-09",
+      "time_et": "13:00",
+      "market_impact": "low",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 17-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Bill",
+      "security_term": "17-Week",
+      "cusip": "912797XR3",
+      "announcement_date": "2026-12-08",
       "part_of_quarterly_refunding": false
     },
     {
@@ -626,27 +312,27 @@
       "meeting_end_date": "2026-12-09",
       "has_sep": true,
       "typical_move": {
-        "ratio": 1.18,
+        "ratio": 1.15,
         "notable": true,
         "move_notable": false,
         "vol_notable": true,
         "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.571,
-          "ratio": 1.18,
+          "ratio": 1.15,
           "n": 24
         },
         "ndx": {
           "median_abs_pct": 0.642,
-          "ratio": 0.93,
+          "ratio": 0.9,
           "n": 24
         },
         "vol_crush": {
           "median_pct": -3.129,
-          "excess_pct": -2.468,
+          "excess_pct": -2.462,
           "n": 47
         }
       }
@@ -705,27 +391,27 @@
       "primary_source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "typical_move": {
-        "ratio": 1.57,
+        "ratio": 1.31,
         "notable": true,
         "move_notable": true,
         "vol_notable": true,
-        "summary": "Historically moves about 1.6x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
-          "median_abs_pct": 0.758,
-          "ratio": 1.57,
+          "median_abs_pct": 0.65,
+          "ratio": 1.31,
           "n": 36
         },
         "ndx": {
-          "median_abs_pct": 1.023,
-          "ratio": 1.48,
+          "median_abs_pct": 0.959,
+          "ratio": 1.35,
           "n": 36
         },
         "vol_crush": {
           "median_pct": -1.805,
-          "excess_pct": -1.144,
+          "excess_pct": -1.138,
           "n": 124
         }
       }
@@ -747,30 +433,68 @@
       "primary_source_url": "https://www.dol.gov/ui/data.pdf",
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "typical_move": {
-        "ratio": 1.05,
+        "ratio": 1.03,
         "notable": false,
         "move_notable": false,
         "vol_notable": false,
         "summary": "Historically moves about as much as a normal day.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.51,
-          "ratio": 1.05,
+          "ratio": 1.03,
           "n": 149
         },
         "ndx": {
-          "median_abs_pct": 0.687,
-          "ratio": 1.0,
-          "n": 150
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
         },
         "vol_crush": {
           "median_pct": -0.673,
-          "excess_pct": -0.012,
-          "n": 520
+          "excess_pct": -0.006,
+          "n": 519
         }
       }
+    },
+    {
+      "id": "treasury-auction-912797WP8-2026-12-10",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 4-Week Bill",
+      "start_utc": "2026-12-10T18:00:00Z",
+      "end_utc": "2026-12-10T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-10",
+      "time_et": "13:00",
+      "market_impact": "low",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 4-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Bill",
+      "security_term": "4-Week",
+      "cusip": "912797WP8",
+      "announcement_date": "2026-12-08",
+      "part_of_quarterly_refunding": false
+    },
+    {
+      "id": "treasury-auction-912797WY9-2026-12-10",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 8-Week Bill",
+      "start_utc": "2026-12-10T18:00:00Z",
+      "end_utc": "2026-12-10T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-10",
+      "time_et": "13:00",
+      "market_impact": "low",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 8-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Bill",
+      "security_term": "8-Week",
+      "cusip": "912797WY9",
+      "announcement_date": "2026-12-08",
+      "part_of_quarterly_refunding": false
     },
     {
       "id": "treasury-auction-912810UY2-2026-12-10",
@@ -814,6 +538,44 @@
       "computed": true
     },
     {
+      "id": "treasury-auction-912797UD7-2026-12-14",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 13-Week Bill",
+      "start_utc": "2026-12-14T18:00:00Z",
+      "end_utc": "2026-12-14T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-14",
+      "time_et": "13:00",
+      "market_impact": "low",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 13-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Bill",
+      "security_term": "13-Week",
+      "cusip": "912797UD7",
+      "announcement_date": "2026-12-10",
+      "part_of_quarterly_refunding": false
+    },
+    {
+      "id": "treasury-auction-912797XM4-2026-12-14",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 26-Week Bill",
+      "start_utc": "2026-12-14T18:00:00Z",
+      "end_utc": "2026-12-14T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-14",
+      "time_et": "13:00",
+      "market_impact": "low",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 26-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Bill",
+      "security_term": "26-Week",
+      "cusip": "912797XM4",
+      "announcement_date": "2026-12-10",
+      "part_of_quarterly_refunding": false
+    },
+    {
       "id": "fred-ppi-2026-12-15",
       "event_type": "macro_release_ppi",
       "title": "Producer Price Index (PPI)",
@@ -830,30 +592,49 @@
       "primary_source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "typical_move": {
-        "ratio": 1.13,
+        "ratio": 1.1,
         "notable": false,
         "move_notable": false,
         "vol_notable": false,
         "summary": "Historically moves about as much as a normal day.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.547,
-          "ratio": 1.13,
+          "ratio": 1.1,
           "n": 36
         },
         "ndx": {
-          "median_abs_pct": 0.683,
-          "ratio": 0.99,
+          "median_abs_pct": 0.789,
+          "ratio": 1.11,
           "n": 36
         },
         "vol_crush": {
           "median_pct": -0.227,
-          "excess_pct": 0.434,
+          "excess_pct": 0.44,
           "n": 126
         }
       }
+    },
+    {
+      "id": "treasury-auction-912797VU8-2026-12-15",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 6-Week Bill",
+      "start_utc": "2026-12-15T18:00:00Z",
+      "end_utc": "2026-12-15T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-15",
+      "time_et": "13:00",
+      "market_impact": "low",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 6-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Bill",
+      "security_term": "6-Week",
+      "cusip": "912797VU8",
+      "announcement_date": "2026-12-10",
+      "part_of_quarterly_refunding": false
     },
     {
       "id": "fred-retail-sales-2026-12-16",
@@ -872,27 +653,27 @@
       "primary_source_url": "https://www.census.gov/retail/index.html",
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "typical_move": {
-        "ratio": 1.11,
+        "ratio": 1.13,
         "notable": false,
         "move_notable": false,
         "vol_notable": false,
         "summary": "Historically moves about as much as a normal day.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
-          "median_abs_pct": 0.537,
-          "ratio": 1.11,
+          "median_abs_pct": 0.562,
+          "ratio": 1.13,
           "n": 39
         },
         "ndx": {
-          "median_abs_pct": 0.556,
-          "ratio": 0.81,
+          "median_abs_pct": 0.561,
+          "ratio": 0.79,
           "n": 39
         },
         "vol_crush": {
-          "median_pct": -0.241,
-          "excess_pct": 0.42,
+          "median_pct": -0.084,
+          "excess_pct": 0.583,
           "n": 126
         }
       }
@@ -926,7 +707,32 @@
       "note": "Census report on new homes started and permits issued. The most rate-sensitive corner of the economy, so a read on how policy is biting.",
       "fred_release_id": 27,
       "primary_source_url": "https://www.census.gov/construction/nrc/index.html",
-      "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis."
+      "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+      "typical_move": {
+        "ratio": 0.8,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": false,
+        "summary": "Historically moves less than a normal day (0.8x).",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.397,
+          "ratio": 0.8,
+          "n": 65
+        },
+        "ndx": {
+          "median_abs_pct": 0.584,
+          "ratio": 0.82,
+          "n": 65
+        },
+        "vol_crush": {
+          "median_pct": -0.687,
+          "excess_pct": -0.02,
+          "n": 228
+        }
+      }
     },
     {
       "id": "fred-jobless-claims-2026-12-17",
@@ -945,28 +751,28 @@
       "primary_source_url": "https://www.dol.gov/ui/data.pdf",
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "typical_move": {
-        "ratio": 1.05,
+        "ratio": 1.03,
         "notable": false,
         "move_notable": false,
         "vol_notable": false,
         "summary": "Historically moves about as much as a normal day.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.51,
-          "ratio": 1.05,
+          "ratio": 1.03,
           "n": 149
         },
         "ndx": {
-          "median_abs_pct": 0.687,
-          "ratio": 1.0,
-          "n": 150
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
         },
         "vol_crush": {
           "median_pct": -0.673,
-          "excess_pct": -0.012,
-          "n": 520
+          "excess_pct": -0.006,
+          "n": 519
         }
       }
     },
@@ -1029,28 +835,28 @@
       "confirmed_by": "bea.gov",
       "release_variant": "third",
       "typical_move": {
-        "ratio": 0.83,
+        "ratio": 0.81,
         "notable": true,
         "move_notable": true,
         "vol_notable": true,
         "summary": "Historically moves less than a normal day (0.8x). Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.402,
-          "ratio": 0.83,
+          "ratio": 0.81,
           "n": 36
         },
         "ndx": {
-          "median_abs_pct": 0.584,
-          "ratio": 0.85,
-          "n": 37
+          "median_abs_pct": 0.609,
+          "ratio": 0.86,
+          "n": 36
         },
         "vol_crush": {
-          "median_pct": -1.818,
-          "excess_pct": -1.157,
-          "n": 132
+          "median_pct": -1.802,
+          "excess_pct": -1.135,
+          "n": 131
         }
       }
     },
@@ -1069,7 +875,32 @@
       "note": "Census report on new homes started and permits issued. The most rate-sensitive corner of the economy, so a read on how policy is biting.",
       "fred_release_id": 27,
       "primary_source_url": "https://www.census.gov/construction/nrc/index.html",
-      "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis."
+      "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+      "typical_move": {
+        "ratio": 0.8,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": false,
+        "summary": "Historically moves less than a normal day (0.8x).",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.397,
+          "ratio": 0.8,
+          "n": 65
+        },
+        "ndx": {
+          "median_abs_pct": 0.584,
+          "ratio": 0.82,
+          "n": 65
+        },
+        "vol_crush": {
+          "median_pct": -0.687,
+          "excess_pct": -0.02,
+          "n": 228
+        }
+      }
     },
     {
       "id": "fred-pce-2026-12-23",
@@ -1090,27 +921,27 @@
       "bea_release_title": "Personal Income and Outlays, November 2026",
       "confirmed_by": "bea.gov",
       "typical_move": {
-        "ratio": 1.11,
+        "ratio": 1.05,
         "notable": false,
         "move_notable": false,
         "vol_notable": false,
         "summary": "Historically moves about as much as a normal day.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
-          "median_abs_pct": 0.536,
-          "ratio": 1.11,
-          "n": 34
+          "median_abs_pct": 0.523,
+          "ratio": 1.05,
+          "n": 35
         },
         "ndx": {
           "median_abs_pct": 0.718,
-          "ratio": 1.04,
+          "ratio": 1.01,
           "n": 35
         },
         "vol_crush": {
           "median_pct": -0.63,
-          "excess_pct": 0.031,
+          "excess_pct": 0.037,
           "n": 118
         }
       }
@@ -1132,27 +963,27 @@
       "primary_source_url": "https://www.census.gov/manufacturing/m3/index.html",
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "typical_move": {
-        "ratio": 1.07,
+        "ratio": 1.03,
         "notable": false,
         "move_notable": false,
         "vol_notable": false,
         "summary": "Historically moves about as much as a normal day.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
-          "median_abs_pct": 0.52,
-          "ratio": 1.07,
+          "median_abs_pct": 0.512,
+          "ratio": 1.03,
           "n": 74
         },
         "ndx": {
-          "median_abs_pct": 0.793,
-          "ratio": 1.15,
+          "median_abs_pct": 0.772,
+          "ratio": 1.09,
           "n": 74
         },
         "vol_crush": {
-          "median_pct": -1.107,
-          "excess_pct": -0.446,
+          "median_pct": -1.172,
+          "excess_pct": -0.505,
           "n": 246
         }
       }
@@ -1174,28 +1005,28 @@
       "primary_source_url": "https://www.dol.gov/ui/data.pdf",
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "typical_move": {
-        "ratio": 1.05,
+        "ratio": 1.03,
         "notable": false,
         "move_notable": false,
         "vol_notable": false,
         "summary": "Historically moves about as much as a normal day.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.51,
-          "ratio": 1.05,
+          "ratio": 1.03,
           "n": 149
         },
         "ndx": {
-          "median_abs_pct": 0.687,
-          "ratio": 1.0,
-          "n": 150
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
         },
         "vol_crush": {
           "median_pct": -0.673,
-          "excess_pct": -0.012,
-          "n": 520
+          "excess_pct": -0.006,
+          "n": 519
         }
       }
     },
@@ -1265,28 +1096,28 @@
       "primary_source_url": "https://www.dol.gov/ui/data.pdf",
       "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
       "typical_move": {
-        "ratio": 1.05,
+        "ratio": 1.03,
         "notable": false,
         "move_notable": false,
         "vol_notable": false,
         "summary": "Historically moves about as much as a normal day.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.51,
-          "ratio": 1.05,
+          "ratio": 1.03,
           "n": 149
         },
         "ndx": {
-          "median_abs_pct": 0.687,
-          "ratio": 1.0,
-          "n": 150
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
         },
         "vol_crush": {
           "median_pct": -0.673,
-          "excess_pct": -0.012,
-          "n": 520
+          "excess_pct": -0.006,
+          "n": 519
         }
       }
     },
@@ -1354,27 +1185,27 @@
       "computed": true,
       "holiday_adjusted": false,
       "typical_move": {
-        "ratio": 1.44,
+        "ratio": 1.43,
         "notable": true,
         "move_notable": true,
         "vol_notable": true,
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
-          "median_abs_pct": 0.697,
-          "ratio": 1.44,
+          "median_abs_pct": 0.707,
+          "ratio": 1.43,
           "n": 24
         },
         "ndx": {
-          "median_abs_pct": 0.819,
-          "ratio": 1.19,
+          "median_abs_pct": 0.882,
+          "ratio": 1.24,
           "n": 24
         },
         "vol_crush": {
-          "median_pct": -1.944,
-          "excess_pct": -1.283,
+          "median_pct": -1.858,
+          "excess_pct": -1.191,
           "n": 80
         }
       }
@@ -1428,27 +1259,27 @@
       "meeting_end_date": "2027-01-27",
       "has_sep": false,
       "typical_move": {
-        "ratio": 1.18,
+        "ratio": 1.15,
         "notable": true,
         "move_notable": false,
         "vol_notable": true,
         "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.571,
-          "ratio": 1.18,
+          "ratio": 1.15,
           "n": 24
         },
         "ndx": {
           "median_abs_pct": 0.642,
-          "ratio": 0.93,
+          "ratio": 0.9,
           "n": 24
         },
         "vol_crush": {
           "median_pct": -3.129,
-          "excess_pct": -2.468,
+          "excess_pct": -2.462,
           "n": 47
         }
       }
@@ -1564,27 +1395,27 @@
       "computed": true,
       "holiday_adjusted": false,
       "typical_move": {
-        "ratio": 1.44,
+        "ratio": 1.43,
         "notable": true,
         "move_notable": true,
         "vol_notable": true,
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
-          "median_abs_pct": 0.697,
-          "ratio": 1.44,
+          "median_abs_pct": 0.707,
+          "ratio": 1.43,
           "n": 24
         },
         "ndx": {
-          "median_abs_pct": 0.819,
-          "ratio": 1.19,
+          "median_abs_pct": 0.882,
+          "ratio": 1.24,
           "n": 24
         },
         "vol_crush": {
-          "median_pct": -1.944,
-          "excess_pct": -1.283,
+          "median_pct": -1.858,
+          "excess_pct": -1.191,
           "n": 80
         }
       }
@@ -1713,27 +1544,27 @@
       "meeting_end_date": "2027-03-17",
       "has_sep": true,
       "typical_move": {
-        "ratio": 1.18,
+        "ratio": 1.15,
         "notable": true,
         "move_notable": false,
         "vol_notable": true,
         "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.571,
-          "ratio": 1.18,
+          "ratio": 1.15,
           "n": 24
         },
         "ndx": {
           "median_abs_pct": 0.642,
-          "ratio": 0.93,
+          "ratio": 0.9,
           "n": 24
         },
         "vol_crush": {
           "median_pct": -3.129,
-          "excess_pct": -2.468,
+          "excess_pct": -2.462,
           "n": 47
         }
       }
@@ -1873,27 +1704,27 @@
       "computed": true,
       "holiday_adjusted": false,
       "typical_move": {
-        "ratio": 1.44,
+        "ratio": 1.43,
         "notable": true,
         "move_notable": true,
         "vol_notable": true,
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
-          "median_abs_pct": 0.697,
-          "ratio": 1.44,
+          "median_abs_pct": 0.707,
+          "ratio": 1.43,
           "n": 24
         },
         "ndx": {
-          "median_abs_pct": 0.819,
-          "ratio": 1.19,
+          "median_abs_pct": 0.882,
+          "ratio": 1.24,
           "n": 24
         },
         "vol_crush": {
-          "median_pct": -1.944,
-          "excess_pct": -1.283,
+          "median_pct": -1.858,
+          "excess_pct": -1.191,
           "n": 80
         }
       }
@@ -1931,27 +1762,27 @@
       "meeting_end_date": "2027-04-28",
       "has_sep": false,
       "typical_move": {
-        "ratio": 1.18,
+        "ratio": 1.15,
         "notable": true,
         "move_notable": false,
         "vol_notable": true,
         "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.571,
-          "ratio": 1.18,
+          "ratio": 1.15,
           "n": 24
         },
         "ndx": {
           "median_abs_pct": 0.642,
-          "ratio": 0.93,
+          "ratio": 0.9,
           "n": 24
         },
         "vol_crush": {
           "median_pct": -3.129,
-          "excess_pct": -2.468,
+          "excess_pct": -2.462,
           "n": 47
         }
       }
@@ -2051,27 +1882,27 @@
       "computed": true,
       "holiday_adjusted": false,
       "typical_move": {
-        "ratio": 1.44,
+        "ratio": 1.43,
         "notable": true,
         "move_notable": true,
         "vol_notable": true,
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
-          "median_abs_pct": 0.697,
-          "ratio": 1.44,
+          "median_abs_pct": 0.707,
+          "ratio": 1.43,
           "n": 24
         },
         "ndx": {
-          "median_abs_pct": 0.819,
-          "ratio": 1.19,
+          "median_abs_pct": 0.882,
+          "ratio": 1.24,
           "n": 24
         },
         "vol_crush": {
-          "median_pct": -1.944,
-          "excess_pct": -1.283,
+          "median_pct": -1.858,
+          "excess_pct": -1.191,
           "n": 80
         }
       }
@@ -2172,27 +2003,27 @@
       "meeting_end_date": "2027-06-09",
       "has_sep": true,
       "typical_move": {
-        "ratio": 1.18,
+        "ratio": 1.15,
         "notable": true,
         "move_notable": false,
         "vol_notable": true,
         "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.571,
-          "ratio": 1.18,
+          "ratio": 1.15,
           "n": 24
         },
         "ndx": {
           "median_abs_pct": 0.642,
-          "ratio": 0.93,
+          "ratio": 0.9,
           "n": 24
         },
         "vol_crush": {
           "median_pct": -3.129,
-          "excess_pct": -2.468,
+          "excess_pct": -2.462,
           "n": 47
         }
       }
@@ -2392,27 +2223,27 @@
       "computed": true,
       "holiday_adjusted": false,
       "typical_move": {
-        "ratio": 1.44,
+        "ratio": 1.43,
         "notable": true,
         "move_notable": true,
         "vol_notable": true,
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
-          "median_abs_pct": 0.697,
-          "ratio": 1.44,
+          "median_abs_pct": 0.707,
+          "ratio": 1.43,
           "n": 24
         },
         "ndx": {
-          "median_abs_pct": 0.819,
-          "ratio": 1.19,
+          "median_abs_pct": 0.882,
+          "ratio": 1.24,
           "n": 24
         },
         "vol_crush": {
-          "median_pct": -1.944,
-          "excess_pct": -1.283,
+          "median_pct": -1.858,
+          "excess_pct": -1.191,
           "n": 80
         }
       }
@@ -2450,27 +2281,27 @@
       "meeting_end_date": "2027-07-28",
       "has_sep": false,
       "typical_move": {
-        "ratio": 1.18,
+        "ratio": 1.15,
         "notable": true,
         "move_notable": false,
         "vol_notable": true,
         "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.571,
-          "ratio": 1.18,
+          "ratio": 1.15,
           "n": 24
         },
         "ndx": {
           "median_abs_pct": 0.642,
-          "ratio": 0.93,
+          "ratio": 0.9,
           "n": 24
         },
         "vol_crush": {
           "median_pct": -3.129,
-          "excess_pct": -2.468,
+          "excess_pct": -2.462,
           "n": 47
         }
       }
@@ -2570,27 +2401,27 @@
       "computed": true,
       "holiday_adjusted": false,
       "typical_move": {
-        "ratio": 1.44,
+        "ratio": 1.43,
         "notable": true,
         "move_notable": true,
         "vol_notable": true,
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
-          "median_abs_pct": 0.697,
-          "ratio": 1.44,
+          "median_abs_pct": 0.707,
+          "ratio": 1.43,
           "n": 24
         },
         "ndx": {
-          "median_abs_pct": 0.819,
-          "ratio": 1.19,
+          "median_abs_pct": 0.882,
+          "ratio": 1.24,
           "n": 24
         },
         "vol_crush": {
-          "median_pct": -1.944,
-          "excess_pct": -1.283,
+          "median_pct": -1.858,
+          "excess_pct": -1.191,
           "n": 80
         }
       }
@@ -2735,27 +2566,27 @@
       "meeting_end_date": "2027-09-15",
       "has_sep": true,
       "typical_move": {
-        "ratio": 1.18,
+        "ratio": 1.15,
         "notable": true,
         "move_notable": false,
         "vol_notable": true,
         "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.571,
-          "ratio": 1.18,
+          "ratio": 1.15,
           "n": 24
         },
         "ndx": {
           "median_abs_pct": 0.642,
-          "ratio": 0.93,
+          "ratio": 0.9,
           "n": 24
         },
         "vol_crush": {
           "median_pct": -3.129,
-          "excess_pct": -2.468,
+          "excess_pct": -2.462,
           "n": 47
         }
       }
@@ -2879,27 +2710,27 @@
       "computed": true,
       "holiday_adjusted": false,
       "typical_move": {
-        "ratio": 1.44,
+        "ratio": 1.43,
         "notable": true,
         "move_notable": true,
         "vol_notable": true,
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
-          "median_abs_pct": 0.697,
-          "ratio": 1.44,
+          "median_abs_pct": 0.707,
+          "ratio": 1.43,
           "n": 24
         },
         "ndx": {
-          "median_abs_pct": 0.819,
-          "ratio": 1.19,
+          "median_abs_pct": 0.882,
+          "ratio": 1.24,
           "n": 24
         },
         "vol_crush": {
-          "median_pct": -1.944,
-          "excess_pct": -1.283,
+          "median_pct": -1.858,
+          "excess_pct": -1.191,
           "n": 80
         }
       }
@@ -2937,27 +2768,27 @@
       "meeting_end_date": "2027-10-27",
       "has_sep": false,
       "typical_move": {
-        "ratio": 1.18,
+        "ratio": 1.15,
         "notable": true,
         "move_notable": false,
         "vol_notable": true,
         "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.571,
-          "ratio": 1.18,
+          "ratio": 1.15,
           "n": 24
         },
         "ndx": {
           "median_abs_pct": 0.642,
-          "ratio": 0.93,
+          "ratio": 0.9,
           "n": 24
         },
         "vol_crush": {
           "median_pct": -3.129,
-          "excess_pct": -2.468,
+          "excess_pct": -2.462,
           "n": 47
         }
       }
@@ -3074,27 +2905,27 @@
       "meeting_end_date": "2027-11-17",
       "has_sep": false,
       "typical_move": {
-        "ratio": 1.18,
+        "ratio": 1.15,
         "notable": true,
         "move_notable": false,
         "vol_notable": true,
         "summary": "Historically moves about as much as a normal day. Implied volatility usually drops into it (-3.1% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
           "median_abs_pct": 0.571,
-          "ratio": 1.18,
+          "ratio": 1.15,
           "n": 24
         },
         "ndx": {
           "median_abs_pct": 0.642,
-          "ratio": 0.93,
+          "ratio": 0.9,
           "n": 24
         },
         "vol_crush": {
           "median_pct": -3.129,
-          "excess_pct": -2.468,
+          "excess_pct": -2.462,
           "n": 47
         }
       }
@@ -3130,27 +2961,27 @@
       "computed": true,
       "holiday_adjusted": false,
       "typical_move": {
-        "ratio": 1.44,
+        "ratio": 1.43,
         "notable": true,
         "move_notable": true,
         "vol_notable": true,
         "summary": "Historically moves about 1.4x as much as a normal day. Implied volatility usually drops into it (-1.9% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
         "window": "recent",
-        "sample_start": "2023-11-02",
+        "sample_start": "2023-12-02",
         "vol_window": "full",
         "spx": {
-          "median_abs_pct": 0.697,
-          "ratio": 1.44,
+          "median_abs_pct": 0.707,
+          "ratio": 1.43,
           "n": 24
         },
         "ndx": {
-          "median_abs_pct": 0.819,
-          "ratio": 1.19,
+          "median_abs_pct": 0.882,
+          "ratio": 1.24,
           "n": 24
         },
         "vol_crush": {
-          "median_pct": -1.944,
-          "excess_pct": -1.283,
+          "median_pct": -1.858,
+          "excess_pct": -1.191,
           "n": 80
         }
       }
@@ -3334,16 +3165,48 @@
       "note": "US equity markets are closed for Christmas Day. CME equity index futures are also closed or on a holiday schedule -- check CME's calendar for the exact session.",
       "holiday_name": "Christmas Day",
       "computed": true
+    },
+    {
+      "id": "ism-manufacturing-pmi-2028-01-03",
+      "event_type": "ism_manufacturing_pmi",
+      "title": "ISM Manufacturing PMI (estimated)",
+      "start_utc": "2028-01-03T15:00:00Z",
+      "end_utc": "2028-01-03T15:30:00Z",
+      "all_day": false,
+      "date_et": "2028-01-03",
+      "time_et": "10:00",
+      "market_impact": "high",
+      "source": "computed",
+      "source_url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/",
+      "note": "Purchasing managers' index for manufacturing, normally released on the first business day of the month at 10:00am ET. A sub-50 print reads as contraction. Date is estimated from ISM's usual pattern -- confirm against ism.ws before trading it.",
+      "computed": true,
+      "approximate": true
+    },
+    {
+      "id": "ism-services-pmi-2028-01-05",
+      "event_type": "ism_services_pmi",
+      "title": "ISM Services PMI (estimated)",
+      "start_utc": "2028-01-05T15:00:00Z",
+      "end_utc": "2028-01-05T15:30:00Z",
+      "all_day": false,
+      "date_et": "2028-01-05",
+      "time_et": "10:00",
+      "market_impact": "high",
+      "source": "computed",
+      "source_url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-report-on-business/",
+      "note": "Purchasing managers' index for services, normally released on the third business day of the month at 10:00am ET. Services are the bulk of the US economy, so this often outweighs the manufacturing print. Date is estimated -- confirm against ism.ws before trading it.",
+      "computed": true,
+      "approximate": true
     }
   ],
   "typical_moves": {
     "sample_period": {
-      "start": "2016-11-01",
-      "end": "2026-11-01"
+      "start": "2016-12-01",
+      "end": "2026-12-01"
     },
     "recent_sample_period": {
-      "start": "2023-11-02",
-      "end": "2026-11-01"
+      "start": "2023-12-02",
+      "end": "2026-12-01"
     },
     "indices": {
       "SPX": "S&P 500",
@@ -3353,29 +3216,29 @@
     "caveat": "Past behaviour over a limited sample. Not a forecast, not investment advice, and no indication of direction.",
     "baseline": {
       "SPX": {
-        "n": 2510,
-        "mean_abs_pct": 0.736,
-        "median_abs_pct": 0.502,
-        "p90_abs_pct": 1.605,
+        "n": 2511,
+        "mean_abs_pct": 0.744,
+        "median_abs_pct": 0.507,
+        "p90_abs_pct": 1.615,
         "max_abs_pct": 11.984,
-        "share_up": 0.548
+        "share_up": 0.547
       },
       "NDX": {
         "n": 2512,
-        "mean_abs_pct": 0.997,
-        "median_abs_pct": 0.712,
-        "p90_abs_pct": 2.202,
+        "mean_abs_pct": 1.009,
+        "median_abs_pct": 0.717,
+        "p90_abs_pct": 2.231,
         "max_abs_pct": 12.193,
-        "share_up": 0.566
+        "share_up": 0.565
       }
     },
     "vix_baseline": {
       "n": 2546,
-      "median_pct": -0.661,
-      "mean_pct": 0.331,
-      "share_falling": 0.546
+      "median_pct": -0.667,
+      "mean_pct": 0.356,
+      "share_falling": 0.547
     },
     "vix_source": "Cboe daily VIX history (cboe.com), used for the vol-crush measure.",
-    "generated_at_utc": "2026-11-01T11:34:48Z"
+    "generated_at_utc": "2026-12-01T23:19:34Z"
   }
 }
