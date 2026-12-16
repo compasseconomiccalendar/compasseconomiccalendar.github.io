@@ -59,6 +59,11 @@ SCHEMA_VERSION = "1.0.0"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = REPO_ROOT / "output" / "calendar.json"
 OVERRIDES_PATH = REPO_ROOT / "data" / "overrides.json"
+BLS_SCHEDULE_PATH = REPO_ROOT / "data" / "bls_schedule.json"
+BLS_SCHEDULE_SOURCE = "BLS schedule"
+# Warn when the curated BLS schedule ends this many days before the window end,
+# i.e. next year's dates need copying in (BLS posts them each autumn).
+BLS_SCHEDULE_STALE_DAYS = 45
 
 ET = ZoneInfo("America/New_York")
 UTC = timezone.utc
@@ -1048,6 +1053,79 @@ def fetch_fred_events(
 
 
 # --------------------------------------------------------------------------
+# Source: curated BLS schedule (fills the months past FRED's horizon)
+# --------------------------------------------------------------------------
+
+def load_bls_schedule(path: Path = BLS_SCHEDULE_PATH) -> Dict[str, Any]:
+    """Read data/bls_schedule.json, or an empty schedule if the file is absent."""
+    if not path.exists():
+        return {"releases": {}}
+    with path.open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def build_bls_schedule_events(
+    window: Tuple[date, date],
+    existing: List[Dict[str, Any]],
+    schedule: Optional[Dict[str, Any]] = None,
+) -> List[Dict[str, Any]]:
+    """Events for curated BLS release dates that FRED has not published yet.
+
+    FRED carries only a few months of future release dates (docs/RESEARCH.md
+    1.2) and bls.gov forbids scraping, so CPI and the jobs report vanished from
+    the feed past FRED's horizon. data/bls_schedule.json holds the schedule BLS
+    publishes each autumn, copied by hand.
+
+    FRED stays authoritative: a curated date is used only if it falls after the
+    last FRED date for that release and no FRED event for it sits within ten
+    days (a rescheduled release), so the two never duplicate.
+    """
+    schedule = schedule if schedule is not None else load_bls_schedule()
+    meta_by_slug = {meta["slug"]: meta for meta in FRED_RELEASES}
+    start_bound, end_bound = window
+    events: List[Dict[str, Any]] = []
+
+    for slug, release in (schedule.get("releases") or {}).items():
+        meta = meta_by_slug.get(slug)
+        if not meta:
+            raise ValueError(f"bls_schedule.json: unknown release slug {slug!r}")
+        event_type = f"macro_release_{slug.replace('-', '_')}"
+        fred_days = sorted(
+            parse_date(event["date_et"]) for event in existing
+            if event["event_type"] == event_type and event.get("source") == "FRED"
+        )
+        fred_last = fred_days[-1] if fred_days else None
+
+        for entry in release.get("dates", []):
+            day = parse_date(entry.get("date"))
+            if not day:
+                raise ValueError(f"bls_schedule.json: bad date in {slug}: {entry!r}")
+            if not (start_bound <= day <= end_bound):
+                continue
+            if fred_last and day <= fred_last:
+                continue
+            if any(abs((day - fred_day).days) <= 10 for fred_day in fred_days):
+                continue
+            events.append(make_event(
+                # Same id FRED will give this date once it posts it, so the hand-off is
+                # invisible: per-event reminders (keyed on id) and calendar UIDs survive.
+                event_id=f"fred-{slug}-{day.isoformat()}",
+                event_type=event_type,
+                title=meta["title"],
+                day=day,
+                time_et=entry.get("time_et") or meta["time_et"],
+                market_impact=meta["market_impact"],
+                source=BLS_SCHEDULE_SOURCE,
+                source_url=release.get("source_url") or meta["primary_source"],
+                note=(f"{meta['note']} Date from the published BLS schedule; FRED has not "
+                      "posted it yet."),
+                reference_month=entry.get("reference_month"),
+                schedule_checked=schedule.get("checked"),
+            ))
+    return events
+
+
+# --------------------------------------------------------------------------
 # Enrichment: BEA schedule
 # --------------------------------------------------------------------------
 
@@ -1907,7 +1985,10 @@ def build_coverage(events: List[Dict[str, Any]], window: Tuple[date, date]) -> D
     warnings: List[str] = []
 
     for name, (horizon, matches) in families.items():
-        dates = sorted(event["date_et"] for event in events if matches(event["event_type"]))
+        dates = sorted(
+            event["date_et"] for event in events
+            if matches(event["event_type"]) and event.get("source") != BLS_SCHEDULE_SOURCE
+        )
         if not dates:
             summary[name] = {
                 "horizon": horizon, "event_count": 0,
@@ -1937,6 +2018,23 @@ def build_coverage(events: List[Dict[str, Any]], window: Tuple[date, date]) -> D
                 "Treat later months as incomplete, not empty."
             )
 
+    curated = sorted(event["date_et"] for event in events if event.get("source") == BLS_SCHEDULE_SOURCE)
+    if curated and "macro_releases" in summary:
+        types = sorted({event["event_type"] for event in events if event.get("source") == BLS_SCHEDULE_SOURCE})
+        summary["macro_releases"]["bls_schedule_through"] = curated[-1]
+        summary["macro_releases"]["bls_schedule_types"] = types
+        names = ", ".join(t.replace("macro_release_", "").replace("_", " ") for t in types)
+        warnings.append(
+            f"macro_releases: {names} dates continue through {curated[-1]} from the "
+            "published BLS schedule (data/bls_schedule.json); other releases stop where FRED does."
+        )
+        gap = (window_end - parse_date(curated[-1])).days
+        if gap > BLS_SCHEDULE_STALE_DAYS:
+            warnings.append(
+                f"bls_schedule.json ends {curated[-1]}, {gap} days short of the window end: "
+                "copy next year's dates in from bls.gov."
+            )
+
     return {"window_end": window_end.isoformat(), "families": summary, "warnings": warnings}
 
 
@@ -1962,11 +2060,14 @@ def build_document(events: List[Dict[str, Any]], window: Tuple[date, date]) -> D
             "fred": FRED_ATTRIBUTION,
             "fred_terms_url": FRED_TERMS_URL,
             "treasury": "TreasuryDirect auction data is public domain (CC0).",
+            "bls": "BLS release schedules are U.S. government works in the public domain.",
             "federal_reserve": "FOMC calendar data is a U.S. government work in the public domain.",
         },
         "sources": [
             {"name": "Federal Reserve FOMC calendar", "url": FOMC_URL},
             {"name": "FRED API", "url": "https://fred.stlouisfed.org/docs/api/fred/"},
+            {"name": "BLS release schedule (curated, CPI and jobs report past FRED's horizon)",
+             "url": "https://www.bls.gov/schedule/"},
             {"name": "TreasuryDirect", "url": "https://www.treasurydirect.gov/auctions/announcements-data-results/"},
             {"name": "CME equity index roll dates", "url": "https://www.cmegroup.com/trading/equity-index/rolldates.html"},
         ],
@@ -2038,6 +2139,12 @@ def main() -> int:
             failures.append(message)
         else:
             run_source("FRED releases", lambda: fetch_fred_events(session, api_key, window))
+
+    # After FRED, so curated BLS dates fill only the months FRED has not reached.
+    run_source(
+        "BLS schedule (curated, past FRED's horizon)",
+        lambda: build_bls_schedule_events(window, events),
+    )
 
     if not args.skip_treasury:
         run_source("Treasury auctions", lambda: fetch_treasury_events(session, window))
