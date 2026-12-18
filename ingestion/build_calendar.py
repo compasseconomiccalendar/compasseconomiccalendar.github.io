@@ -2066,7 +2066,7 @@ def build_document(events: List[Dict[str, Any]], window: Tuple[date, date]) -> D
         "sources": [
             {"name": "Federal Reserve FOMC calendar", "url": FOMC_URL},
             {"name": "FRED API", "url": "https://fred.stlouisfed.org/docs/api/fred/"},
-            {"name": "BLS release schedule (curated, CPI and jobs report past FRED's horizon)",
+            {"name": "BLS release schedule (curated, CPI, jobs report and PPI past FRED's horizon)",
              "url": "https://www.bls.gov/schedule/"},
             {"name": "TreasuryDirect", "url": "https://www.treasurydirect.gov/auctions/announcements-data-results/"},
             {"name": "CME equity index roll dates", "url": "https://www.cmegroup.com/trading/equity-index/rolldates.html"},
