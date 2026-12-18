@@ -1124,7 +1124,7 @@ def build_bls_schedule_events(
                 note=(f"{meta['note']} Date from the published BLS schedule; FRED has not "
                       "posted it yet."),
                 reference_month=entry.get("reference_month"),
-                schedule_checked=schedule.get("checked"),
+                schedule_checked=release.get("checked") or schedule.get("checked"),
             ))
     return events
 
@@ -2092,7 +2092,7 @@ def build_document(
         "sources": [
             {"name": "Federal Reserve FOMC calendar", "url": FOMC_URL},
             {"name": "FRED API", "url": "https://fred.stlouisfed.org/docs/api/fred/"},
-            {"name": "BLS release schedule (curated, CPI and jobs report past FRED's horizon)",
+            {"name": "BLS release schedule (curated, CPI, jobs report and PPI past FRED's horizon)",
              "url": "https://www.bls.gov/schedule/"},
             {"name": "TreasuryDirect", "url": "https://www.treasurydirect.gov/auctions/announcements-data-results/"},
             {"name": "CME equity index roll dates", "url": "https://www.cmegroup.com/trading/equity-index/rolldates.html"},
