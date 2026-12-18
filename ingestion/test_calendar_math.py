@@ -314,6 +314,22 @@ class TestCoverage(unittest.TestCase):
         self.assertEqual(coverage["families"]["fomc"]["event_count"], 0)
         self.assertIsNone(coverage["families"]["fomc"]["confirmed_through"])
 
+    def test_fed_board_empty_with_live_source_is_ok(self):
+        window = (date(2026, 12, 18), date(2028, 1, 18))
+        coverage = build_coverage([], window, {"fed_board_entries": 2627})
+        board = coverage["families"]["fed_board"]
+        self.assertTrue(board["empty_ok"])
+        self.assertEqual(board["source_entries"], 2627)
+        self.assertNotIn("empty_ok", coverage["families"]["fomc"])        # only listed families
+        self.assertTrue(any("nothing is scheduled yet" in w for w in coverage["warnings"]))
+
+    def test_fed_board_empty_without_source_stats_is_not_ok(self):
+        # Source failed (or never ran): no stats, so the live check must still fail.
+        window = (date(2026, 12, 18), date(2028, 1, 18))
+        for stats in (None, {}, {"fed_board_entries": 0}):
+            board = build_coverage([], window, stats)["families"]["fed_board"]
+            self.assertNotIn("empty_ok", board, stats)
+
 
 class TestClockParsing(unittest.TestCase):
     def test_treasury_closing_times(self):

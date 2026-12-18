@@ -903,7 +903,8 @@ def build_fed_board_events(
 
 
 def fetch_fed_board_events(
-    session: requests.Session, window: Tuple[date, date]
+    session: requests.Session, window: Tuple[date, date],
+    stats: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     response = session.get(FED_BOARD_CALENDAR_URL, timeout=HTTP_TIMEOUT)
     response.raise_for_status()
@@ -913,6 +914,9 @@ def fetch_fed_board_events(
     if not isinstance(entries, list) or not entries:
         raise RuntimeError("Fed Board calendar returned no events")
     events = build_fed_board_events(entries, window)
+    if stats is not None:
+        # Lets coverage tell "the Board has nothing scheduled yet" from "the source broke".
+        stats["fed_board_entries"] = len(entries)
     print(f"  fed board calendar: {len(entries)} entries, {len(events)} kept")
     return events
 
@@ -1952,7 +1956,17 @@ def validate(events: List[Dict[str, Any]]) -> None:
         raise ValueError("calendar validation failed:\n  " + "\n  ".join(problems[:25]))
 
 
-def build_coverage(events: List[Dict[str, Any]], window: Tuple[date, date]) -> Dict[str, Any]:
+# Families that can be legitimately empty for a while. The Board posts speeches and
+# testimony only a week or two ahead, so over the holidays its calendar can hold
+# nothing in the window even though the source is fine. The value is the
+# source_stats key that proves the source answered with real entries.
+MAY_BE_EMPTY = {"fed_board": "fed_board_entries"}
+
+
+def build_coverage(
+    events: List[Dict[str, Any]], window: Tuple[date, date],
+    source_stats: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
     """Describe how far each family of events actually reaches.
 
     Computed families (futures, refunding) run to the end of the window by
@@ -1995,7 +2009,16 @@ def build_coverage(events: List[Dict[str, Any]], window: Tuple[date, date]) -> D
                 "first_event": None, "confirmed_through": None,
                 "complete_to_window_end": False,
             }
-            warnings.append(f"{name}: no events in the window.")
+            entries = (source_stats or {}).get(MAY_BE_EMPTY.get(name, ""))
+            if entries:
+                summary[name]["empty_ok"] = True
+                summary[name]["source_entries"] = entries
+                warnings.append(
+                    f"{name}: no events in the window, but the source answered with "
+                    f"{entries} entries, so nothing is scheduled yet rather than broken."
+                )
+            else:
+                warnings.append(f"{name}: no events in the window.")
             continue
 
         last = parse_date(dates[-1])
@@ -2038,7 +2061,10 @@ def build_coverage(events: List[Dict[str, Any]], window: Tuple[date, date]) -> D
     return {"window_end": window_end.isoformat(), "families": summary, "warnings": warnings}
 
 
-def build_document(events: List[Dict[str, Any]], window: Tuple[date, date]) -> Dict[str, Any]:
+def build_document(
+    events: List[Dict[str, Any]], window: Tuple[date, date],
+    source_stats: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
     events.sort(key=lambda event: (event["start_utc"], event["id"]))
 
     counts: Dict[str, int] = {}
@@ -2072,7 +2098,7 @@ def build_document(events: List[Dict[str, Any]], window: Tuple[date, date]) -> D
             {"name": "CME equity index roll dates", "url": "https://www.cmegroup.com/trading/equity-index/rolldates.html"},
         ],
         "counts": {"total": len(events), "by_event_type": counts, "by_market_impact": impact_counts},
-        "coverage": build_coverage(events, window),
+        "coverage": build_coverage(events, window, source_stats),
         "market_hours": MARKET_HOURS,
         "events": events,
     }
@@ -2112,6 +2138,7 @@ def main() -> int:
 
     events: List[Dict[str, Any]] = []
     failures: List[str] = []
+    source_stats: Dict[str, Any] = {}
 
     def run_source(name: str, fetch) -> None:
         print(f"- {name}")
@@ -2126,7 +2153,7 @@ def main() -> int:
 
     if not args.skip_fomc:
         run_source("FOMC calendar", lambda: fetch_fomc_events(session, window))
-        run_source("Fed Board calendar", lambda: fetch_fed_board_events(session, window))
+        run_source("Fed Board calendar", lambda: fetch_fed_board_events(session, window, source_stats))
 
     if not args.skip_fred:
         api_key = os.environ.get("FRED_API_KEY", "").strip()
@@ -2187,7 +2214,7 @@ def main() -> int:
     events = apply_overrides(events)
     validate(events)
 
-    document = build_document(events, window)
+    document = build_document(events, window, source_stats)
     if typical_moves_meta:
         document["typical_moves"] = typical_moves_meta
     if failures:
