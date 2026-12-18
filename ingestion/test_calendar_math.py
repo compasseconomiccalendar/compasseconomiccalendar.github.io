@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_calendar import (  # noqa: E402
     _parse_fomc_row_dates,
     BLS_SCHEDULE_PATH,
+    build_bea_schedule_events,
     build_bls_schedule_events,
     build_coverage,
     load_bls_schedule,
@@ -37,6 +38,7 @@ from build_calendar import (  # noqa: E402
     last_weekday,
     make_event,
     nth_business_day,
+    merge_bea_schedules,
     parse_bea_schedule,
     parse_clock,
     third_friday,
@@ -238,6 +240,94 @@ def _macro_event(event_type, day, time_et="08:30", impact="medium"):
         source="FRED", source_url="https://fred.stlouisfed.org/releases/53",
         note="placeholder",
     )
+
+
+# bea.gov/news/schedule/next-year: the title sits in td.release-title and the last
+# cell is an empty link column (taken from the live page, 2026-12-18).
+BEA_NEXT_YEAR_HTML = """
+<table>
+  <tr><th>Year 2027</th></tr>
+  <tr class="scheduled-releases-type-press">
+    <td class="scheduled-date no-wrap"><div class="release-date">January 28</div> <small class="text-muted">8:30 AM</small></td>
+    <td class="views-field"><div class="icon-letter"><span class="caps">N</span><span class="tail">ews</span></div></td>
+    <td class="release-title views-field">GDP (Advance Estimate), 4th Quarter and Year 2026</td>
+    <td class="views-field views-field-field-scheduled-release-url"> </td></tr>
+  <tr class="scheduled-releases-type-press">
+    <td class="scheduled-date no-wrap"><div class="release-date">January 28</div> <small class="text-muted">8:30 AM</small></td>
+    <td class="views-field"><div class="icon-letter"><span class="caps">N</span><span class="tail">ews</span></div></td>
+    <td class="release-title views-field">Personal Income and Outlays, December 2026</td>
+    <td class="views-field views-field-field-scheduled-release-url"> </td></tr>
+  <tr class="scheduled-releases-type-press">
+    <td class="scheduled-date no-wrap"><div class="release-date">February 25</div> <small class="text-muted">8:30 AM</small></td>
+    <td class="views-field"><div class="icon-letter"><span class="caps">N</span><span class="tail">ews</span></div></td>
+    <td class="release-title views-field">GDP (Second Estimate), 4th Quarter and Year 2026</td>
+    <td class="views-field views-field-field-scheduled-release-url"> </td></tr>
+  <tr class="scheduled-releases-type-press">
+    <td class="scheduled-date no-wrap"><div class="release-date">March 24</div> <small class="text-muted">8:30 AM</small></td>
+    <td class="views-field"><div class="icon-letter"><span class="caps">N</span><span class="tail">ews</span></div></td>
+    <td class="release-title views-field">Gross Domestic Product by State and Personal Income by State, 4th Quarter 2026</td>
+    <td class="views-field views-field-field-scheduled-release-url"> </td></tr>
+</table>
+"""
+
+
+class TestBeaScheduleEvents(unittest.TestCase):
+    """GDP and PCE past FRED's horizon come from BEA's published schedule."""
+
+    WINDOW = (date(2026, 12, 1), date(2027, 12, 31))
+
+    @staticmethod
+    def fred(slug, day):
+        return make_event(
+            event_id=f"fred-{slug}-{day}", event_type=f"macro_release_{slug}",
+            title="x", day=date.fromisoformat(day), time_et="08:30", market_impact="high",
+            source="FRED", source_url="https://fred.stlouisfed.org", note="x")
+
+    def schedule(self):
+        return merge_bea_schedules(parse_bea_schedule(BEA_HTML), parse_bea_schedule(BEA_NEXT_YEAR_HTML))
+
+    def test_next_year_page_titles_parse(self):
+        rows = parse_bea_schedule(BEA_NEXT_YEAR_HTML)
+        titles = [entry["title"] for entry in rows[date(2027, 1, 28)]]
+        self.assertEqual(titles, ["GDP (Advance Estimate), 4th Quarter and Year 2026",
+                                  "Personal Income and Outlays, December 2026"])
+        self.assertEqual(rows[date(2027, 1, 28)][0]["variant"], "advance")
+
+    def test_merge_drops_repeated_rows(self):
+        page = parse_bea_schedule(BEA_NEXT_YEAR_HTML)
+        merged = merge_bea_schedules(page, parse_bea_schedule(BEA_NEXT_YEAR_HTML))
+        self.assertEqual(len(merged[date(2027, 1, 28)]), 2)
+
+    def test_fills_after_fred_with_fred_ids_and_variant_impact(self):
+        existing = [self.fred("gdp", "2026-12-23"), self.fred("pce", "2026-12-23")]
+        got = build_bea_schedule_events(self.WINDOW, existing, self.schedule())
+        by_id = {e["id"]: e for e in got}
+        self.assertEqual(sorted(by_id), ["fred-gdp-2027-01-28", "fred-gdp-2027-02-25", "fred-pce-2027-01-28"])
+        self.assertEqual(by_id["fred-gdp-2027-01-28"]["market_impact"], "high")       # advance
+        self.assertEqual(by_id["fred-gdp-2027-02-25"]["market_impact"], "medium")     # second
+        self.assertEqual(by_id["fred-gdp-2027-01-28"]["title"], "GDP (Advance Estimate)")
+        self.assertEqual(by_id["fred-pce-2027-01-28"]["market_impact"], "high")
+        self.assertEqual(by_id["fred-pce-2027-01-28"]["source"], "BEA schedule")
+        self.assertEqual(by_id["fred-pce-2027-01-28"]["start_utc"], "2027-01-28T13:30:00Z")
+        # State GDP (no estimate variant) is not the headline GDP release.
+        self.assertNotIn("fred-gdp-2027-03-24", by_id)
+
+    def test_fred_wins_and_reschedules_absorb(self):
+        # FRED already has Jan 28 GDP; a BEA date within ten days of a FRED date is skipped.
+        existing = [self.fred("gdp", "2027-01-28"), self.fred("pce", "2027-01-20")]
+        got = {e["id"] for e in build_bea_schedule_events(self.WINDOW, existing, self.schedule())}
+        self.assertNotIn("fred-gdp-2027-01-28", got)
+        self.assertNotIn("fred-pce-2027-01-28", got)
+        self.assertIn("fred-gdp-2027-02-25", got)
+
+    def test_coverage_reports_bea_separately(self):
+        existing = [self.fred("gdp", "2026-12-23")]
+        added = build_bea_schedule_events(self.WINDOW, existing, self.schedule())
+        cov = build_coverage(existing + added, self.WINDOW)
+        macro = cov["families"]["macro_releases"]
+        self.assertEqual(macro["confirmed_through"], "2026-12-23")                   # FRED only
+        self.assertEqual(macro["bea_schedule_through"], "2027-02-25")
+        self.assertEqual(macro["bea_schedule_types"], ["macro_release_gdp", "macro_release_pce"])
 
 
 class TestBeaSchedule(unittest.TestCase):

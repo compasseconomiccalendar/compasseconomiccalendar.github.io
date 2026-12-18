@@ -298,6 +298,10 @@ FRED_RELEASES = [
 # than to add events. Note it buys no extra forward coverage -- BEA's page
 # ends on the same date FRED's last GDP entry does.
 BEA_SCHEDULE_URL = "https://www.bea.gov/news/schedule"
+# BEA posts the whole next calendar year here (checked 2026-12-18: 2027 in full),
+# which is what carries GDP and PCE past FRED's horizon.
+BEA_NEXT_YEAR_URL = "https://www.bea.gov/news/schedule/next-year"
+BEA_SCHEDULE_SOURCE = "BEA schedule"
 
 # (needle in the BEA release title, variant tag, market impact)
 GDP_VARIANTS = (
@@ -1156,7 +1160,13 @@ def parse_bea_schedule(html: str) -> Dict[date, List[Dict[str, Any]]]:
         if year is None or len(cells) < 3:
             continue
 
-        when, title = cells[0], cells[-1]
+        when = cells[0]
+        # The title lives in td.release-title; the last cell is a link column that is
+        # empty on the next-year page, so cells[-1] is only a fallback.
+        title_cell = row.select_one("td.release-title")
+        title = title_cell.get_text(" ", strip=True) if title_cell else cells[-1]
+        if not title:
+            continue
         # "October 29 8:30 AM" -> month, day, time
         match = re.match(
             r"^([A-Za-z]+)\s+(\d{1,2})\s+(\d{1,2}:\d{2}\s*[APap]\.?[Mm]\.?)$", when
@@ -1234,6 +1244,93 @@ def enrich_from_bea(
         enriched += 1
 
     return enriched
+
+
+def merge_bea_schedules(
+    *schedules: Dict[date, List[Dict[str, Any]]]
+) -> Dict[date, List[Dict[str, Any]]]:
+    """Combine the current-year and next-year pages, dropping repeated rows."""
+    merged: Dict[date, List[Dict[str, Any]]] = {}
+    for schedule in schedules:
+        for day, entries in schedule.items():
+            bucket = merged.setdefault(day, [])
+            for entry in entries:
+                if all(entry["title"] != seen["title"] for seen in bucket):
+                    bucket.append(entry)
+    return merged
+
+
+def _bea_match(slug: str, entries: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The BEA row for the headline GDP or Personal Income and Outlays release."""
+    for entry in entries:
+        title = entry["title"].lower()
+        if slug == "gdp" and entry["variant"] and title.startswith("gdp"):
+            return entry
+        if slug == "pce" and "personal income and outlays" in title:
+            return entry
+    return None
+
+
+def build_bea_schedule_events(
+    window: Tuple[date, date],
+    existing: List[Dict[str, Any]],
+    schedule: Dict[date, List[Dict[str, Any]]],
+) -> List[Dict[str, Any]]:
+    """GDP and PCE events from BEA's own schedule, for dates FRED has not posted.
+
+    Same hand-off as the BLS schedule: a BEA date is used only after FRED's last
+    date for that release and not within ten days of any FRED date, and it gets
+    FRED's event id, so nothing duplicates and reminders survive when FRED
+    catches up. Unlike the BLS file this needs no upkeep: BEA publishes it.
+    """
+    meta_by_slug = {meta["slug"]: meta for meta in FRED_RELEASES}
+    impact_by_variant = {tag: impact for _, tag, impact in GDP_VARIANTS}
+    start_bound, end_bound = window
+    events: List[Dict[str, Any]] = []
+
+    for slug in ("gdp", "pce"):
+        meta = meta_by_slug[slug]
+        event_type = f"macro_release_{slug}"
+        fred_days = sorted(
+            parse_date(event["date_et"]) for event in existing
+            if event["event_type"] == event_type and event.get("source") == "FRED"
+        )
+        fred_last = fred_days[-1] if fred_days else None
+
+        for day in sorted(schedule):
+            if not (start_bound <= day <= end_bound):
+                continue
+            if fred_last and day <= fred_last:
+                continue
+            if any(abs((day - fred_day).days) <= 10 for fred_day in fred_days):
+                continue
+            match = _bea_match(slug, schedule[day])
+            if not match:
+                continue
+
+            title, impact, note = meta["title"], meta["market_impact"], meta["note"]
+            extra: Dict[str, Any] = {}
+            if slug == "gdp":
+                variant = match["variant"]
+                title = f"GDP ({variant.title()} Estimate)"
+                impact = impact_by_variant[variant]
+                note = GDP_VARIANT_NOTES[variant]
+                extra["release_variant"] = variant
+            events.append(make_event(
+                event_id=f"fred-{slug}-{day.isoformat()}",
+                event_type=event_type,
+                title=title,
+                day=day,
+                time_et=match["time_et"] or meta["time_et"],
+                market_impact=impact,
+                source=BEA_SCHEDULE_SOURCE,
+                source_url=BEA_SCHEDULE_URL,
+                note=f"{note} Date from the published BEA schedule; FRED has not posted it yet.",
+                bea_release_title=match["title"],
+                confirmed_by="bea.gov",
+                **extra,
+            ))
+    return events
 
 
 def retime_event(event: Dict[str, Any], time_et: str) -> None:
@@ -1963,6 +2060,11 @@ def validate(events: List[Dict[str, Any]]) -> None:
 MAY_BE_EMPTY = {"fed_board": "fed_board_entries"}
 
 
+# Sources that extend FRED's releases from a published agency schedule. Coverage
+# keeps confirmed_through on FRED alone and reports these separately.
+SCHEDULE_SOURCES = (BLS_SCHEDULE_SOURCE, BEA_SCHEDULE_SOURCE)
+
+
 def build_coverage(
     events: List[Dict[str, Any]], window: Tuple[date, date],
     source_stats: Optional[Dict[str, Any]] = None,
@@ -2001,7 +2103,7 @@ def build_coverage(
     for name, (horizon, matches) in families.items():
         dates = sorted(
             event["date_et"] for event in events
-            if matches(event["event_type"]) and event.get("source") != BLS_SCHEDULE_SOURCE
+            if matches(event["event_type"]) and event.get("source") not in SCHEDULE_SOURCES
         )
         if not dates:
             summary[name] = {
@@ -2041,6 +2143,17 @@ def build_coverage(
                 "Treat later months as incomplete, not empty."
             )
 
+    bea = sorted(event["date_et"] for event in events if event.get("source") == BEA_SCHEDULE_SOURCE)
+    if bea and "macro_releases" in summary:
+        types = sorted({event["event_type"] for event in events if event.get("source") == BEA_SCHEDULE_SOURCE})
+        summary["macro_releases"]["bea_schedule_through"] = bea[-1]
+        summary["macro_releases"]["bea_schedule_types"] = types
+        names = ", ".join(t.replace("macro_release_", "").replace("_", " ") for t in types)
+        warnings.append(
+            f"macro_releases: {names} dates continue through {bea[-1]} from the "
+            "published BEA schedule (bea.gov/news/schedule)."
+        )
+
     curated = sorted(event["date_et"] for event in events if event.get("source") == BLS_SCHEDULE_SOURCE)
     if curated and "macro_releases" in summary:
         types = sorted({event["event_type"] for event in events if event.get("source") == BLS_SCHEDULE_SOURCE})
@@ -2049,7 +2162,8 @@ def build_coverage(
         names = ", ".join(t.replace("macro_release_", "").replace("_", " ") for t in types)
         warnings.append(
             f"macro_releases: {names} dates continue through {curated[-1]} from the "
-            "published BLS schedule (data/bls_schedule.json); other releases stop where FRED does."
+            "published BLS schedule (data/bls_schedule.json); releases without a "
+            "published schedule stop where FRED does."
         )
         gap = (window_end - parse_date(curated[-1])).days
         if gap > BLS_SCHEDULE_STALE_DAYS:
@@ -2087,6 +2201,7 @@ def build_document(
             "fred_terms_url": FRED_TERMS_URL,
             "treasury": "TreasuryDirect auction data is public domain (CC0).",
             "bls": "BLS release schedules are U.S. government works in the public domain.",
+            "bea": "BEA release schedules are U.S. government works in the public domain.",
             "federal_reserve": "FOMC calendar data is a U.S. government work in the public domain.",
         },
         "sources": [
@@ -2094,6 +2209,8 @@ def build_document(
             {"name": "FRED API", "url": "https://fred.stlouisfed.org/docs/api/fred/"},
             {"name": "BLS release schedule (curated, CPI, jobs report and PPI past FRED's horizon)",
              "url": "https://www.bls.gov/schedule/"},
+            {"name": "BEA release schedule (GDP and PCE past FRED's horizon)",
+             "url": BEA_SCHEDULE_URL},
             {"name": "TreasuryDirect", "url": "https://www.treasurydirect.gov/auctions/announcements-data-results/"},
             {"name": "CME equity index roll dates", "url": "https://www.cmegroup.com/trading/equity-index/rolldates.html"},
         ],
@@ -2189,14 +2306,25 @@ def main() -> int:
     # BEA enrichment is deliberately non-fatal: if it fails the calendar is
     # still complete and correct, just with coarser GDP impact ratings.
     if not args.skip_bea:
-        print("- BEA schedule (enrichment)")
-        try:
-            response = session.get(BEA_SCHEDULE_URL, timeout=HTTP_TIMEOUT)
-            response.raise_for_status()
-            enriched = enrich_from_bea(events, parse_bea_schedule(response.text))
+        print("- BEA schedule (enrichment, and GDP/PCE past FRED's horizon)")
+        pages = []
+        for url in (BEA_SCHEDULE_URL, BEA_NEXT_YEAR_URL):
+            try:
+                response = session.get(url, timeout=HTTP_TIMEOUT)
+                response.raise_for_status()
+                pages.append(parse_bea_schedule(response.text))
+            except Exception as exc:  # noqa: BLE001
+                print(f"  ! BEA page skipped ({url}): {exc}", file=sys.stderr)
+        if pages:
+            schedule = merge_bea_schedules(*pages)
+            enriched = enrich_from_bea(events, schedule)
             print(f"  refined {enriched} GDP/PCE event(s)")
-        except Exception as exc:  # noqa: BLE001
-            print(f"  ! BEA enrichment skipped: {exc}", file=sys.stderr)
+            try:
+                added = build_bea_schedule_events(window, events, schedule)
+                events.extend(added)
+                print(f"  {len(added)} GDP/PCE event(s) from the BEA schedule")
+            except Exception as exc:  # noqa: BLE001
+                print(f"  ! BEA schedule events skipped: {exc}", file=sys.stderr)
 
     if failures and not args.allow_partial:
         print(

@@ -66,8 +66,8 @@ under the M3 survey name), and FRED spells it `Manufacturer's` — singular.
 
 > ⚠️ **Forward coverage is only ~5 months.** FRED carries what upstream reports
 > to it; measured 2026-07-28 it ran to 2026-12-31 while FOMC and futures ran to
-> 2027-08. Nothing scrapeable fixes this (BLS forbids it, BEA ends on the same
-> date). The only fix is annual hand-curation.
+> 2027-08. BLS forbids scraping (see the BLS file below); BEA's
+> next-year page fixes it for GDP and PCE (see BEA below). For BLS releases the only fix is annual hand-curation.
 >
 > **Fixed for CPI and the jobs report (2026-12-16), PPI added 2026-12-18:** `data/bls_schedule.json`
 > holds the schedule BLS publishes each autumn, copied by hand from
@@ -77,8 +77,8 @@ under the M3 survey name), and FRED spells it `Manufacturer's` — singular.
 > hand-off is invisible to reminders and calendar UIDs. Coverage still reports
 > `macro_releases.confirmed_through` from FRED and adds `bls_schedule_through`.
 > **Each autumn:** copy next year's CPI, Employment Situation and PPI dates into the
-> file (the build warns when it trails the window by 45+ days). PCE, GDP,
-> retail sales and claims still stop at FRED's horizon. Another BLS release
+> file (the build warns when it trails the window by 45+ days). GDP and PCE
+> come from BEA's next-year page; retail sales and claims still stop at FRED's horizon. Another BLS release
 > needs only a new key in the file (its FRED slug) with its own `checked` date.
 
 **Licensing requirements for FRED data:**
@@ -120,8 +120,13 @@ Additional FRED ToS requirements:
 - **Note:** PCE is the Fed's preferred inflation gauge
 - **Useful:** `bea.gov/news/schedule` *is* scrapeable and permitted, and
   distinguishes the GDP advance / second / third estimates that FRED reports
-  under one name. It adds **no forward coverage** — its last row is the same
-  date FRED's is — so it is used for impact precision only.
+  under one name.
+- **Forward coverage (2026-12-18):** `bea.gov/news/schedule/next-year` lists
+  the whole next calendar year (2027 in full). `build_bea_schedule_events`
+  turns its GDP and Personal Income and Outlays rows into events past FRED's
+  last date, with FRED's own ids and the BLS hand-off rules, so GDP and PCE no
+  longer stop at FRED's horizon. No upkeep: BEA publishes it. On that page the
+  title is in `td.release-title`; the last cell is an empty link column.
 - **Release time:** 8:30am ET
 - **License:** Public domain
 - **⚠️ Risk:** BEA rescheduled and cancelled releases around the 2025 government shutdown. Build a "schedule may have changed" fallback and a manual-override layer.
