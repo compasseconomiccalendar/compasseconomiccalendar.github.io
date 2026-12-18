@@ -22,6 +22,7 @@ from build_calendar import (  # noqa: E402
     build_bea_schedule_events,
     build_bls_schedule_events,
     build_census_retail_events,
+    build_computed_claims_events,
     build_coverage,
     load_bls_schedule,
     build_fed_board_events,
@@ -399,6 +400,58 @@ class TestCensusRetailSchedule(unittest.TestCase):
         macro = cov["families"]["macro_releases"]
         self.assertEqual(macro["confirmed_through"], "2026-12-16")
         self.assertEqual(macro["census_schedule_through"], "2027-03-16")
+
+
+class TestComputedClaims(unittest.TestCase):
+    """Weekly jobless claims past FRED's horizon: Thursdays, holiday weeks a day early."""
+
+    @staticmethod
+    def fred(day):
+        return make_event(
+            event_id=f"fred-jobless-claims-{day}", event_type="macro_release_jobless_claims",
+            title="x", day=date.fromisoformat(day), time_et="08:30", market_impact="medium",
+            source="FRED", source_url="https://fred.stlouisfed.org", note="x")
+
+    def test_thursdays_after_fred_with_fred_ids(self):
+        window = (date(2026, 12, 18), date(2027, 1, 31))
+        got = build_computed_claims_events(window, [self.fred("2026-12-31")])
+        self.assertEqual([e["date_et"] for e in got],
+                         ["2027-01-07", "2027-01-14", "2027-01-21", "2027-01-28"])
+        first = got[0]
+        self.assertEqual(first["id"], "fred-jobless-claims-2027-01-07")
+        self.assertEqual(first["start_utc"], "2027-01-07T13:30:00Z")
+        self.assertTrue(first["computed"])
+        self.assertNotIn("approximate", first)               # a normal week is the rule, not a guess
+        self.assertEqual(first["source"], "computed (weekly pattern)")
+
+    def test_holiday_thursdays_move_to_wednesday_and_are_flagged(self):
+        window = (date(2027, 11, 1), date(2027, 11, 30))
+        got = {e["date_et"]: e for e in build_computed_claims_events(window, [])}
+        # Veterans Day (Thu Nov 11, 2027) and Thanksgiving (Thu Nov 25, 2027).
+        self.assertIn("2027-11-10", got)
+        self.assertIn("2027-11-24", got)
+        self.assertNotIn("2027-11-11", got)
+        self.assertNotIn("2027-11-25", got)
+        self.assertTrue(got["2027-11-24"]["approximate"])
+        self.assertIn("federal holiday", got["2027-11-24"]["note"])
+        self.assertNotIn("approximate", got["2027-11-18"])
+        self.assertTrue(all(date.fromisoformat(d).weekday() in (2, 3) for d in got))
+
+    def test_no_fred_starts_at_window_and_fred_dates_are_never_doubled(self):
+        window = (date(2026, 12, 18), date(2027, 1, 10))
+        # FRED posted a rescheduled Wednesday; the computed Thursday next to it must go.
+        got = [e["date_et"] for e in build_computed_claims_events(window, [self.fred("2026-12-23")])]
+        self.assertEqual(got, ["2026-12-31", "2027-01-07"])
+        self.assertEqual([e["date_et"] for e in build_computed_claims_events((date(2026, 12, 18), date(2026, 12, 31)), [])],
+                         ["2026-12-24", "2026-12-31"])
+
+    def test_coverage_keeps_confirmed_through_on_fred(self):
+        window = (date(2026, 12, 18), date(2027, 3, 31))
+        existing = [self.fred("2026-12-31")]
+        cov = build_coverage(existing + build_computed_claims_events(window, existing), window)
+        macro = cov["families"]["macro_releases"]
+        self.assertEqual(macro["confirmed_through"], "2026-12-31")
+        self.assertEqual(macro["claims_computed_through"], "2027-03-25")
 
 
 class TestBeaSchedule(unittest.TestCase):

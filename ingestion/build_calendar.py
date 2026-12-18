@@ -307,6 +307,9 @@ BEA_SCHEDULE_SOURCE = "BEA schedule"
 # allows /retail/ with a 3-second crawl delay; one request per build.
 CENSUS_RETAIL_SCHEDULE_URL = "https://www.census.gov/retail/release_schedule.html"
 CENSUS_SCHEDULE_SOURCE = "Census schedule"
+# Weekly jobless claims past FRED's horizon are computed from the Thursday pattern.
+CLAIMS_COMPUTED_SOURCE = "computed (weekly pattern)"
+DOL_CLAIMS_URL = "https://www.dol.gov/ui/data.pdf"
 
 # (needle in the BEA release title, variant tag, market impact)
 GDP_VARIANTS = (
@@ -1783,6 +1786,61 @@ def build_ism_events(window: Tuple[date, date]) -> List[Dict[str, Any]]:
     return events
 
 
+def build_computed_claims_events(
+    window: Tuple[date, date], existing: List[Dict[str, Any]]
+) -> List[Dict[str, Any]]:
+    """Weekly jobless claims dates past FRED's horizon, computed from the pattern.
+
+    The Labor Department releases claims every Thursday at 8:30 ET. When that
+    Thursday is a federal holiday (Thanksgiving every year; New Year's Day,
+    Juneteenth, July 4, Veterans Day or Christmas when they land on a Thursday)
+    it releases on the Wednesday before. Holiday-shifted weeks are flagged
+    ``approximate``; DOL announces those itself.
+
+    FRED stays authoritative: computed weeks start after FRED's last claims date,
+    and none sits within three days of a FRED date. Ids match FRED's, so the
+    hand-off is invisible to reminders and calendar UIDs.
+    """
+    meta = next(m for m in FRED_RELEASES if m["slug"] == "jobless-claims")
+    event_type = "macro_release_jobless_claims"
+    fred_days = sorted(
+        parse_date(event["date_et"]) for event in existing
+        if event["event_type"] == event_type and event.get("source") == "FRED"
+    )
+    start_bound, end_bound = window
+    start = max(start_bound, fred_days[-1] + timedelta(days=1)) if fred_days else start_bound
+    thursday = start + timedelta(days=(3 - start.weekday()) % 7)
+    events: List[Dict[str, Any]] = []
+
+    while thursday <= end_bound + timedelta(days=1):
+        day, shifted = thursday, False
+        if thursday in us_federal_holidays(thursday.year):
+            day, shifted = thursday - timedelta(days=1), True
+        thursday += timedelta(days=7)
+        if not (start <= day <= end_bound):
+            continue
+        if any(abs((day - fred_day).days) <= 3 for fred_day in fred_days):
+            continue
+        note = f"{meta['note']} Date computed from the weekly Thursday pattern; FRED has not posted it yet."
+        if shifted:
+            note += (" The Thursday is a federal holiday, so the Labor Department normally "
+                     "releases a day early; confirm the date before trading it.")
+        events.append(make_event(
+            event_id=f"fred-jobless-claims-{day.isoformat()}",
+            event_type=event_type,
+            title=meta["title"],
+            day=day,
+            time_et=meta["time_et"],
+            market_impact=meta["market_impact"],
+            source=CLAIMS_COMPUTED_SOURCE,
+            source_url=DOL_CLAIMS_URL,
+            note=note,
+            computed=True,
+            **({"approximate": True} if shifted else {}),
+        ))
+    return events
+
+
 # --------------------------------------------------------------------------
 # Source 4: CME futures (computed)
 # --------------------------------------------------------------------------
@@ -2154,7 +2212,8 @@ MAY_BE_EMPTY = {"fed_board": "fed_board_entries"}
 
 # Sources that extend FRED's releases from a published agency schedule. Coverage
 # keeps confirmed_through on FRED alone and reports these separately.
-SCHEDULE_SOURCES = (BLS_SCHEDULE_SOURCE, BEA_SCHEDULE_SOURCE, CENSUS_SCHEDULE_SOURCE)
+SCHEDULE_SOURCES = (BLS_SCHEDULE_SOURCE, BEA_SCHEDULE_SOURCE, CENSUS_SCHEDULE_SOURCE,
+                    CLAIMS_COMPUTED_SOURCE)
 
 
 def build_coverage(
@@ -2234,6 +2293,14 @@ def build_coverage(
                 f"{gap_days} days short of the window end {window_end.isoformat()}. "
                 "Treat later months as incomplete, not empty."
             )
+
+    claims = sorted(event["date_et"] for event in events if event.get("source") == CLAIMS_COMPUTED_SOURCE)
+    if claims and "macro_releases" in summary:
+        summary["macro_releases"]["claims_computed_through"] = claims[-1]
+        warnings.append(
+            f"macro_releases: jobless claims dates continue through {claims[-1]}, computed "
+            "from the weekly Thursday pattern (holiday weeks flagged approximate)."
+        )
 
     census = sorted(event["date_et"] for event in events if event.get("source") == CENSUS_SCHEDULE_SOURCE)
     if census and "macro_releases" in summary:
@@ -2346,6 +2413,10 @@ def main() -> int:
         help="skip the computed (approximate) ISM PMI dates",
     )
     parser.add_argument(
+        "--skip-claims", action="store_true",
+        help="skip the computed weekly jobless claims dates past FRED's horizon",
+    )
+    parser.add_argument(
         "--allow-partial",
         action="store_true",
         help="write output even if a source fails (default: fail the build)",
@@ -2433,6 +2504,10 @@ def main() -> int:
                 print(f"  {len(added)} GDP/PCE event(s) from the BEA schedule")
             except Exception as exc:  # noqa: BLE001
                 print(f"  ! BEA schedule events skipped: {exc}", file=sys.stderr)
+
+    if not args.skip_claims:
+        run_source("Jobless claims (computed weekly, past FRED's horizon)",
+                   lambda: build_computed_claims_events(window, events))
 
     # Like BEA, non-fatal: without it retail sales simply stops where FRED does.
     if not args.skip_census:
