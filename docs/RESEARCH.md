@@ -78,8 +78,11 @@ under the M3 survey name), and FRED spells it `Manufacturer's` — singular.
 > `macro_releases.confirmed_through` from FRED and adds `bls_schedule_through`.
 > **Each autumn:** copy next year's CPI, Employment Situation and PPI dates into the
 > file (the build warns when it trails the window by 45+ days). GDP and PCE
-> come from BEA's next-year page and retail sales from Census's schedule page;
-> claims and the other releases still stop at FRED's horizon. Another BLS release
+> come from BEA's next-year page and retail sales from Census's schedule page.
+> Weekly jobless claims are computed past FRED's last date: every Thursday 8:30 ET,
+> the Wednesday before when the Thursday is a federal holiday (those weeks are
+> flagged `approximate`). Factory orders, housing starts, JOLTS and the ECI still
+> stop at FRED's horizon. Another BLS release
 > needs only a new key in the file (its FRED slug) with its own `checked` date.
 
 **Licensing requirements for FRED data:**
