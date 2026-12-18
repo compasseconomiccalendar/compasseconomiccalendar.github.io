@@ -15,7 +15,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20261218T210000Z
 DTEND:20261218T213000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:quad-witching-2026-12-high@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -33,7 +33,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Auction: 19-Year 11-Month Bond
 DTSTART:20261222T180000Z
 DTEND:20261222T183000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:treasury-auction-912810UZ9-2026-12-22-high@compasseconomiccalendar.git
  hub.io
 CATEGORIES:treasury_auction,impact-high
@@ -53,7 +53,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20261223T133000Z
 DTEND:20261223T140000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-pce-2026-12-23-high@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -72,7 +72,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270104T150000Z
 DTEND:20270104T153000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-manufacturing-pmi-2027-01-04-high@compasseconomiccalendar.github.i
  o
 CATEGORIES:ism_manufacturing_pmi,impact-high
@@ -93,7 +93,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270106T150000Z
 DTEND:20270106T153000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-services-pmi-2027-01-06-high@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -114,7 +114,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270108T133000Z
 DTEND:20270108T140000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-employment-situation-2027-01-08-high@compasseconomiccalendar.gith
  ub.io
 CATEGORIES:macro_release_employment_situation,impact-high
@@ -134,7 +134,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270113T133000Z
 DTEND:20270113T140000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-cpi-2027-01-13-high@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -152,7 +152,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270127T190000Z
 DTEND:20270127T193000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-statement-2027-01-27-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -170,7 +170,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270127T193000Z
 DTEND:20270127T203000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-presser-2027-01-27-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -188,7 +188,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270201T150000Z
 DTEND:20270201T153000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-manufacturing-pmi-2027-02-01-high@compasseconomiccalendar.github.i
  o
 CATEGORIES:ism_manufacturing_pmi,impact-high
@@ -209,7 +209,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Quarterly Refunding Announcement
 DTSTART:20270203T133000Z
 DTEND:20270203T140000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:treasury-refunding-2027-02-03-high@compasseconomiccalendar.github.io
 CATEGORIES:treasury_quarterly_refunding,impact-high
 DESCRIPTION:Treasury announces the size and composition of the coming quar
@@ -228,7 +228,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270203T150000Z
 DTEND:20270203T153000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-services-pmi-2027-02-03-high@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -249,7 +249,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270205T133000Z
 DTEND:20270205T140000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-employment-situation-2027-02-05-high@compasseconomiccalendar.gith
  ub.io
 CATEGORIES:macro_release_employment_situation,impact-high
@@ -269,7 +269,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270211T133000Z
 DTEND:20270211T140000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-cpi-2027-02-11-high@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -287,7 +287,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270301T150000Z
 DTEND:20270301T153000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-manufacturing-pmi-2027-03-01-high@compasseconomiccalendar.github.i
  o
 CATEGORIES:ism_manufacturing_pmi,impact-high
@@ -308,7 +308,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270303T150000Z
 DTEND:20270303T153000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-services-pmi-2027-03-03-high@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -329,7 +329,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270305T133000Z
 DTEND:20270305T140000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-employment-situation-2027-03-05-high@compasseconomiccalendar.gith
  ub.io
 CATEGORIES:macro_release_employment_situation,impact-high
@@ -349,7 +349,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270310T133000Z
 DTEND:20270310T140000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-cpi-2027-03-10-high@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -367,7 +367,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Summary of Economic Projections (Dot Plot)
 DTSTART:20270317T180000Z
 DTEND:20270317T183000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-sep-2027-03-17-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_sep,impact-high
 DESCRIPTION:Quarterly Summary of Economic Projections\, including the dot 
@@ -385,7 +385,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270317T180000Z
 DTEND:20270317T183000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-statement-2027-03-17-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -404,7 +404,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270317T183000Z
 DTEND:20270317T193000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-presser-2027-03-17-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -422,7 +422,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20270319T200000Z
 DTEND:20270319T203000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:quad-witching-2027-03-high@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -440,7 +440,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270401T140000Z
 DTEND:20270401T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-manufacturing-pmi-2027-04-01-high@compasseconomiccalendar.github.i
  o
 CATEGORIES:ism_manufacturing_pmi,impact-high
@@ -461,7 +461,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270402T123000Z
 DTEND:20270402T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-employment-situation-2027-04-02-high@compasseconomiccalendar.gith
  ub.io
 CATEGORIES:macro_release_employment_situation,impact-high
@@ -481,7 +481,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270405T140000Z
 DTEND:20270405T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-services-pmi-2027-04-05-high@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -502,7 +502,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270413T123000Z
 DTEND:20270413T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-cpi-2027-04-13-high@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -520,7 +520,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270428T180000Z
 DTEND:20270428T183000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-statement-2027-04-28-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -538,7 +538,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270428T183000Z
 DTEND:20270428T193000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-presser-2027-04-28-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -556,7 +556,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270503T140000Z
 DTEND:20270503T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-manufacturing-pmi-2027-05-03-high@compasseconomiccalendar.github.i
  o
 CATEGORIES:ism_manufacturing_pmi,impact-high
@@ -577,7 +577,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Quarterly Refunding Announcement
 DTSTART:20270505T123000Z
 DTEND:20270505T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:treasury-refunding-2027-05-05-high@compasseconomiccalendar.github.io
 CATEGORIES:treasury_quarterly_refunding,impact-high
 DESCRIPTION:Treasury announces the size and composition of the coming quar
@@ -596,7 +596,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270505T140000Z
 DTEND:20270505T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-services-pmi-2027-05-05-high@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -617,7 +617,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270507T123000Z
 DTEND:20270507T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-employment-situation-2027-05-07-high@compasseconomiccalendar.gith
  ub.io
 CATEGORIES:macro_release_employment_situation,impact-high
@@ -637,7 +637,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270512T123000Z
 DTEND:20270512T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-cpi-2027-05-12-high@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -655,7 +655,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270601T140000Z
 DTEND:20270601T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-manufacturing-pmi-2027-06-01-high@compasseconomiccalendar.github.i
  o
 CATEGORIES:ism_manufacturing_pmi,impact-high
@@ -676,7 +676,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270603T140000Z
 DTEND:20270603T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-services-pmi-2027-06-03-high@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -697,7 +697,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270604T123000Z
 DTEND:20270604T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-employment-situation-2027-06-04-high@compasseconomiccalendar.gith
  ub.io
 CATEGORIES:macro_release_employment_situation,impact-high
@@ -717,7 +717,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Summary of Economic Projections (Dot Plot)
 DTSTART:20270609T180000Z
 DTEND:20270609T183000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-sep-2027-06-09-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_sep,impact-high
 DESCRIPTION:Quarterly Summary of Economic Projections\, including the dot 
@@ -735,7 +735,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270609T180000Z
 DTEND:20270609T183000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-statement-2027-06-09-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -754,7 +754,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270609T183000Z
 DTEND:20270609T193000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-presser-2027-06-09-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -772,7 +772,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270610T123000Z
 DTEND:20270610T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-cpi-2027-06-10-high@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -790,7 +790,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20270618T200000Z
 DTEND:20270618T203000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:quad-witching-2027-06-high@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -808,7 +808,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270701T140000Z
 DTEND:20270701T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-manufacturing-pmi-2027-07-01-high@compasseconomiccalendar.github.i
  o
 CATEGORIES:ism_manufacturing_pmi,impact-high
@@ -829,7 +829,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270702T123000Z
 DTEND:20270702T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-employment-situation-2027-07-02-high@compasseconomiccalendar.gith
  ub.io
 CATEGORIES:macro_release_employment_situation,impact-high
@@ -849,7 +849,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270706T140000Z
 DTEND:20270706T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-services-pmi-2027-07-06-high@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -870,7 +870,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270714T123000Z
 DTEND:20270714T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-cpi-2027-07-14-high@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -888,7 +888,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270728T180000Z
 DTEND:20270728T183000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-statement-2027-07-28-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -906,7 +906,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270728T183000Z
 DTEND:20270728T193000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-presser-2027-07-28-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -924,7 +924,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270802T140000Z
 DTEND:20270802T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-manufacturing-pmi-2027-08-02-high@compasseconomiccalendar.github.i
  o
 CATEGORIES:ism_manufacturing_pmi,impact-high
@@ -945,7 +945,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Quarterly Refunding Announcement
 DTSTART:20270804T123000Z
 DTEND:20270804T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:treasury-refunding-2027-08-04-high@compasseconomiccalendar.github.io
 CATEGORIES:treasury_quarterly_refunding,impact-high
 DESCRIPTION:Treasury announces the size and composition of the coming quar
@@ -964,7 +964,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270804T140000Z
 DTEND:20270804T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-services-pmi-2027-08-04-high@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -985,7 +985,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270806T123000Z
 DTEND:20270806T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-employment-situation-2027-08-06-high@compasseconomiccalendar.gith
  ub.io
 CATEGORIES:macro_release_employment_situation,impact-high
@@ -1005,7 +1005,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270811T123000Z
 DTEND:20270811T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-cpi-2027-08-11-high@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -1023,7 +1023,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270901T140000Z
 DTEND:20270901T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-manufacturing-pmi-2027-09-01-high@compasseconomiccalendar.github.i
  o
 CATEGORIES:ism_manufacturing_pmi,impact-high
@@ -1044,7 +1044,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270903T123000Z
 DTEND:20270903T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-employment-situation-2027-09-03-high@compasseconomiccalendar.gith
  ub.io
 CATEGORIES:macro_release_employment_situation,impact-high
@@ -1064,7 +1064,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270903T140000Z
 DTEND:20270903T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-services-pmi-2027-09-03-high@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1085,7 +1085,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270914T123000Z
 DTEND:20270914T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-cpi-2027-09-14-high@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -1103,7 +1103,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Summary of Economic Projections (Dot Plot)
 DTSTART:20270915T180000Z
 DTEND:20270915T183000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-sep-2027-09-15-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_sep,impact-high
 DESCRIPTION:Quarterly Summary of Economic Projections\, including the dot 
@@ -1121,7 +1121,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270915T180000Z
 DTEND:20270915T183000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-statement-2027-09-15-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -1140,7 +1140,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270915T183000Z
 DTEND:20270915T193000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-presser-2027-09-15-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -1158,7 +1158,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20270917T200000Z
 DTEND:20270917T203000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:quad-witching-2027-09-high@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -1176,7 +1176,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20271001T140000Z
 DTEND:20271001T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-manufacturing-pmi-2027-10-01-high@compasseconomiccalendar.github.i
  o
 CATEGORIES:ism_manufacturing_pmi,impact-high
@@ -1197,7 +1197,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20271005T140000Z
 DTEND:20271005T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-services-pmi-2027-10-05-high@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1218,7 +1218,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20271008T123000Z
 DTEND:20271008T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-employment-situation-2027-10-08-high@compasseconomiccalendar.gith
  ub.io
 CATEGORIES:macro_release_employment_situation,impact-high
@@ -1238,7 +1238,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20271014T123000Z
 DTEND:20271014T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-cpi-2027-10-14-high@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -1256,7 +1256,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20271027T180000Z
 DTEND:20271027T183000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-statement-2027-10-27-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -1274,7 +1274,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20271027T183000Z
 DTEND:20271027T193000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-presser-2027-10-27-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -1292,7 +1292,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20271101T140000Z
 DTEND:20271101T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-manufacturing-pmi-2027-11-01-high@compasseconomiccalendar.github.i
  o
 CATEGORIES:ism_manufacturing_pmi,impact-high
@@ -1313,7 +1313,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Quarterly Refunding Announcement
 DTSTART:20271103T123000Z
 DTEND:20271103T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:treasury-refunding-2027-11-03-high@compasseconomiccalendar.github.io
 CATEGORIES:treasury_quarterly_refunding,impact-high
 DESCRIPTION:Treasury announces the size and composition of the coming quar
@@ -1332,7 +1332,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20271103T140000Z
 DTEND:20271103T143000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-services-pmi-2027-11-03-high@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1353,7 +1353,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20271105T123000Z
 DTEND:20271105T130000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-employment-situation-2027-11-05-high@compasseconomiccalendar.gith
  ub.io
 CATEGORIES:macro_release_employment_situation,impact-high
@@ -1373,7 +1373,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20271110T133000Z
 DTEND:20271110T140000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-cpi-2027-11-10-high@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -1391,7 +1391,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Summary of Economic Projections (Dot Plot)
 DTSTART:20271117T190000Z
 DTEND:20271117T193000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-sep-2027-11-17-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_sep,impact-high
 DESCRIPTION:Quarterly Summary of Economic Projections\, including the dot 
@@ -1409,7 +1409,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20271117T190000Z
 DTEND:20271117T193000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-statement-2027-11-17-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -1428,7 +1428,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20271117T193000Z
 DTEND:20271117T203000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fomc-presser-2027-11-17-high@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -1446,7 +1446,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20271201T150000Z
 DTEND:20271201T153000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-manufacturing-pmi-2027-12-01-high@compasseconomiccalendar.github.i
  o
 CATEGORIES:ism_manufacturing_pmi,impact-high
@@ -1467,7 +1467,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20271203T133000Z
 DTEND:20271203T140000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-employment-situation-2027-12-03-high@compasseconomiccalendar.gith
  ub.io
 CATEGORIES:macro_release_employment_situation,impact-high
@@ -1487,7 +1487,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20271203T150000Z
 DTEND:20271203T153000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-services-pmi-2027-12-03-high@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1508,7 +1508,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20271210T133000Z
 DTEND:20271210T140000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:fred-cpi-2027-12-10-high@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -1526,7 +1526,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20271217T210000Z
 DTEND:20271217T213000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:quad-witching-2027-12-high@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -1544,7 +1544,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20280103T150000Z
 DTEND:20280103T153000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-manufacturing-pmi-2028-01-03-high@compasseconomiccalendar.github.i
  o
 CATEGORIES:ism_manufacturing_pmi,impact-high
@@ -1565,7 +1565,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20280105T150000Z
 DTEND:20280105T153000Z
-DTSTAMP:20261218T180852Z
+DTSTAMP:20261218T183654Z
 UID:ism-services-pmi-2028-01-05-high@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on

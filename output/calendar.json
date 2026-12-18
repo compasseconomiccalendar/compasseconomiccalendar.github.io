@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-18T18:08:52Z",
+  "generated_at_utc": "2026-12-18T18:36:54Z",
   "window": {
     "start": "2026-12-18",
     "end": "2028-01-18"
@@ -96,7 +96,9 @@
         "event_count": 0,
         "first_event": null,
         "confirmed_through": null,
-        "complete_to_window_end": false
+        "complete_to_window_end": false,
+        "empty_ok": true,
+        "source_entries": 2627
       },
       "ism": {
         "horizon": "computed",
@@ -136,7 +138,7 @@
     },
     "warnings": [
       "macro_releases: upstream has published dates only through 2026-12-31, 383 days short of the window end 2028-01-18. Treat later months as incomplete, not empty.",
-      "fed_board: no events in the window.",
+      "fed_board: no events in the window, but the source answered with 2627 entries, so nothing is scheduled yet rather than broken.",
       "treasury_auctions: upstream has published dates only through 2026-12-29, 385 days short of the window end 2028-01-18. Treat later months as incomplete, not empty.",
       "macro_releases: cpi, employment situation dates continue through 2027-12-10 from the published BLS schedule (data/bls_schedule.json); other releases stop where FRED does."
     ]
