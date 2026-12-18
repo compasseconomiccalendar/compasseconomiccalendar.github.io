@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-18T19:19:24Z",
+  "generated_at_utc": "2026-12-18T19:32:22Z",
   "window": {
     "start": "2026-12-18",
     "end": "2028-01-18"
@@ -47,16 +47,15 @@
     }
   ],
   "counts": {
-    "total": 201,
+    "total": 239,
     "by_event_type": {
       "futures_expiration": 5,
       "quad_witching": 5,
-      "treasury_auction": 16,
       "macro_release_gdp": 13,
       "macro_release_housing_starts": 1,
       "macro_release_pce": 13,
       "macro_release_factory_orders": 1,
-      "macro_release_jobless_claims": 2,
+      "macro_release_jobless_claims": 56,
       "market_early_close": 2,
       "market_holiday": 12,
       "fomc_minutes": 9,
@@ -76,9 +75,9 @@
       "fomc_sep": 4
     },
     "by_market_impact": {
-      "medium": 51,
-      "high": 109,
-      "low": 41
+      "medium": 100,
+      "high": 108,
+      "low": 31
     }
   },
   "coverage": {
@@ -97,6 +96,7 @@
         "first_event": "2026-12-23",
         "confirmed_through": "2026-12-31",
         "complete_to_window_end": false,
+        "claims_computed_through": "2028-01-13",
         "census_schedule_through": "2027-12-15",
         "census_schedule_types": [
           "macro_release_retail_sales"
@@ -138,9 +138,9 @@
       },
       "treasury_auctions": {
         "horizon": "reported",
-        "event_count": 16,
-        "first_event": "2026-12-21",
-        "confirmed_through": "2026-12-29",
+        "event_count": 0,
+        "first_event": null,
+        "confirmed_through": null,
         "complete_to_window_end": false
       },
       "treasury_refunding": {
@@ -161,7 +161,8 @@
     "warnings": [
       "macro_releases: upstream has published dates only through 2026-12-31, 383 days short of the window end 2028-01-18. Treat later months as incomplete, not empty.",
       "fed_board: no events in the window, but the source answered with 2627 entries, so nothing is scheduled yet rather than broken.",
-      "treasury_auctions: upstream has published dates only through 2026-12-29, 385 days short of the window end 2028-01-18. Treat later months as incomplete, not empty.",
+      "treasury_auctions: no events in the window.",
+      "macro_releases: jobless claims dates continue through 2028-01-13, computed from the weekly Thursday pattern (holiday weeks flagged approximate).",
       "macro_releases: retail sales dates continue through 2027-12-15 from the published Census schedule (census.gov/retail/release_schedule.html).",
       "macro_releases: gdp, pce dates continue through 2027-12-22 from the published BEA schedule (bea.gov/news/schedule).",
       "macro_releases: cpi, employment situation, ppi dates continue through 2027-12-15 from the published BLS schedule (data/bls_schedule.json); releases without a published schedule stop where FRED does."
@@ -223,101 +224,6 @@
       "note": "Index futures, index options, single-stock options and single-stock futures all expire. Expect elevated volume all session and a large closing auction.",
       "computed": true,
       "holiday_adjusted": false
-    },
-    {
-      "id": "treasury-auction-912797WL7-2026-12-21",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 13-Week Bill",
-      "start_utc": "2026-12-21T16:30:00Z",
-      "end_utc": "2026-12-21T17:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-21",
-      "time_et": "11:30",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 13-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "13-Week",
-      "cusip": "912797WL7",
-      "announcement_date": "2026-12-17",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-912797XN2-2026-12-21",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 26-Week Bill",
-      "start_utc": "2026-12-21T16:30:00Z",
-      "end_utc": "2026-12-21T17:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-21",
-      "time_et": "11:30",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 26-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "26-Week",
-      "cusip": "912797XN2",
-      "announcement_date": "2026-12-17",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-912797VV6-2026-12-22",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 6-Week Bill",
-      "start_utc": "2026-12-22T16:30:00Z",
-      "end_utc": "2026-12-22T17:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-22",
-      "time_et": "11:30",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 6-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "6-Week",
-      "cusip": "912797VV6",
-      "announcement_date": "2026-12-17",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-912797XL6-2026-12-22",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 52-Week Bill",
-      "start_utc": "2026-12-22T16:30:00Z",
-      "end_utc": "2026-12-22T17:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-22",
-      "time_et": "11:30",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 52-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "52-Week",
-      "cusip": "912797XL6",
-      "announcement_date": "2026-12-17",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-912810UZ9-2026-12-22",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 19-Year 11-Month Bond",
-      "start_utc": "2026-12-22T18:00:00Z",
-      "end_utc": "2026-12-22T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-22",
-      "time_et": "13:00",
-      "market_impact": "high",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 19-Year 11-Month Bond closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bond",
-      "security_term": "19-Year 11-Month",
-      "cusip": "912810UZ9",
-      "announcement_date": "2026-12-17",
-      "part_of_quarterly_refunding": false
     },
     {
       "id": "fred-gdp-2026-12-23",
@@ -493,63 +399,6 @@
       }
     },
     {
-      "id": "treasury-auction-91282CRS2-2026-12-23",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 1-Year 10-Month Note",
-      "start_utc": "2026-12-23T16:30:00Z",
-      "end_utc": "2026-12-23T17:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-23",
-      "time_et": "11:30",
-      "market_impact": "medium",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 1-Year 10-Month Note closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Note",
-      "security_term": "1-Year 10-Month",
-      "cusip": "91282CRS2",
-      "announcement_date": "2026-12-17",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-912797XT9-2026-12-23",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 17-Week Bill",
-      "start_utc": "2026-12-23T18:00:00Z",
-      "end_utc": "2026-12-23T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-23",
-      "time_et": "13:00",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 17-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "17-Week",
-      "cusip": "912797XT9",
-      "announcement_date": "2026-12-22",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-91282CRR4-2026-12-23",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 4-Year 10-Month Note",
-      "start_utc": "2026-12-23T18:00:00Z",
-      "end_utc": "2026-12-23T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-23",
-      "time_et": "13:00",
-      "market_impact": "medium",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 4-Year 10-Month Note closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Note",
-      "security_term": "4-Year 10-Month",
-      "cusip": "91282CRR4",
-      "announcement_date": "2026-12-17",
-      "part_of_quarterly_refunding": false
-    },
-    {
       "id": "fred-jobless-claims-2026-12-24",
       "event_type": "macro_release_jobless_claims",
       "title": "Initial Jobless Claims",
@@ -608,44 +457,6 @@
       "computed": true
     },
     {
-      "id": "treasury-auction-912797WR4-2026-12-24",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 4-Week Bill",
-      "start_utc": "2026-12-24T18:00:00Z",
-      "end_utc": "2026-12-24T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-24",
-      "time_et": "13:00",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 4-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "4-Week",
-      "cusip": "912797WR4",
-      "announcement_date": "2026-12-22",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-912797XA0-2026-12-24",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 8-Week Bill",
-      "start_utc": "2026-12-24T18:00:00Z",
-      "end_utc": "2026-12-24T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-24",
-      "time_et": "13:00",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 8-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "8-Week",
-      "cusip": "912797XA0",
-      "announcement_date": "2026-12-22",
-      "part_of_quarterly_refunding": false
-    },
-    {
       "id": "market-holiday-2026-12-25",
       "event_type": "market_holiday",
       "title": "Market Closed — Christmas Day",
@@ -660,120 +471,6 @@
       "note": "US equity markets are closed for Christmas Day. CME equity index futures are also closed or on a holiday schedule -- check CME's calendar for the exact session.",
       "holiday_name": "Christmas Day",
       "computed": true
-    },
-    {
-      "id": "treasury-auction-912797WM5-2026-12-28",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 13-Week Bill",
-      "start_utc": "2026-12-28T18:00:00Z",
-      "end_utc": "2026-12-28T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-28",
-      "time_et": "13:00",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 13-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "13-Week",
-      "cusip": "912797WM5",
-      "announcement_date": "2026-12-24",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-912797XP7-2026-12-28",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 26-Week Bill",
-      "start_utc": "2026-12-28T18:00:00Z",
-      "end_utc": "2026-12-28T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-28",
-      "time_et": "13:00",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 26-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "26-Week",
-      "cusip": "912797XP7",
-      "announcement_date": "2026-12-24",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-91282CSC6-2026-12-28",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 2-Year Note",
-      "start_utc": "2026-12-28T18:00:00Z",
-      "end_utc": "2026-12-28T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-28",
-      "time_et": "13:00",
-      "market_impact": "medium",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 2-Year Note closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Note",
-      "security_term": "2-Year",
-      "cusip": "91282CSC6",
-      "announcement_date": "2026-12-24",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-91282CSD4-2026-12-28",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 5-Year Note",
-      "start_utc": "2026-12-28T18:00:00Z",
-      "end_utc": "2026-12-28T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-28",
-      "time_et": "13:00",
-      "market_impact": "medium",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 5-Year Note closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Note",
-      "security_term": "5-Year",
-      "cusip": "91282CSD4",
-      "announcement_date": "2026-12-24",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-912797WB9-2026-12-29",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 6-Week Bill",
-      "start_utc": "2026-12-29T18:00:00Z",
-      "end_utc": "2026-12-29T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-29",
-      "time_et": "13:00",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 6-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "6-Week",
-      "cusip": "912797WB9",
-      "announcement_date": "2026-12-24",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-91282CSE2-2026-12-29",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 7-Year Note",
-      "start_utc": "2026-12-29T18:00:00Z",
-      "end_utc": "2026-12-29T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-29",
-      "time_et": "13:00",
-      "market_impact": "medium",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 7-Year Note closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Note",
-      "security_term": "7-Year",
-      "cusip": "91282CSE2",
-      "announcement_date": "2026-12-24",
-      "part_of_quarterly_refunding": false
     },
     {
       "id": "fomc-minutes-2026-12-09",
@@ -883,6 +580,46 @@
       "approximate": true
     },
     {
+      "id": "fred-jobless-claims-2027-01-07",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-01-07T13:30:00Z",
+      "end_utc": "2027-01-07T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-01-07",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-employment-situation-2027-01-08",
       "event_type": "macro_release_employment_situation",
       "title": "Employment Situation (Nonfarm Payrolls)",
@@ -961,6 +698,46 @@
           "median_pct": -1.805,
           "excess_pct": -1.138,
           "n": 124
+        }
+      }
+    },
+    {
+      "id": "fred-jobless-claims-2027-01-14",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-01-14T13:30:00Z",
+      "end_utc": "2027-01-14T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-01-14",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
         }
       }
     },
@@ -1104,6 +881,46 @@
       "computed": true
     },
     {
+      "id": "fred-jobless-claims-2027-01-21",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-01-21T13:30:00Z",
+      "end_utc": "2027-01-21T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-01-21",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fomc-meeting-day1-2027-01-26",
       "event_type": "fomc_meeting_day_1",
       "title": "FOMC Meeting Begins (Day 1)",
@@ -1219,6 +1036,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-01-28",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-01-28T13:30:00Z",
+      "end_utc": "2027-01-28T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-01-28",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-pce-2027-01-28",
       "event_type": "macro_release_pce",
       "title": "Personal Income & Outlays (PCE)",
@@ -1307,6 +1164,46 @@
       "approximate": true
     },
     {
+      "id": "fred-jobless-claims-2027-02-04",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-02-04T13:30:00Z",
+      "end_utc": "2027-02-04T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-02-04",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-employment-situation-2027-02-05",
       "event_type": "macro_release_employment_situation",
       "title": "Employment Situation (Nonfarm Payrolls)",
@@ -1385,6 +1282,46 @@
           "median_pct": -1.805,
           "excess_pct": -1.138,
           "n": 124
+        }
+      }
+    },
+    {
+      "id": "fred-jobless-claims-2027-02-11",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-02-11T13:30:00Z",
+      "end_utc": "2027-02-11T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-02-11",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
         }
       }
     },
@@ -1504,6 +1441,46 @@
       "approximate": true
     },
     {
+      "id": "fred-jobless-claims-2027-02-18",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-02-18T13:30:00Z",
+      "end_utc": "2027-02-18T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-02-18",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "monthly-opex-2027-02",
       "event_type": "monthly_opex",
       "title": "Monthly Options Expiration (OPEX)",
@@ -1587,6 +1564,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-02-25",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-02-25T13:30:00Z",
+      "end_utc": "2027-02-25T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-02-25",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-pce-2027-02-25",
       "event_type": "macro_release_pce",
       "title": "Personal Income & Outlays (PCE)",
@@ -1658,6 +1675,46 @@
       "note": "Purchasing managers' index for services, normally released on the third business day of the month at 10:00am ET. Services are the bulk of the US economy, so this often outweighs the manufacturing print. Date is estimated -- confirm against ism.ws before trading it.",
       "computed": true,
       "approximate": true
+    },
+    {
+      "id": "fred-jobless-claims-2027-03-04",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-03-04T13:30:00Z",
+      "end_utc": "2027-03-04T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-03-04",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
     },
     {
       "id": "fred-employment-situation-2027-03-05",
@@ -1762,6 +1819,46 @@
       ],
       "contract_code": "H7",
       "computed": true
+    },
+    {
+      "id": "fred-jobless-claims-2027-03-11",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-03-11T13:30:00Z",
+      "end_utc": "2027-03-11T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-03-11",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
     },
     {
       "id": "fred-ppi-2027-03-12",
@@ -1956,6 +2053,46 @@
       "confirmed": false
     },
     {
+      "id": "fred-jobless-claims-2027-03-18",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-03-18T12:30:00Z",
+      "end_utc": "2027-03-18T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-03-18",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "futures-expiration-2027-03",
       "event_type": "futures_expiration",
       "title": "Futures Expiration (/ES, /NQ, /MES, /MNQ) — H7",
@@ -1993,6 +2130,46 @@
       "note": "Index futures, index options, single-stock options and single-stock futures all expire. Expect elevated volume all session and a large closing auction.",
       "computed": true,
       "holiday_adjusted": false
+    },
+    {
+      "id": "fred-jobless-claims-2027-03-25",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-03-25T12:30:00Z",
+      "end_utc": "2027-03-25T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-03-25",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
     },
     {
       "id": "market-holiday-2027-03-26",
@@ -2094,6 +2271,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-04-01",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-04-01T12:30:00Z",
+      "end_utc": "2027-04-01T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-04-01",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "ism-manufacturing-pmi-2027-04-01",
       "event_type": "ism_manufacturing_pmi",
       "title": "ISM Manufacturing PMI (estimated)",
@@ -2184,6 +2401,46 @@
       "approximate": true
     },
     {
+      "id": "fred-jobless-claims-2027-04-08",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-04-08T12:30:00Z",
+      "end_utc": "2027-04-08T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-04-08",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-cpi-2027-04-13",
       "event_type": "macro_release_cpi",
       "title": "Consumer Price Index (CPI)",
@@ -2266,6 +2523,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-04-15",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-04-15T12:30:00Z",
+      "end_utc": "2027-04-15T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-04-15",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-retail-sales-2027-04-16",
       "event_type": "macro_release_retail_sales",
       "title": "Retail Sales (Advance)",
@@ -2344,6 +2641,46 @@
           "median_pct": -1.858,
           "excess_pct": -1.191,
           "n": 80
+        }
+      }
+    },
+    {
+      "id": "fred-jobless-claims-2027-04-22",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-04-22T12:30:00Z",
+      "end_utc": "2027-04-22T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-04-22",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
         }
       }
     },
@@ -2463,6 +2800,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-04-29",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-04-29T12:30:00Z",
+      "end_utc": "2027-04-29T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-04-29",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-pce-2027-04-29",
       "event_type": "macro_release_pce",
       "title": "Personal Income & Outlays (PCE)",
@@ -2551,6 +2928,46 @@
       "approximate": true
     },
     {
+      "id": "fred-jobless-claims-2027-05-06",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-05-06T12:30:00Z",
+      "end_utc": "2027-05-06T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-05-06",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-employment-situation-2027-05-07",
       "event_type": "macro_release_employment_situation",
       "title": "Employment Situation (Nonfarm Payrolls)",
@@ -2629,6 +3046,46 @@
           "median_pct": -1.805,
           "excess_pct": -1.138,
           "n": 124
+        }
+      }
+    },
+    {
+      "id": "fred-jobless-claims-2027-05-13",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-05-13T12:30:00Z",
+      "end_utc": "2027-05-13T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-05-13",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
         }
       }
     },
@@ -2732,6 +3189,46 @@
       "approximate": true
     },
     {
+      "id": "fred-jobless-claims-2027-05-20",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-05-20T12:30:00Z",
+      "end_utc": "2027-05-20T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-05-20",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "monthly-opex-2027-05",
       "event_type": "monthly_opex",
       "title": "Monthly Options Expiration (OPEX)",
@@ -2815,6 +3312,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-05-27",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-05-27T12:30:00Z",
+      "end_utc": "2027-05-27T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-05-27",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-pce-2027-05-27",
       "event_type": "macro_release_pce",
       "title": "Personal Income & Outlays (PCE)",
@@ -2886,6 +3423,46 @@
       "note": "Purchasing managers' index for manufacturing, normally released on the first business day of the month at 10:00am ET. A sub-50 print reads as contraction. Date is estimated from ISM's usual pattern -- confirm against ism.ws before trading it.",
       "computed": true,
       "approximate": true
+    },
+    {
+      "id": "fred-jobless-claims-2027-06-03",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-06-03T12:30:00Z",
+      "end_utc": "2027-06-03T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-06-03",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
     },
     {
       "id": "ism-services-pmi-2027-06-03",
@@ -3096,6 +3673,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-06-10",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-06-10T12:30:00Z",
+      "end_utc": "2027-06-10T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-06-10",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-ppi-2027-06-11",
       "event_type": "macro_release_ppi",
       "title": "Producer Price Index (PPI)",
@@ -3200,6 +3817,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-06-17",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-06-17T12:30:00Z",
+      "end_utc": "2027-06-17T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-06-17",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "market-holiday-2027-06-18",
       "event_type": "market_holiday",
       "title": "Market Closed — Juneteenth",
@@ -3253,6 +3910,46 @@
       "note": "Index futures, index options, single-stock options and single-stock futures all expire. Expect elevated volume all session and a large closing auction.",
       "computed": true,
       "holiday_adjusted": false
+    },
+    {
+      "id": "fred-jobless-claims-2027-06-24",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-06-24T12:30:00Z",
+      "end_utc": "2027-06-24T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-06-24",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
     },
     {
       "id": "fred-gdp-2027-06-25",
@@ -3355,6 +4052,46 @@
       "approximate": true
     },
     {
+      "id": "fred-jobless-claims-2027-07-01",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-07-01T12:30:00Z",
+      "end_utc": "2027-07-01T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-07-01",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "ism-manufacturing-pmi-2027-07-01",
       "event_type": "ism_manufacturing_pmi",
       "title": "ISM Manufacturing PMI (estimated)",
@@ -3444,6 +4181,46 @@
       "approximate": true
     },
     {
+      "id": "fred-jobless-claims-2027-07-08",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-07-08T12:30:00Z",
+      "end_utc": "2027-07-08T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-07-08",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-cpi-2027-07-14",
       "event_type": "macro_release_cpi",
       "title": "Consumer Price Index (CPI)",
@@ -3481,6 +4258,46 @@
           "median_pct": -1.805,
           "excess_pct": -1.138,
           "n": 124
+        }
+      }
+    },
+    {
+      "id": "fred-jobless-claims-2027-07-15",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-07-15T12:30:00Z",
+      "end_utc": "2027-07-15T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-07-15",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
         }
       }
     },
@@ -3608,6 +4425,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-07-22",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-07-22T12:30:00Z",
+      "end_utc": "2027-07-22T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-07-22",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fomc-meeting-day1-2027-07-27",
       "event_type": "fomc_meeting_day_1",
       "title": "FOMC Meeting Begins (Day 1)",
@@ -3723,6 +4580,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-07-29",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-07-29T12:30:00Z",
+      "end_utc": "2027-07-29T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-07-29",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-pce-2027-07-29",
       "event_type": "macro_release_pce",
       "title": "Personal Income & Outlays (PCE)",
@@ -3809,6 +4706,46 @@
       "note": "Purchasing managers' index for services, normally released on the third business day of the month at 10:00am ET. Services are the bulk of the US economy, so this often outweighs the manufacturing print. Date is estimated -- confirm against ism.ws before trading it.",
       "computed": true,
       "approximate": true
+    },
+    {
+      "id": "fred-jobless-claims-2027-08-05",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-08-05T12:30:00Z",
+      "end_utc": "2027-08-05T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-08-05",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
     },
     {
       "id": "fred-employment-situation-2027-08-06",
@@ -3934,6 +4871,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-08-12",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-08-12T12:30:00Z",
+      "end_utc": "2027-08-12T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-08-12",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-retail-sales-2027-08-16",
       "event_type": "macro_release_retail_sales",
       "title": "Retail Sales (Advance)",
@@ -3990,6 +4967,46 @@
       "meeting_end_date": "2027-07-28",
       "confirmed": false,
       "approximate": true
+    },
+    {
+      "id": "fred-jobless-claims-2027-08-19",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-08-19T12:30:00Z",
+      "end_utc": "2027-08-19T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-08-19",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
     },
     {
       "id": "monthly-opex-2027-08",
@@ -4116,6 +5133,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-08-26",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-08-26T12:30:00Z",
+      "end_utc": "2027-08-26T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-08-26",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "ism-manufacturing-pmi-2027-09-01",
       "event_type": "ism_manufacturing_pmi",
       "title": "ISM Manufacturing PMI (estimated)",
@@ -4130,6 +5187,46 @@
       "note": "Purchasing managers' index for manufacturing, normally released on the first business day of the month at 10:00am ET. A sub-50 print reads as contraction. Date is estimated from ISM's usual pattern -- confirm against ism.ws before trading it.",
       "computed": true,
       "approximate": true
+    },
+    {
+      "id": "fred-jobless-claims-2027-09-02",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-09-02T12:30:00Z",
+      "end_utc": "2027-09-02T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-09-02",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
     },
     {
       "id": "fred-employment-situation-2027-09-03",
@@ -4225,6 +5322,46 @@
       ],
       "contract_code": "U7",
       "computed": true
+    },
+    {
+      "id": "fred-jobless-claims-2027-09-09",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-09-09T12:30:00Z",
+      "end_utc": "2027-09-09T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-09-09",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
     },
     {
       "id": "fred-ppi-2027-09-10",
@@ -4419,6 +5556,46 @@
       "confirmed": false
     },
     {
+      "id": "fred-jobless-claims-2027-09-16",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-09-16T12:30:00Z",
+      "end_utc": "2027-09-16T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-09-16",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-retail-sales-2027-09-16",
       "event_type": "macro_release_retail_sales",
       "title": "Retail Sales (Advance)",
@@ -4499,6 +5676,46 @@
       "holiday_adjusted": false
     },
     {
+      "id": "fred-jobless-claims-2027-09-23",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-09-23T12:30:00Z",
+      "end_utc": "2027-09-23T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-09-23",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-gdp-2027-09-30",
       "event_type": "macro_release_gdp",
       "title": "GDP (Third Estimate)",
@@ -4537,6 +5754,46 @@
           "median_pct": -1.802,
           "excess_pct": -1.135,
           "n": 131
+        }
+      }
+    },
+    {
+      "id": "fred-jobless-claims-2027-09-30",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-09-30T12:30:00Z",
+      "end_utc": "2027-09-30T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-09-30",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
         }
       }
     },
@@ -4631,6 +5888,46 @@
       "approximate": true
     },
     {
+      "id": "fred-jobless-claims-2027-10-07",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-10-07T12:30:00Z",
+      "end_utc": "2027-10-07T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-10-07",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-employment-situation-2027-10-08",
       "event_type": "macro_release_employment_situation",
       "title": "Employment Situation (Nonfarm Payrolls)",
@@ -4709,6 +6006,46 @@
           "median_pct": -1.805,
           "excess_pct": -1.138,
           "n": 124
+        }
+      }
+    },
+    {
+      "id": "fred-jobless-claims-2027-10-14",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-10-14T12:30:00Z",
+      "end_utc": "2027-10-14T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-10-14",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
         }
       }
     },
@@ -4836,6 +6173,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-10-21",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-10-21T12:30:00Z",
+      "end_utc": "2027-10-21T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-10-21",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fomc-meeting-day1-2027-10-26",
       "event_type": "fomc_meeting_day_1",
       "title": "FOMC Meeting Begins (Day 1)",
@@ -4951,6 +6328,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-10-28",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-10-28T12:30:00Z",
+      "end_utc": "2027-10-28T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-10-28",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-pce-2027-10-28",
       "event_type": "macro_release_pce",
       "title": "Personal Income & Outlays (PCE)",
@@ -5039,6 +6456,46 @@
       "approximate": true
     },
     {
+      "id": "fred-jobless-claims-2027-11-04",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-11-04T12:30:00Z",
+      "end_utc": "2027-11-04T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-11-04",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "fred-employment-situation-2027-11-05",
       "event_type": "macro_release_employment_situation",
       "title": "Employment Situation (Nonfarm Payrolls)",
@@ -5117,6 +6574,47 @@
           "median_pct": -1.805,
           "excess_pct": -1.138,
           "n": 124
+        }
+      }
+    },
+    {
+      "id": "fred-jobless-claims-2027-11-10",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-11-10T13:30:00Z",
+      "end_utc": "2027-11-10T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-11-10",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet. The Thursday is a federal holiday, so the Labor Department normally releases a day early; confirm the date before trading it.",
+      "computed": true,
+      "approximate": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
         }
       }
     },
@@ -5308,6 +6806,46 @@
       "confirmed": false
     },
     {
+      "id": "fred-jobless-claims-2027-11-18",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-11-18T13:30:00Z",
+      "end_utc": "2027-11-18T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-11-18",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "monthly-opex-2027-11",
       "event_type": "monthly_opex",
       "title": "Monthly Options Expiration (OPEX)",
@@ -5387,6 +6925,47 @@
           "median_pct": -1.802,
           "excess_pct": -1.135,
           "n": 131
+        }
+      }
+    },
+    {
+      "id": "fred-jobless-claims-2027-11-24",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-11-24T13:30:00Z",
+      "end_utc": "2027-11-24T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-11-24",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet. The Thursday is a federal holiday, so the Labor Department normally releases a day early; confirm the date before trading it.",
+      "computed": true,
+      "approximate": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
         }
       }
     },
@@ -5478,6 +7057,46 @@
       "note": "Purchasing managers' index for manufacturing, normally released on the first business day of the month at 10:00am ET. A sub-50 print reads as contraction. Date is estimated from ISM's usual pattern -- confirm against ism.ws before trading it.",
       "computed": true,
       "approximate": true
+    },
+    {
+      "id": "fred-jobless-claims-2027-12-02",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-12-02T13:30:00Z",
+      "end_utc": "2027-12-02T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-12-02",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
     },
     {
       "id": "fred-employment-situation-2027-12-03",
@@ -5574,6 +7193,46 @@
       ],
       "contract_code": "Z7",
       "computed": true
+    },
+    {
+      "id": "fred-jobless-claims-2027-12-09",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-12-09T13:30:00Z",
+      "end_utc": "2027-12-09T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-12-09",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
     },
     {
       "id": "fred-cpi-2027-12-10",
@@ -5721,6 +7380,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-12-16",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-12-16T13:30:00Z",
+      "end_utc": "2027-12-16T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-12-16",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "futures-expiration-2027-12",
       "event_type": "futures_expiration",
       "title": "Futures Expiration (/ES, /NQ, /MES, /MNQ) — Z7",
@@ -5843,6 +7542,46 @@
       }
     },
     {
+      "id": "fred-jobless-claims-2027-12-23",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-12-23T13:30:00Z",
+      "end_utc": "2027-12-23T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-12-23",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
       "id": "market-holiday-2027-12-24",
       "event_type": "market_holiday",
       "title": "Market Closed — Christmas Day",
@@ -5857,6 +7596,46 @@
       "note": "US equity markets are closed for Christmas Day. CME equity index futures are also closed or on a holiday schedule -- check CME's calendar for the exact session.",
       "holiday_name": "Christmas Day",
       "computed": true
+    },
+    {
+      "id": "fred-jobless-claims-2027-12-30",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2027-12-30T13:30:00Z",
+      "end_utc": "2027-12-30T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-12-30",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
     },
     {
       "id": "ism-manufacturing-pmi-2028-01-03",
@@ -5889,6 +7668,86 @@
       "note": "Purchasing managers' index for services, normally released on the third business day of the month at 10:00am ET. Services are the bulk of the US economy, so this often outweighs the manufacturing print. Date is estimated -- confirm against ism.ws before trading it.",
       "computed": true,
       "approximate": true
+    },
+    {
+      "id": "fred-jobless-claims-2028-01-06",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2028-01-06T13:30:00Z",
+      "end_utc": "2028-01-06T14:00:00Z",
+      "all_day": false,
+      "date_et": "2028-01-06",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
+    },
+    {
+      "id": "fred-jobless-claims-2028-01-13",
+      "event_type": "macro_release_jobless_claims",
+      "title": "Initial Jobless Claims",
+      "start_utc": "2028-01-13T13:30:00Z",
+      "end_utc": "2028-01-13T14:00:00Z",
+      "all_day": false,
+      "date_et": "2028-01-13",
+      "time_et": "08:30",
+      "market_impact": "medium",
+      "source": "computed (weekly pattern)",
+      "source_url": "https://www.dol.gov/ui/data.pdf",
+      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend. Date computed from the weekly Thursday pattern; FRED has not posted it yet.",
+      "computed": true,
+      "typical_move": {
+        "ratio": 1.03,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.51,
+          "ratio": 1.03,
+          "n": 149
+        },
+        "ndx": {
+          "median_abs_pct": 0.69,
+          "ratio": 0.97,
+          "n": 149
+        },
+        "vol_crush": {
+          "median_pct": -0.673,
+          "excess_pct": -0.006,
+          "n": 519
+        }
+      }
     },
     {
       "id": "market-holiday-2028-01-17",
