@@ -18,7 +18,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_calendar import (  # noqa: E402
     _parse_fomc_row_dates,
+    BLS_SCHEDULE_PATH,
+    build_bls_schedule_events,
     build_coverage,
+    load_bls_schedule,
     build_fed_board_events,
     build_futures_events,
     build_ism_events,
@@ -625,6 +628,95 @@ class TestMarketCalendar(unittest.TestCase):
         self.assertEqual(half["time_et"], "13:00")
         # 1pm ET in November is 18:00 UTC (EST).
         self.assertEqual(half["start_utc"], "2026-11-27T18:00:00Z")
+
+
+class TestBlsSchedule(unittest.TestCase):
+    """Curated BLS dates fill CPI / jobs past FRED's horizon without duplicating it."""
+
+    SCHEDULE = {
+        "checked": "2026-12-16",
+        "releases": {
+            "cpi": {"source_url": "https://www.bls.gov/schedule/news_release/cpi.htm", "dates": [
+                {"date": "2026-12-10", "time_et": "08:30", "reference_month": "2026-11"},
+                {"date": "2027-01-13", "time_et": "08:30", "reference_month": "2026-12"},
+                {"date": "2027-02-11", "time_et": "08:30", "reference_month": "2027-01"},
+                {"date": "2027-09-14", "time_et": "08:30", "reference_month": "2027-08"},
+            ]},
+            "employment-situation": {"dates": [
+                {"date": "2027-01-08", "time_et": "08:30", "reference_month": "2026-12"},
+            ]},
+        },
+    }
+    WINDOW = (date(2026, 12, 1), date(2027, 6, 30))
+
+    @staticmethod
+    def fred(slug, day):
+        return make_event(
+            event_id=f"fred-{slug}-{day}", event_type=f"macro_release_{slug.replace('-', '_')}",
+            title="x", day=date.fromisoformat(day), time_et="08:30", market_impact="high",
+            source="FRED", source_url="https://fred.stlouisfed.org", note="x")
+
+    def test_fills_only_after_last_fred_date(self):
+        existing = [self.fred("cpi", "2026-12-10")]
+        got = build_bls_schedule_events(self.WINDOW, existing, self.SCHEDULE)
+        cpi = [e["date_et"] for e in got if e["event_type"] == "macro_release_cpi"]
+        self.assertEqual(cpi, ["2027-01-13", "2027-02-11"])   # Dec 10 is FRED's; Sep is outside the window
+
+    def test_event_shape(self):
+        got = build_bls_schedule_events(self.WINDOW, [], self.SCHEDULE)
+        jobs = next(e for e in got if e["event_type"] == "macro_release_employment_situation")
+        # FRED's id format, so reminders and calendar UIDs survive when FRED takes the date over.
+        self.assertEqual(jobs["id"], "fred-employment-situation-2027-01-08")
+        self.assertEqual(jobs["start_utc"], "2027-01-08T13:30:00Z")   # 8:30 EST
+        self.assertEqual(jobs["source"], "BLS schedule")
+        self.assertEqual(jobs["market_impact"], "high")
+        self.assertEqual(jobs["reference_month"], "2026-12")
+        self.assertNotIn("attribution", jobs)                          # not FRED data
+        self.assertTrue(jobs["source_url"].startswith("https://www.bls.gov/"))
+
+    def test_fred_reschedule_wins(self):
+        # FRED moved January CPI to Jan 15: the curated Jan 13 must not appear as a second CPI.
+        existing = [self.fred("cpi", "2026-12-10"), self.fred("cpi", "2027-01-15")]
+        got = build_bls_schedule_events(self.WINDOW, existing, self.SCHEDULE)
+        self.assertEqual([e["date_et"] for e in got if e["event_type"] == "macro_release_cpi"], ["2027-02-11"])
+
+    def test_handoff_keeps_event_id(self):
+        before = build_bls_schedule_events(self.WINDOW, [self.fred("cpi", "2026-12-10")], self.SCHEDULE)
+        jan_curated = next(e for e in before if e["date_et"] == "2027-01-13")
+        # Later FRED posts Jan 13 itself: the curated copy drops out and FRED's event has the same id.
+        after = build_bls_schedule_events(
+            self.WINDOW, [self.fred("cpi", "2026-12-10"), self.fred("cpi", "2027-01-13")], self.SCHEDULE)
+        self.assertNotIn("2027-01-13", [e["date_et"] for e in after])
+        self.assertEqual(jan_curated["id"], self.fred("cpi", "2027-01-13")["id"])
+
+    def test_without_fred_uses_whole_schedule(self):
+        got = build_bls_schedule_events(self.WINDOW, [], self.SCHEDULE)
+        self.assertEqual(len([e for e in got if e["event_type"] == "macro_release_cpi"]), 3)
+
+    def test_unknown_slug_fails_loudly(self):
+        with self.assertRaises(ValueError):
+            build_bls_schedule_events(self.WINDOW, [], {"releases": {"cpl": {"dates": []}}})
+
+    def test_coverage_keeps_fred_horizon_and_reports_curated_reach(self):
+        existing = [self.fred("cpi", "2026-12-10"), self.fred("ppi", "2026-12-15")]
+        curated = build_bls_schedule_events(self.WINDOW, existing, self.SCHEDULE)
+        cov = build_coverage(existing + curated, self.WINDOW)
+        macro = cov["families"]["macro_releases"]
+        self.assertEqual(macro["confirmed_through"], "2026-12-15")      # still FRED's horizon
+        self.assertEqual(macro["bls_schedule_through"], "2027-02-11")
+        self.assertTrue(any("published BLS schedule" in w for w in cov["warnings"]))
+        self.assertTrue(any("bls_schedule.json ends" in w for w in cov["warnings"]))  # 139 days short
+
+    def test_repo_schedule_file_is_valid(self):
+        schedule = load_bls_schedule(BLS_SCHEDULE_PATH)
+        for slug, release in schedule["releases"].items():
+            days = [date.fromisoformat(d["date"]) for d in release["dates"]]
+            self.assertEqual(days, sorted(days), slug)
+            self.assertTrue(all(d.weekday() < 5 for d in days), slug)
+            months = [d["reference_month"] for d in release["dates"]]
+            self.assertEqual(len(months), len(set(months)), slug)
+        jobs = [date.fromisoformat(d["date"]) for d in schedule["releases"]["employment-situation"]["dates"]]
+        self.assertTrue(all(d.weekday() == 4 for d in jobs))           # the jobs report is a Friday
 
 
 if __name__ == "__main__":

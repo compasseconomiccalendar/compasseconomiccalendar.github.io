@@ -67,7 +67,19 @@ under the M3 survey name), and FRED spells it `Manufacturer's` — singular.
 > ⚠️ **Forward coverage is only ~5 months.** FRED carries what upstream reports
 > to it; measured 2026-07-28 it ran to 2026-12-31 while FOMC and futures ran to
 > 2027-08. Nothing scrapeable fixes this (BLS forbids it, BEA ends on the same
-> date). The only fix is annual hand-curation via `data/overrides.json`.
+> date). The only fix is annual hand-curation.
+>
+> **Fixed for CPI and the jobs report (2026-12-16):** `data/bls_schedule.json`
+> holds the schedule BLS publishes each autumn, copied by hand from
+> bls.gov/schedule/news_release/{cpi,empsit}.htm. `build_bls_schedule_events`
+> uses a date only after FRED's last date for that release (and not within ten
+> days of a FRED date, to absorb reschedules), with FRED's own event id, so the
+> hand-off is invisible to reminders and calendar UIDs. Coverage still reports
+> `macro_releases.confirmed_through` from FRED and adds `bls_schedule_through`.
+> **Each autumn:** copy next year's CPI and Employment Situation dates into the
+> file (the build warns when it trails the window by 45+ days). PPI, PCE, GDP,
+> retail sales and claims still stop at FRED's horizon; PPI is on the same BLS
+> pages if it's worth adding, and needs only a new key in the file.
 
 **Licensing requirements for FRED data:**
 FRED's copyright restrictions apply only to certain third-party data *series* marked "Copyright" in their notes (e.g., S&P/Dow Jones indices). BLS/BEA release schedules are U.S. federal statistical products in the public domain.
