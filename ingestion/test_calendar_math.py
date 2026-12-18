@@ -21,6 +21,7 @@ from build_calendar import (  # noqa: E402
     BLS_SCHEDULE_PATH,
     build_bea_schedule_events,
     build_bls_schedule_events,
+    build_census_retail_events,
     build_coverage,
     load_bls_schedule,
     build_fed_board_events,
@@ -40,6 +41,7 @@ from build_calendar import (  # noqa: E402
     nth_business_day,
     merge_bea_schedules,
     parse_bea_schedule,
+    parse_census_retail_schedule,
     parse_clock,
     third_friday,
     us_federal_holidays,
@@ -328,6 +330,75 @@ class TestBeaScheduleEvents(unittest.TestCase):
         self.assertEqual(macro["confirmed_through"], "2026-12-23")                   # FRED only
         self.assertEqual(macro["bea_schedule_through"], "2027-02-25")
         self.assertEqual(macro["bea_schedule_types"], ["macro_release_gdp", "macro_release_pce"])
+
+
+# census.gov/retail/release_schedule.html, trimmed (layout from the live page, 2026-12-18).
+# The second table is the full Monthly report, which must be ignored.
+CENSUS_RETAIL_HTML = """
+<h1>Release Dates for 2026/2027</h1>
+<h2 style="text-align:center"><strong>Advance Monthly Retail Trade Report</strong></h2>
+<table><tbody>
+  <tr><td><strong>Data Month</strong></td><td><strong>Release Date at 8:30 am</strong></td></tr>
+  <tr><td>November 2026</td><td>December 16, 2026</td></tr>
+  <tr><td>December 2026</td><td>January 15, 2027</td></tr>
+  <tr><td>January 2027</td><td>February 17, 2027</td></tr>
+  <tr><td>February 2027</td><td>March 16, 2027</td></tr>
+  <tr><td>December 2027</td><td>To be announced at a later date</td></tr>
+</tbody></table>
+<h2><strong>Monthly Retail Trade Report</strong></h2>
+<table><tbody>
+  <tr><td>December 2026</td><td>February 17, 2027</td></tr>
+  <tr><td>January 2027</td><td>March 25, 2027</td></tr>
+</tbody></table>
+"""
+
+
+class TestCensusRetailSchedule(unittest.TestCase):
+    WINDOW = (date(2026, 12, 18), date(2027, 12, 31))
+
+    @staticmethod
+    def fred(day):
+        return make_event(
+            event_id=f"fred-retail-sales-{day}", event_type="macro_release_retail_sales",
+            title="x", day=date.fromisoformat(day), time_et="08:30", market_impact="high",
+            source="FRED", source_url="https://fred.stlouisfed.org", note="x")
+
+    def test_parses_only_the_advance_report(self):
+        rows = parse_census_retail_schedule(CENSUS_RETAIL_HTML)
+        self.assertEqual([str(r["date"]) for r in rows],
+                         ["2026-12-16", "2027-01-15", "2027-02-17", "2027-03-16"])
+        self.assertEqual(rows[1]["reference_month"], "2026-12")
+        self.assertNotIn(date(2027, 3, 25), [r["date"] for r in rows])     # Monthly report table
+
+    def test_missing_table_raises(self):
+        with self.assertRaises(RuntimeError):
+            parse_census_retail_schedule("<h2>Something else</h2><table></table>")
+
+    def test_hand_off_after_fred_with_fred_ids(self):
+        rows = parse_census_retail_schedule(CENSUS_RETAIL_HTML)
+        got = build_census_retail_events(self.WINDOW, [self.fred("2026-12-16")], rows)
+        self.assertEqual([e["id"] for e in got], ["fred-retail-sales-2027-01-15",
+                                                  "fred-retail-sales-2027-02-17",
+                                                  "fred-retail-sales-2027-03-16"])
+        first = got[0]
+        self.assertEqual(first["source"], "Census schedule")
+        self.assertEqual(first["market_impact"], "high")
+        self.assertEqual(first["start_utc"], "2027-01-15T13:30:00Z")
+        self.assertEqual(first["reference_month"], "2026-12")
+
+    def test_fred_wins_and_reschedules_absorb(self):
+        rows = parse_census_retail_schedule(CENSUS_RETAIL_HTML)
+        got = {e["id"] for e in build_census_retail_events(self.WINDOW, [self.fred("2027-01-12")], rows)}
+        self.assertNotIn("fred-retail-sales-2027-01-15", got)              # within ten days of FRED's
+        self.assertIn("fred-retail-sales-2027-02-17", got)
+
+    def test_coverage_reports_census_separately(self):
+        rows = parse_census_retail_schedule(CENSUS_RETAIL_HTML)
+        existing = [self.fred("2026-12-16")]
+        cov = build_coverage(existing + build_census_retail_events(self.WINDOW, existing, rows), self.WINDOW)
+        macro = cov["families"]["macro_releases"]
+        self.assertEqual(macro["confirmed_through"], "2026-12-16")
+        self.assertEqual(macro["census_schedule_through"], "2027-03-16")
 
 
 class TestBeaSchedule(unittest.TestCase):

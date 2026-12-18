@@ -78,7 +78,8 @@ under the M3 survey name), and FRED spells it `Manufacturer's` — singular.
 > `macro_releases.confirmed_through` from FRED and adds `bls_schedule_through`.
 > **Each autumn:** copy next year's CPI, Employment Situation and PPI dates into the
 > file (the build warns when it trails the window by 45+ days). GDP and PCE
-> come from BEA's next-year page; retail sales and claims still stop at FRED's horizon. Another BLS release
+> come from BEA's next-year page and retail sales from Census's schedule page;
+> claims and the other releases still stop at FRED's horizon. Another BLS release
 > needs only a new key in the file (its FRED slug) with its own `checked` date.
 
 **Licensing requirements for FRED data:**
@@ -134,6 +135,13 @@ Additional FRED ToS requirements:
 #### Census Bureau (Retail Sales, Durable Goods)
 - **Source:** Census release schedule + free Census API
 - **License:** Public domain
+- **Forward coverage (2026-12-18):** `census.gov/retail/release_schedule.html`
+  lists the Advance Monthly Retail Trade Report dates through the December 2027
+  release. `build_census_retail_events` adds them past FRED's last date with
+  FRED's ids and the same hand-off rules as BLS and BEA. robots.txt allows
+  `/retail/` (crawl delay 3 s; the build makes one request). Only the *advance*
+  table is used; the full Monthly report on the same page is not market-moving.
+  No upkeep while Census keeps posting the next year on that page.
 
 #### ISM PMI (Manufacturing & Services)
 - **Source:** ISM (private organization)
