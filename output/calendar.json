@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-18T19:02:54Z",
+  "generated_at_utc": "2026-12-18T19:19:24Z",
   "window": {
     "start": "2026-12-18",
     "end": "2028-01-18"
@@ -13,6 +13,7 @@
     "treasury": "TreasuryDirect auction data is public domain (CC0).",
     "bls": "BLS release schedules are U.S. government works in the public domain.",
     "bea": "BEA release schedules are U.S. government works in the public domain.",
+    "census": "Census Bureau release schedules are U.S. government works in the public domain.",
     "federal_reserve": "FOMC calendar data is a U.S. government work in the public domain."
   },
   "sources": [
@@ -33,6 +34,10 @@
       "url": "https://www.bea.gov/news/schedule"
     },
     {
+      "name": "Census retail sales release schedule (past FRED's horizon)",
+      "url": "https://www.census.gov/retail/release_schedule.html"
+    },
+    {
       "name": "TreasuryDirect",
       "url": "https://www.treasurydirect.gov/auctions/announcements-data-results/"
     },
@@ -42,7 +47,7 @@
     }
   ],
   "counts": {
-    "total": 189,
+    "total": 201,
     "by_event_type": {
       "futures_expiration": 5,
       "quad_witching": 5,
@@ -60,6 +65,7 @@
       "macro_release_employment_situation": 12,
       "macro_release_cpi": 12,
       "macro_release_ppi": 12,
+      "macro_release_retail_sales": 12,
       "monthly_opex": 8,
       "fomc_meeting_day_1": 8,
       "fomc_statement": 8,
@@ -71,7 +77,7 @@
     },
     "by_market_impact": {
       "medium": 51,
-      "high": 97,
+      "high": 109,
       "low": 41
     }
   },
@@ -91,6 +97,10 @@
         "first_event": "2026-12-23",
         "confirmed_through": "2026-12-31",
         "complete_to_window_end": false,
+        "census_schedule_through": "2027-12-15",
+        "census_schedule_types": [
+          "macro_release_retail_sales"
+        ],
         "bea_schedule_through": "2027-12-22",
         "bea_schedule_types": [
           "macro_release_gdp",
@@ -152,6 +162,7 @@
       "macro_releases: upstream has published dates only through 2026-12-31, 383 days short of the window end 2028-01-18. Treat later months as incomplete, not empty.",
       "fed_board: no events in the window, but the source answered with 2627 entries, so nothing is scheduled yet rather than broken.",
       "treasury_auctions: upstream has published dates only through 2026-12-29, 385 days short of the window end 2028-01-18. Treat later months as incomplete, not empty.",
+      "macro_releases: retail sales dates continue through 2027-12-15 from the published Census schedule (census.gov/retail/release_schedule.html).",
       "macro_releases: gdp, pce dates continue through 2027-12-22 from the published BEA schedule (bea.gov/news/schedule).",
       "macro_releases: cpi, employment situation, ppi dates continue through 2027-12-15 from the published BLS schedule (data/bls_schedule.json); releases without a published schedule stop where FRED does."
     ]
@@ -995,6 +1006,47 @@
       }
     },
     {
+      "id": "fred-retail-sales-2027-01-15",
+      "event_type": "macro_release_retail_sales",
+      "title": "Retail Sales (Advance)",
+      "start_utc": "2027-01-15T13:30:00Z",
+      "end_utc": "2027-01-15T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-01-15",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "Census schedule",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "note": "Census Bureau advance estimate of monthly retail and food service sales. Consumer spending is roughly two-thirds of GDP, so the control-group figure moves growth expectations and index futures. Date from the published Census schedule; FRED has not posted it yet.",
+      "reference_month": "2026-12",
+      "confirmed_by": "census.gov",
+      "typical_move": {
+        "ratio": 1.13,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.562,
+          "ratio": 1.13,
+          "n": 39
+        },
+        "ndx": {
+          "median_abs_pct": 0.561,
+          "ratio": 0.79,
+          "n": 39
+        },
+        "vol_crush": {
+          "median_pct": -0.084,
+          "excess_pct": 0.583,
+          "n": 126
+        }
+      }
+    },
+    {
       "id": "monthly-opex-2027-01",
       "event_type": "monthly_opex",
       "title": "Monthly Options Expiration (OPEX)",
@@ -1394,6 +1446,47 @@
       "computed": true
     },
     {
+      "id": "fred-retail-sales-2027-02-17",
+      "event_type": "macro_release_retail_sales",
+      "title": "Retail Sales (Advance)",
+      "start_utc": "2027-02-17T13:30:00Z",
+      "end_utc": "2027-02-17T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-02-17",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "Census schedule",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "note": "Census Bureau advance estimate of monthly retail and food service sales. Consumer spending is roughly two-thirds of GDP, so the control-group figure moves growth expectations and index futures. Date from the published Census schedule; FRED has not posted it yet.",
+      "reference_month": "2027-01",
+      "confirmed_by": "census.gov",
+      "typical_move": {
+        "ratio": 1.13,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.562,
+          "ratio": 1.13,
+          "n": 39
+        },
+        "ndx": {
+          "median_abs_pct": 0.561,
+          "ratio": 0.79,
+          "n": 39
+        },
+        "vol_crush": {
+          "median_pct": -0.084,
+          "excess_pct": 0.583,
+          "n": 126
+        }
+      }
+    },
+    {
       "id": "fomc-minutes-2027-01-27",
       "event_type": "fomc_minutes",
       "title": "FOMC Minutes (Jan 27 meeting)",
@@ -1748,6 +1841,47 @@
       "note": "First day of the two-day FOMC meeting. No statement is released today; the decision comes tomorrow at 2:00pm ET.",
       "meeting_start_date": "2027-03-16",
       "meeting_end_date": "2027-03-17"
+    },
+    {
+      "id": "fred-retail-sales-2027-03-16",
+      "event_type": "macro_release_retail_sales",
+      "title": "Retail Sales (Advance)",
+      "start_utc": "2027-03-16T12:30:00Z",
+      "end_utc": "2027-03-16T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-03-16",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "Census schedule",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "note": "Census Bureau advance estimate of monthly retail and food service sales. Consumer spending is roughly two-thirds of GDP, so the control-group figure moves growth expectations and index futures. Date from the published Census schedule; FRED has not posted it yet.",
+      "reference_month": "2027-02",
+      "confirmed_by": "census.gov",
+      "typical_move": {
+        "ratio": 1.13,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.562,
+          "ratio": 1.13,
+          "n": 39
+        },
+        "ndx": {
+          "median_abs_pct": 0.561,
+          "ratio": 0.79,
+          "n": 39
+        },
+        "vol_crush": {
+          "median_pct": -0.084,
+          "excess_pct": 0.583,
+          "n": 126
+        }
+      }
     },
     {
       "id": "fomc-sep-2027-03-17",
@@ -2132,6 +2266,47 @@
       }
     },
     {
+      "id": "fred-retail-sales-2027-04-16",
+      "event_type": "macro_release_retail_sales",
+      "title": "Retail Sales (Advance)",
+      "start_utc": "2027-04-16T12:30:00Z",
+      "end_utc": "2027-04-16T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-04-16",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "Census schedule",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "note": "Census Bureau advance estimate of monthly retail and food service sales. Consumer spending is roughly two-thirds of GDP, so the control-group figure moves growth expectations and index futures. Date from the published Census schedule; FRED has not posted it yet.",
+      "reference_month": "2027-03",
+      "confirmed_by": "census.gov",
+      "typical_move": {
+        "ratio": 1.13,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.562,
+          "ratio": 1.13,
+          "n": 39
+        },
+        "ndx": {
+          "median_abs_pct": 0.561,
+          "ratio": 0.79,
+          "n": 39
+        },
+        "vol_crush": {
+          "median_pct": -0.084,
+          "excess_pct": 0.583,
+          "n": 126
+        }
+      }
+    },
+    {
       "id": "monthly-opex-2027-04",
       "event_type": "monthly_opex",
       "title": "Monthly Options Expiration (OPEX)",
@@ -2494,6 +2669,47 @@
         "vol_crush": {
           "median_pct": -0.227,
           "excess_pct": 0.44,
+          "n": 126
+        }
+      }
+    },
+    {
+      "id": "fred-retail-sales-2027-05-14",
+      "event_type": "macro_release_retail_sales",
+      "title": "Retail Sales (Advance)",
+      "start_utc": "2027-05-14T12:30:00Z",
+      "end_utc": "2027-05-14T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-05-14",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "Census schedule",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "note": "Census Bureau advance estimate of monthly retail and food service sales. Consumer spending is roughly two-thirds of GDP, so the control-group figure moves growth expectations and index futures. Date from the published Census schedule; FRED has not posted it yet.",
+      "reference_month": "2027-04",
+      "confirmed_by": "census.gov",
+      "typical_move": {
+        "ratio": 1.13,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.562,
+          "ratio": 1.13,
+          "n": 39
+        },
+        "ndx": {
+          "median_abs_pct": 0.561,
+          "ratio": 0.79,
+          "n": 39
+        },
+        "vol_crush": {
+          "median_pct": -0.084,
+          "excess_pct": 0.583,
           "n": 126
         }
       }
@@ -2943,6 +3159,47 @@
       "computed": true
     },
     {
+      "id": "fred-retail-sales-2027-06-16",
+      "event_type": "macro_release_retail_sales",
+      "title": "Retail Sales (Advance)",
+      "start_utc": "2027-06-16T12:30:00Z",
+      "end_utc": "2027-06-16T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-06-16",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "Census schedule",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "note": "Census Bureau advance estimate of monthly retail and food service sales. Consumer spending is roughly two-thirds of GDP, so the control-group figure moves growth expectations and index futures. Date from the published Census schedule; FRED has not posted it yet.",
+      "reference_month": "2027-05",
+      "confirmed_by": "census.gov",
+      "typical_move": {
+        "ratio": 1.13,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.562,
+          "ratio": 1.13,
+          "n": 39
+        },
+        "ndx": {
+          "median_abs_pct": 0.561,
+          "ratio": 0.79,
+          "n": 39
+        },
+        "vol_crush": {
+          "median_pct": -0.084,
+          "excess_pct": 0.583,
+          "n": 126
+        }
+      }
+    },
+    {
       "id": "market-holiday-2027-06-18",
       "event_type": "market_holiday",
       "title": "Market Closed — Juneteenth",
@@ -3264,6 +3521,47 @@
         "vol_crush": {
           "median_pct": -0.227,
           "excess_pct": 0.44,
+          "n": 126
+        }
+      }
+    },
+    {
+      "id": "fred-retail-sales-2027-07-16",
+      "event_type": "macro_release_retail_sales",
+      "title": "Retail Sales (Advance)",
+      "start_utc": "2027-07-16T12:30:00Z",
+      "end_utc": "2027-07-16T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-07-16",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "Census schedule",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "note": "Census Bureau advance estimate of monthly retail and food service sales. Consumer spending is roughly two-thirds of GDP, so the control-group figure moves growth expectations and index futures. Date from the published Census schedule; FRED has not posted it yet.",
+      "reference_month": "2027-06",
+      "confirmed_by": "census.gov",
+      "typical_move": {
+        "ratio": 1.13,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.562,
+          "ratio": 1.13,
+          "n": 39
+        },
+        "ndx": {
+          "median_abs_pct": 0.561,
+          "ratio": 0.79,
+          "n": 39
+        },
+        "vol_crush": {
+          "median_pct": -0.084,
+          "excess_pct": 0.583,
           "n": 126
         }
       }
@@ -3632,6 +3930,47 @@
           "median_pct": -1.805,
           "excess_pct": -1.138,
           "n": 124
+        }
+      }
+    },
+    {
+      "id": "fred-retail-sales-2027-08-16",
+      "event_type": "macro_release_retail_sales",
+      "title": "Retail Sales (Advance)",
+      "start_utc": "2027-08-16T12:30:00Z",
+      "end_utc": "2027-08-16T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-08-16",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "Census schedule",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "note": "Census Bureau advance estimate of monthly retail and food service sales. Consumer spending is roughly two-thirds of GDP, so the control-group figure moves growth expectations and index futures. Date from the published Census schedule; FRED has not posted it yet.",
+      "reference_month": "2027-07",
+      "confirmed_by": "census.gov",
+      "typical_move": {
+        "ratio": 1.13,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.562,
+          "ratio": 1.13,
+          "n": 39
+        },
+        "ndx": {
+          "median_abs_pct": 0.561,
+          "ratio": 0.79,
+          "n": 39
+        },
+        "vol_crush": {
+          "median_pct": -0.084,
+          "excess_pct": 0.583,
+          "n": 126
         }
       }
     },
@@ -4080,6 +4419,47 @@
       "confirmed": false
     },
     {
+      "id": "fred-retail-sales-2027-09-16",
+      "event_type": "macro_release_retail_sales",
+      "title": "Retail Sales (Advance)",
+      "start_utc": "2027-09-16T12:30:00Z",
+      "end_utc": "2027-09-16T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-09-16",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "Census schedule",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "note": "Census Bureau advance estimate of monthly retail and food service sales. Consumer spending is roughly two-thirds of GDP, so the control-group figure moves growth expectations and index futures. Date from the published Census schedule; FRED has not posted it yet.",
+      "reference_month": "2027-08",
+      "confirmed_by": "census.gov",
+      "typical_move": {
+        "ratio": 1.13,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.562,
+          "ratio": 1.13,
+          "n": 39
+        },
+        "ndx": {
+          "median_abs_pct": 0.561,
+          "ratio": 0.79,
+          "n": 39
+        },
+        "vol_crush": {
+          "median_pct": -0.084,
+          "excess_pct": 0.583,
+          "n": 126
+        }
+      }
+    },
+    {
       "id": "futures-expiration-2027-09",
       "event_type": "futures_expiration",
       "title": "Futures Expiration (/ES, /NQ, /MES, /MNQ) — U7",
@@ -4369,6 +4749,47 @@
         "vol_crush": {
           "median_pct": -0.227,
           "excess_pct": 0.44,
+          "n": 126
+        }
+      }
+    },
+    {
+      "id": "fred-retail-sales-2027-10-15",
+      "event_type": "macro_release_retail_sales",
+      "title": "Retail Sales (Advance)",
+      "start_utc": "2027-10-15T12:30:00Z",
+      "end_utc": "2027-10-15T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-10-15",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "Census schedule",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "note": "Census Bureau advance estimate of monthly retail and food service sales. Consumer spending is roughly two-thirds of GDP, so the control-group figure moves growth expectations and index futures. Date from the published Census schedule; FRED has not posted it yet.",
+      "reference_month": "2027-09",
+      "confirmed_by": "census.gov",
+      "typical_move": {
+        "ratio": 1.13,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.562,
+          "ratio": 1.13,
+          "n": 39
+        },
+        "ndx": {
+          "median_abs_pct": 0.561,
+          "ratio": 0.79,
+          "n": 39
+        },
+        "vol_crush": {
+          "median_pct": -0.084,
+          "excess_pct": 0.583,
           "n": 126
         }
       }
@@ -4755,6 +5176,47 @@
       "note": "First day of the two-day FOMC meeting. No statement is released today; the decision comes tomorrow at 2:00pm ET.",
       "meeting_start_date": "2027-11-16",
       "meeting_end_date": "2027-11-17"
+    },
+    {
+      "id": "fred-retail-sales-2027-11-16",
+      "event_type": "macro_release_retail_sales",
+      "title": "Retail Sales (Advance)",
+      "start_utc": "2027-11-16T13:30:00Z",
+      "end_utc": "2027-11-16T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-11-16",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "Census schedule",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "note": "Census Bureau advance estimate of monthly retail and food service sales. Consumer spending is roughly two-thirds of GDP, so the control-group figure moves growth expectations and index futures. Date from the published Census schedule; FRED has not posted it yet.",
+      "reference_month": "2027-10",
+      "confirmed_by": "census.gov",
+      "typical_move": {
+        "ratio": 1.13,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.562,
+          "ratio": 1.13,
+          "n": 39
+        },
+        "ndx": {
+          "median_abs_pct": 0.561,
+          "ratio": 0.79,
+          "n": 39
+        },
+        "vol_crush": {
+          "median_pct": -0.084,
+          "excess_pct": 0.583,
+          "n": 126
+        }
+      }
     },
     {
       "id": "fomc-minutes-2027-10-27",
@@ -5213,6 +5675,47 @@
         "vol_crush": {
           "median_pct": -0.227,
           "excess_pct": 0.44,
+          "n": 126
+        }
+      }
+    },
+    {
+      "id": "fred-retail-sales-2027-12-15",
+      "event_type": "macro_release_retail_sales",
+      "title": "Retail Sales (Advance)",
+      "start_utc": "2027-12-15T13:30:00Z",
+      "end_utc": "2027-12-15T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-12-15",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "Census schedule",
+      "source_url": "https://www.census.gov/retail/release_schedule.html",
+      "note": "Census Bureau advance estimate of monthly retail and food service sales. Consumer spending is roughly two-thirds of GDP, so the control-group figure moves growth expectations and index futures. Date from the published Census schedule; FRED has not posted it yet.",
+      "reference_month": "2027-11",
+      "confirmed_by": "census.gov",
+      "typical_move": {
+        "ratio": 1.13,
+        "notable": false,
+        "move_notable": false,
+        "vol_notable": false,
+        "summary": "Historically moves about as much as a normal day.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.562,
+          "ratio": 1.13,
+          "n": 39
+        },
+        "ndx": {
+          "median_abs_pct": 0.561,
+          "ratio": 0.79,
+          "n": 39
+        },
+        "vol_crush": {
+          "median_pct": -0.084,
+          "excess_pct": 0.583,
           "n": 126
         }
       }
