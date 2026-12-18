@@ -656,6 +656,18 @@ class TestBlsSchedule(unittest.TestCase):
             title="x", day=date.fromisoformat(day), time_et="08:30", market_impact="high",
             source="FRED", source_url="https://fred.stlouisfed.org", note="x")
 
+    def test_release_checked_overrides_top_level(self):
+        schedule = {"checked": "2026-12-16", "releases": {
+            "ppi": {"checked": "2026-12-18", "dates": [
+                {"date": "2027-01-14", "time_et": "08:30", "reference_month": "2026-12"}]},
+            "cpi": {"dates": [
+                {"date": "2027-01-13", "time_et": "08:30", "reference_month": "2026-12"}]},
+        }}
+        got = {e["event_type"]: e for e in build_bls_schedule_events(self.WINDOW, [self.fred("ppi", "2026-12-15")], schedule)}
+        self.assertEqual(got["macro_release_ppi"]["id"], "fred-ppi-2027-01-14")
+        self.assertEqual(got["macro_release_ppi"]["schedule_checked"], "2026-12-18")
+        self.assertEqual(got["macro_release_cpi"]["schedule_checked"], "2026-12-16")
+
     def test_fills_only_after_last_fred_date(self):
         existing = [self.fred("cpi", "2026-12-10")]
         got = build_bls_schedule_events(self.WINDOW, existing, self.SCHEDULE)
@@ -717,6 +729,10 @@ class TestBlsSchedule(unittest.TestCase):
             self.assertEqual(len(months), len(set(months)), slug)
         jobs = [date.fromisoformat(d["date"]) for d in schedule["releases"]["employment-situation"]["dates"]]
         self.assertTrue(all(d.weekday() == 4 for d in jobs))           # the jobs report is a Friday
+        self.assertEqual(set(schedule["releases"]), {"cpi", "employment-situation", "ppi"})
+        for slug, release in schedule["releases"].items():
+            checked = release.get("checked") or schedule["checked"]
+            date.fromisoformat(checked)                                 # every release has a valid checked date
 
 
 if __name__ == "__main__":
