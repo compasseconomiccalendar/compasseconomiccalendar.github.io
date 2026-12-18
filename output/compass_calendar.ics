@@ -15,7 +15,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Expiration (/ES\, /NQ\, /MES\, /MNQ) — Z6
 DTSTART:20261218T143000Z
 DTEND:20261218T150000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:futures-expiration-2026-12@compasseconomiccalendar.github.io
 CATEGORIES:futures_expiration,impact-medium
 DESCRIPTION:Front-month contract expires\, settling to the Special Opening
@@ -32,7 +32,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20261218T210000Z
 DTEND:20261218T213000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:quad-witching-2026-12@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -47,10 +47,106 @@ TRANSP:TRANSPARENT
 URL:https://www.cmegroup.com/trading/equity-index/rolldates.html
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Treasury Auction: 13-Week Bill
+DTSTART:20261221T163000Z
+DTEND:20261221T170000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-912797WL7-2026-12-21@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 13-Week Bill closes at 11:30 ET. A
+  weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
+ y pressures index futures.\n\nMarket impact: LOW\nScheduled: 11:30 ET on 2
+ 026-12-21\nSecurity: 13-Week Bill\nCUSIP: 912797WL7\n\nVerify: https://www
+ .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
+ nal and educational purposes only. Not investment advice. Times are subjec
+ t to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 26-Week Bill
+DTSTART:20261221T163000Z
+DTEND:20261221T170000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-912797XN2-2026-12-21@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 26-Week Bill closes at 11:30 ET. A
+  weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
+ y pressures index futures.\n\nMarket impact: LOW\nScheduled: 11:30 ET on 2
+ 026-12-21\nSecurity: 26-Week Bill\nCUSIP: 912797XN2\n\nVerify: https://www
+ .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
+ nal and educational purposes only. Not investment advice. Times are subjec
+ t to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 6-Week Bill
+DTSTART:20261222T163000Z
+DTEND:20261222T170000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-912797VV6-2026-12-22@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 6-Week Bill closes at 11:30 ET. A 
+ weak auction (low bid-to-cover\, high tail) pushes yields up and typically
+  pressures index futures.\n\nMarket impact: LOW\nScheduled: 11:30 ET on 20
+ 26-12-22\nSecurity: 6-Week Bill\nCUSIP: 912797VV6\n\nVerify: https://www.t
+ reasurydirect.gov/auctions/announcements-data-results/\n\nFor informationa
+ l and educational purposes only. Not investment advice. Times are subject 
+ to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 52-Week Bill
+DTSTART:20261222T163000Z
+DTEND:20261222T170000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-912797XL6-2026-12-22@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 52-Week Bill closes at 11:30 ET. A
+  weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
+ y pressures index futures.\n\nMarket impact: LOW\nScheduled: 11:30 ET on 2
+ 026-12-22\nSecurity: 52-Week Bill\nCUSIP: 912797XL6\n\nVerify: https://www
+ .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
+ nal and educational purposes only. Not investment advice. Times are subjec
+ t to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 19-Year 11-Month Bond
+DTSTART:20261222T180000Z
+DTEND:20261222T183000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-912810UZ9-2026-12-22@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-high
+DESCRIPTION:Competitive bidding for the 19-Year 11-Month Bond closes at 13
+ :00 ET. A weak auction (low bid-to-cover\, high tail) pushes yields up and
+  typically pressures index futures.\n\nMarket impact: HIGH\nScheduled: 13:
+ 00 ET on 2026-12-22\nSecurity: 19-Year 11-Month Bond\nCUSIP: 912810UZ9\n\n
+ Verify: https://www.treasurydirect.gov/auctions/announcements-data-results
+ /\n\nFor informational and educational purposes only. Not investment advic
+ e. Times are subject to change\; verify against official sources before tr
+ ading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:GDP (Third Estimate)
 DTSTART:20261223T133000Z
 DTEND:20261223T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-gdp-2026-12-23@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-low
 DESCRIPTION:Third estimate of quarterly GDP. The quarter is three months s
@@ -69,7 +165,7 @@ BEGIN:VEVENT
 SUMMARY:Housing Starts & Building Permits
 DTSTART:20261223T133000Z
 DTEND:20261223T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-housing-starts-2026-12-23@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_housing_starts,impact-medium
 DESCRIPTION:Census report on new homes started and permits issued. The mos
@@ -88,7 +184,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20261223T133000Z
 DTEND:20261223T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-pce-2026-12-23@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -107,7 +203,7 @@ BEGIN:VEVENT
 SUMMARY:Factory Orders (M3)
 DTSTART:20261223T150000Z
 DTEND:20261223T153000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-factory-orders-2026-12-23@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_factory_orders,impact-medium
 DESCRIPTION:Census Bureau M3 survey: shipments\, inventories and new order
@@ -125,10 +221,69 @@ TRANSP:TRANSPARENT
 URL:https://fred.stlouisfed.org/releases/95
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Treasury Auction: 1-Year 10-Month Note
+DTSTART:20261223T163000Z
+DTEND:20261223T170000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-91282CRS2-2026-12-23@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-medium
+DESCRIPTION:Competitive bidding for the 1-Year 10-Month Note closes at 11:
+ 30 ET. A weak auction (low bid-to-cover\, high tail) pushes yields up and 
+ typically pressures index futures.\n\nMarket impact: MEDIUM\nScheduled: 11
+ :30 ET on 2026-12-23\nSecurity: 1-Year 10-Month Note\nCUSIP: 91282CRS2\n\n
+ Verify: https://www.treasurydirect.gov/auctions/announcements-data-results
+ /\n\nFor informational and educational purposes only. Not investment advic
+ e. Times are subject to change\; verify against official sources before tr
+ ading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 17-Week Bill
+DTSTART:20261223T180000Z
+DTEND:20261223T183000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-912797XT9-2026-12-23@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 17-Week Bill closes at 13:00 ET. A
+  weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
+ y pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 2
+ 026-12-23\nSecurity: 17-Week Bill\nCUSIP: 912797XT9\n\nVerify: https://www
+ .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
+ nal and educational purposes only. Not investment advice. Times are subjec
+ t to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 4-Year 10-Month Note
+DTSTART:20261223T180000Z
+DTEND:20261223T183000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-91282CRR4-2026-12-23@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-medium
+DESCRIPTION:Competitive bidding for the 4-Year 10-Month Note closes at 13:
+ 00 ET. A weak auction (low bid-to-cover\, high tail) pushes yields up and 
+ typically pressures index futures.\n\nMarket impact: MEDIUM\nScheduled: 13
+ :00 ET on 2026-12-23\nSecurity: 4-Year 10-Month Note\nCUSIP: 91282CRR4\n\n
+ Verify: https://www.treasurydirect.gov/auctions/announcements-data-results
+ /\n\nFor informational and educational purposes only. Not investment advic
+ e. Times are subject to change\; verify against official sources before tr
+ ading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20261224T133000Z
 DTEND:20261224T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2026-12-24@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -148,7 +303,7 @@ BEGIN:VEVENT
 SUMMARY:Early Close (1:00pm ET) — Christmas Eve
 DTSTART:20261224T180000Z
 DTEND:20261224T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-early-close-2026-12-24@compasseconomiccalendar.github.io
 CATEGORIES:market_early_close,impact-low
 DESCRIPTION:US equity markets close at 1:00pm ET for Christmas Eve. Volume
@@ -162,10 +317,48 @@ TRANSP:TRANSPARENT
 URL:https://www.nyse.com/markets/hours-calendars
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Treasury Auction: 4-Week Bill
+DTSTART:20261224T180000Z
+DTEND:20261224T183000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-912797WR4-2026-12-24@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 4-Week Bill closes at 13:00 ET. A 
+ weak auction (low bid-to-cover\, high tail) pushes yields up and typically
+  pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 20
+ 26-12-24\nSecurity: 4-Week Bill\nCUSIP: 912797WR4\n\nVerify: https://www.t
+ reasurydirect.gov/auctions/announcements-data-results/\n\nFor informationa
+ l and educational purposes only. Not investment advice. Times are subject 
+ to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 8-Week Bill
+DTSTART:20261224T180000Z
+DTEND:20261224T183000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-912797XA0-2026-12-24@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 8-Week Bill closes at 13:00 ET. A 
+ weak auction (low bid-to-cover\, high tail) pushes yields up and typically
+  pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 20
+ 26-12-24\nSecurity: 8-Week Bill\nCUSIP: 912797XA0\n\nVerify: https://www.t
+ reasurydirect.gov/auctions/announcements-data-results/\n\nFor informationa
+ l and educational purposes only. Not investment advice. Times are subject 
+ to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Market Closed — Christmas Day
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-holiday-2026-12-25@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Christmas Day. CME equity ind
@@ -179,10 +372,124 @@ TRANSP:TRANSPARENT
 URL:https://www.nyse.com/markets/hours-calendars
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Treasury Auction: 13-Week Bill
+DTSTART:20261228T180000Z
+DTEND:20261228T183000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-912797WM5-2026-12-28@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 13-Week Bill closes at 13:00 ET. A
+  weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
+ y pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 2
+ 026-12-28\nSecurity: 13-Week Bill\nCUSIP: 912797WM5\n\nVerify: https://www
+ .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
+ nal and educational purposes only. Not investment advice. Times are subjec
+ t to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 26-Week Bill
+DTSTART:20261228T180000Z
+DTEND:20261228T183000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-912797XP7-2026-12-28@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 26-Week Bill closes at 13:00 ET. A
+  weak auction (low bid-to-cover\, high tail) pushes yields up and typicall
+ y pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 2
+ 026-12-28\nSecurity: 26-Week Bill\nCUSIP: 912797XP7\n\nVerify: https://www
+ .treasurydirect.gov/auctions/announcements-data-results/\n\nFor informatio
+ nal and educational purposes only. Not investment advice. Times are subjec
+ t to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 2-Year Note
+DTSTART:20261228T180000Z
+DTEND:20261228T183000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-91282CSC6-2026-12-28@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-medium
+DESCRIPTION:Competitive bidding for the 2-Year Note closes at 13:00 ET. A 
+ weak auction (low bid-to-cover\, high tail) pushes yields up and typically
+  pressures index futures.\n\nMarket impact: MEDIUM\nScheduled: 13:00 ET on
+  2026-12-28\nSecurity: 2-Year Note\nCUSIP: 91282CSC6\n\nVerify: https://ww
+ w.treasurydirect.gov/auctions/announcements-data-results/\n\nFor informati
+ onal and educational purposes only. Not investment advice. Times are subje
+ ct to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 5-Year Note
+DTSTART:20261228T180000Z
+DTEND:20261228T183000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-91282CSD4-2026-12-28@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-medium
+DESCRIPTION:Competitive bidding for the 5-Year Note closes at 13:00 ET. A 
+ weak auction (low bid-to-cover\, high tail) pushes yields up and typically
+  pressures index futures.\n\nMarket impact: MEDIUM\nScheduled: 13:00 ET on
+  2026-12-28\nSecurity: 5-Year Note\nCUSIP: 91282CSD4\n\nVerify: https://ww
+ w.treasurydirect.gov/auctions/announcements-data-results/\n\nFor informati
+ onal and educational purposes only. Not investment advice. Times are subje
+ ct to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 6-Week Bill
+DTSTART:20261229T180000Z
+DTEND:20261229T183000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-912797WB9-2026-12-29@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-low
+DESCRIPTION:Competitive bidding for the 6-Week Bill closes at 13:00 ET. A 
+ weak auction (low bid-to-cover\, high tail) pushes yields up and typically
+  pressures index futures.\n\nMarket impact: LOW\nScheduled: 13:00 ET on 20
+ 26-12-29\nSecurity: 6-Week Bill\nCUSIP: 912797WB9\n\nVerify: https://www.t
+ reasurydirect.gov/auctions/announcements-data-results/\n\nFor informationa
+ l and educational purposes only. Not investment advice. Times are subject 
+ to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Treasury Auction: 7-Year Note
+DTSTART:20261229T180000Z
+DTEND:20261229T183000Z
+DTSTAMP:20261218T193538Z
+UID:treasury-auction-91282CSE2-2026-12-29@compasseconomiccalendar.github.i
+ o
+CATEGORIES:treasury_auction,impact-medium
+DESCRIPTION:Competitive bidding for the 7-Year Note closes at 13:00 ET. A 
+ weak auction (low bid-to-cover\, high tail) pushes yields up and typically
+  pressures index futures.\n\nMarket impact: MEDIUM\nScheduled: 13:00 ET on
+  2026-12-29\nSecurity: 7-Year Note\nCUSIP: 91282CSE2\n\nVerify: https://ww
+ w.treasurydirect.gov/auctions/announcements-data-results/\n\nFor informati
+ onal and educational purposes only. Not investment advice. Times are subje
+ ct to change\; verify against official sources before trading.
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+URL:https://www.treasurydirect.gov/auctions/announcements-data-results/
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Dec 9 meeting)
 DTSTART:20261230T190000Z
 DTEND:20261230T193000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-minutes-2026-12-09@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended December 9\, released a
@@ -202,7 +509,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20261231T133000Z
 DTEND:20261231T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2026-12-31@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -222,7 +529,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — New Year's Day
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-holiday-2027-01-01@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for New Year's Day. CME equity in
@@ -239,7 +546,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270104T150000Z
 DTEND:20270104T153000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-manufacturing-pmi-2027-01-04@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -259,7 +566,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270106T150000Z
 DTEND:20270106T153000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-services-pmi-2027-01-06@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -280,7 +587,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270107T133000Z
 DTEND:20270107T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-01-07@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -299,7 +606,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270108T133000Z
 DTEND:20270108T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-employment-situation-2027-01-08@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_employment_situation,impact-high
 DESCRIPTION:Monthly jobs report from the BLS: nonfarm payrolls\, unemploym
@@ -318,7 +625,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270113T133000Z
 DTEND:20270113T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-cpi-2027-01-13@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -336,7 +643,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270114T133000Z
 DTEND:20270114T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-01-14@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -355,7 +662,7 @@ BEGIN:VEVENT
 SUMMARY:Producer Price Index (PPI)
 DTSTART:20270114T133000Z
 DTEND:20270114T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-ppi-2027-01-14@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_ppi,impact-medium
 DESCRIPTION:Wholesale/producer inflation from the BLS. Watched as a lead-i
@@ -373,7 +680,7 @@ BEGIN:VEVENT
 SUMMARY:Retail Sales (Advance)
 DTSTART:20270115T133000Z
 DTEND:20270115T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-retail-sales-2027-01-15@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_retail_sales,impact-high
 DESCRIPTION:Census Bureau advance estimate of monthly retail and food serv
@@ -392,7 +699,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20270115T210000Z
 DTEND:20270115T213000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:monthly-opex-2027-01@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -409,7 +716,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Martin Luther King Jr. Day
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-holiday-2027-01-18@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Martin Luther King Jr. Day. C
@@ -426,7 +733,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270121T133000Z
 DTEND:20270121T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-01-21@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -445,7 +752,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-meeting-day1-2027-01-26@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -462,7 +769,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270127T190000Z
 DTEND:20270127T193000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-statement-2027-01-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -480,7 +787,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270127T193000Z
 DTEND:20270127T203000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-presser-2027-01-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -498,7 +805,7 @@ BEGIN:VEVENT
 SUMMARY:GDP (Advance Estimate)
 DTSTART:20270128T133000Z
 DTEND:20270128T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-gdp-2027-01-28@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-high
 DESCRIPTION:First (advance) estimate of quarterly GDP from the BEA. The ad
@@ -516,7 +823,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270128T133000Z
 DTEND:20270128T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-01-28@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -535,7 +842,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20270128T133000Z
 DTEND:20270128T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-pce-2027-01-28@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -552,7 +859,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270201T150000Z
 DTEND:20270201T153000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-manufacturing-pmi-2027-02-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -572,7 +879,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Quarterly Refunding Announcement
 DTSTART:20270203T133000Z
 DTEND:20270203T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:treasury-refunding-2027-02-03@compasseconomiccalendar.github.io
 CATEGORIES:treasury_quarterly_refunding,impact-high
 DESCRIPTION:Treasury announces the size and composition of the coming quar
@@ -591,7 +898,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270203T150000Z
 DTEND:20270203T153000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-services-pmi-2027-02-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -612,7 +919,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270204T133000Z
 DTEND:20270204T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-02-04@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -631,7 +938,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270205T133000Z
 DTEND:20270205T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-employment-situation-2027-02-05@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_employment_situation,impact-high
 DESCRIPTION:Monthly jobs report from the BLS: nonfarm payrolls\, unemploym
@@ -650,7 +957,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270211T133000Z
 DTEND:20270211T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-cpi-2027-02-11@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -668,7 +975,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270211T133000Z
 DTEND:20270211T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-02-11@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -687,7 +994,7 @@ BEGIN:VEVENT
 SUMMARY:Producer Price Index (PPI)
 DTSTART:20270212T133000Z
 DTEND:20270212T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-ppi-2027-02-12@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_ppi,impact-medium
 DESCRIPTION:Wholesale/producer inflation from the BLS. Watched as a lead-i
@@ -705,7 +1012,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Presidents' Day
 DTSTART;VALUE=DATE:20270215
 DTEND;VALUE=DATE:20270216
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-holiday-2027-02-15@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Presidents' Day. CME equity i
@@ -722,7 +1029,7 @@ BEGIN:VEVENT
 SUMMARY:Retail Sales (Advance)
 DTSTART:20270217T133000Z
 DTEND:20270217T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-retail-sales-2027-02-17@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_retail_sales,impact-high
 DESCRIPTION:Census Bureau advance estimate of monthly retail and food serv
@@ -741,7 +1048,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Jan 27 meeting)
 DTSTART:20270217T190000Z
 DTEND:20270217T193000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-minutes-2027-01-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended January 27\, released a
@@ -761,7 +1068,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270218T133000Z
 DTEND:20270218T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-02-18@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -780,7 +1087,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20270219T210000Z
 DTEND:20270219T213000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:monthly-opex-2027-02@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -797,7 +1104,7 @@ BEGIN:VEVENT
 SUMMARY:GDP (Second Estimate)
 DTSTART:20270225T133000Z
 DTEND:20270225T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-gdp-2027-02-25@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-medium
 DESCRIPTION:Second estimate of quarterly GDP\, incorporating more complete
@@ -815,7 +1122,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270225T133000Z
 DTEND:20270225T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-02-25@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -834,7 +1141,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20270225T133000Z
 DTEND:20270225T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-pce-2027-02-25@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -851,7 +1158,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270301T150000Z
 DTEND:20270301T153000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-manufacturing-pmi-2027-03-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -871,7 +1178,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270303T150000Z
 DTEND:20270303T153000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-services-pmi-2027-03-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -892,7 +1199,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270304T133000Z
 DTEND:20270304T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-03-04@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -911,7 +1218,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270305T133000Z
 DTEND:20270305T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-employment-situation-2027-03-05@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_employment_situation,impact-high
 DESCRIPTION:Monthly jobs report from the BLS: nonfarm payrolls\, unemploym
@@ -930,7 +1237,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270310T133000Z
 DTEND:20270310T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-cpi-2027-03-10@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -948,7 +1255,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Liquidity Roll (/ES\, /NQ\, /MES\, /MNQ) → H7 back month
 DTSTART;VALUE=DATE:20270311
 DTEND;VALUE=DATE:20270312
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:futures-liquidity-roll-2027-03@compasseconomiccalendar.github.io
 CATEGORIES:futures_liquidity_roll,impact-medium
 DESCRIPTION:Volume and open interest migrate to the back-month contract ar
@@ -966,7 +1273,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270311T133000Z
 DTEND:20270311T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-03-11@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -985,7 +1292,7 @@ BEGIN:VEVENT
 SUMMARY:Producer Price Index (PPI)
 DTSTART:20270312T133000Z
 DTEND:20270312T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-ppi-2027-03-12@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_ppi,impact-medium
 DESCRIPTION:Wholesale/producer inflation from the BLS. Watched as a lead-i
@@ -1003,7 +1310,7 @@ BEGIN:VEVENT
 SUMMARY:CME Official Roll Date (/ES\, /NQ\, /MES\, /MNQ)
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:futures-official-roll-2027-03@compasseconomiccalendar.github.io
 CATEGORIES:futures_official_roll,impact-low
 DESCRIPTION:CME's stated roll date for equity index products: the Monday p
@@ -1021,7 +1328,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20270316
 DTEND;VALUE=DATE:20270317
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-meeting-day1-2027-03-16@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -1038,7 +1345,7 @@ BEGIN:VEVENT
 SUMMARY:Retail Sales (Advance)
 DTSTART:20270316T123000Z
 DTEND:20270316T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-retail-sales-2027-03-16@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_retail_sales,impact-high
 DESCRIPTION:Census Bureau advance estimate of monthly retail and food serv
@@ -1057,7 +1364,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Summary of Economic Projections (Dot Plot)
 DTSTART:20270317T180000Z
 DTEND:20270317T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-sep-2027-03-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_sep,impact-high
 DESCRIPTION:Quarterly Summary of Economic Projections\, including the dot 
@@ -1075,7 +1382,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270317T180000Z
 DTEND:20270317T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-statement-2027-03-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -1094,7 +1401,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270317T183000Z
 DTEND:20270317T193000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-presser-2027-03-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -1112,7 +1419,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270318T123000Z
 DTEND:20270318T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-03-18@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -1131,7 +1438,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Expiration (/ES\, /NQ\, /MES\, /MNQ) — H7
 DTSTART:20270319T133000Z
 DTEND:20270319T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:futures-expiration-2027-03@compasseconomiccalendar.github.io
 CATEGORIES:futures_expiration,impact-medium
 DESCRIPTION:Front-month contract expires\, settling to the Special Opening
@@ -1148,7 +1455,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20270319T200000Z
 DTEND:20270319T203000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:quad-witching-2027-03@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -1166,7 +1473,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270325T123000Z
 DTEND:20270325T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-03-25@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -1185,7 +1492,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Good Friday
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-holiday-2027-03-26@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Good Friday. CME equity index
@@ -1202,7 +1509,7 @@ BEGIN:VEVENT
 SUMMARY:GDP (Third Estimate)
 DTSTART:20270331T123000Z
 DTEND:20270331T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-gdp-2027-03-31@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-low
 DESCRIPTION:Third estimate of quarterly GDP. The quarter is three months s
@@ -1219,7 +1526,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20270331T123000Z
 DTEND:20270331T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-pce-2027-03-31@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -1236,7 +1543,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270401T123000Z
 DTEND:20270401T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-04-01@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -1255,7 +1562,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270401T140000Z
 DTEND:20270401T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-manufacturing-pmi-2027-04-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -1275,7 +1582,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270402T123000Z
 DTEND:20270402T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-employment-situation-2027-04-02@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_employment_situation,impact-high
 DESCRIPTION:Monthly jobs report from the BLS: nonfarm payrolls\, unemploym
@@ -1294,7 +1601,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270405T140000Z
 DTEND:20270405T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-services-pmi-2027-04-05@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1315,7 +1622,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Mar 17 meeting)
 DTSTART:20270407T180000Z
 DTEND:20270407T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-minutes-2027-03-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended March 17\, released at 
@@ -1335,7 +1642,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270408T123000Z
 DTEND:20270408T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-04-08@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -1354,7 +1661,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270413T123000Z
 DTEND:20270413T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-cpi-2027-04-13@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -1372,7 +1679,7 @@ BEGIN:VEVENT
 SUMMARY:Producer Price Index (PPI)
 DTSTART:20270414T123000Z
 DTEND:20270414T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-ppi-2027-04-14@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_ppi,impact-medium
 DESCRIPTION:Wholesale/producer inflation from the BLS. Watched as a lead-i
@@ -1390,7 +1697,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270415T123000Z
 DTEND:20270415T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-04-15@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -1409,7 +1716,7 @@ BEGIN:VEVENT
 SUMMARY:Retail Sales (Advance)
 DTSTART:20270416T123000Z
 DTEND:20270416T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-retail-sales-2027-04-16@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_retail_sales,impact-high
 DESCRIPTION:Census Bureau advance estimate of monthly retail and food serv
@@ -1428,7 +1735,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20270416T200000Z
 DTEND:20270416T203000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:monthly-opex-2027-04@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -1445,7 +1752,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270422T123000Z
 DTEND:20270422T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-04-22@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -1464,7 +1771,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20270427
 DTEND;VALUE=DATE:20270428
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-meeting-day1-2027-04-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -1481,7 +1788,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270428T180000Z
 DTEND:20270428T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-statement-2027-04-28@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -1499,7 +1806,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270428T183000Z
 DTEND:20270428T193000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-presser-2027-04-28@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -1517,7 +1824,7 @@ BEGIN:VEVENT
 SUMMARY:GDP (Advance Estimate)
 DTSTART:20270429T123000Z
 DTEND:20270429T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-gdp-2027-04-29@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-high
 DESCRIPTION:First (advance) estimate of quarterly GDP from the BEA. The ad
@@ -1535,7 +1842,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270429T123000Z
 DTEND:20270429T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-04-29@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -1554,7 +1861,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20270429T123000Z
 DTEND:20270429T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-pce-2027-04-29@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -1571,7 +1878,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270503T140000Z
 DTEND:20270503T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-manufacturing-pmi-2027-05-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -1591,7 +1898,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Quarterly Refunding Announcement
 DTSTART:20270505T123000Z
 DTEND:20270505T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:treasury-refunding-2027-05-05@compasseconomiccalendar.github.io
 CATEGORIES:treasury_quarterly_refunding,impact-high
 DESCRIPTION:Treasury announces the size and composition of the coming quar
@@ -1610,7 +1917,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270505T140000Z
 DTEND:20270505T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-services-pmi-2027-05-05@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1631,7 +1938,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270506T123000Z
 DTEND:20270506T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-05-06@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -1650,7 +1957,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270507T123000Z
 DTEND:20270507T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-employment-situation-2027-05-07@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_employment_situation,impact-high
 DESCRIPTION:Monthly jobs report from the BLS: nonfarm payrolls\, unemploym
@@ -1669,7 +1976,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270512T123000Z
 DTEND:20270512T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-cpi-2027-05-12@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -1687,7 +1994,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270513T123000Z
 DTEND:20270513T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-05-13@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -1706,7 +2013,7 @@ BEGIN:VEVENT
 SUMMARY:Producer Price Index (PPI)
 DTSTART:20270513T123000Z
 DTEND:20270513T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-ppi-2027-05-13@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_ppi,impact-medium
 DESCRIPTION:Wholesale/producer inflation from the BLS. Watched as a lead-i
@@ -1724,7 +2031,7 @@ BEGIN:VEVENT
 SUMMARY:Retail Sales (Advance)
 DTSTART:20270514T123000Z
 DTEND:20270514T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-retail-sales-2027-05-14@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_retail_sales,impact-high
 DESCRIPTION:Census Bureau advance estimate of monthly retail and food serv
@@ -1743,7 +2050,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Apr 28 meeting)
 DTSTART:20270519T180000Z
 DTEND:20270519T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-minutes-2027-04-28@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended April 28\, released at 
@@ -1763,7 +2070,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270520T123000Z
 DTEND:20270520T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-05-20@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -1782,7 +2089,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20270521T200000Z
 DTEND:20270521T203000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:monthly-opex-2027-05@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -1799,7 +2106,7 @@ BEGIN:VEVENT
 SUMMARY:GDP (Second Estimate)
 DTSTART:20270527T123000Z
 DTEND:20270527T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-gdp-2027-05-27@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-medium
 DESCRIPTION:Second estimate of quarterly GDP\, incorporating more complete
@@ -1817,7 +2124,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270527T123000Z
 DTEND:20270527T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-05-27@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -1836,7 +2143,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20270527T123000Z
 DTEND:20270527T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-pce-2027-05-27@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -1853,7 +2160,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Memorial Day
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270601
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-holiday-2027-05-31@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Memorial Day. CME equity inde
@@ -1870,7 +2177,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270601T140000Z
 DTEND:20270601T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-manufacturing-pmi-2027-06-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -1890,7 +2197,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270603T123000Z
 DTEND:20270603T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-06-03@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -1909,7 +2216,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270603T140000Z
 DTEND:20270603T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-services-pmi-2027-06-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -1930,7 +2237,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270604T123000Z
 DTEND:20270604T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-employment-situation-2027-06-04@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_employment_situation,impact-high
 DESCRIPTION:Monthly jobs report from the BLS: nonfarm payrolls\, unemploym
@@ -1949,7 +2256,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20270608
 DTEND;VALUE=DATE:20270609
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-meeting-day1-2027-06-08@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -1966,7 +2273,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Summary of Economic Projections (Dot Plot)
 DTSTART:20270609T180000Z
 DTEND:20270609T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-sep-2027-06-09@compasseconomiccalendar.github.io
 CATEGORIES:fomc_sep,impact-high
 DESCRIPTION:Quarterly Summary of Economic Projections\, including the dot 
@@ -1984,7 +2291,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270609T180000Z
 DTEND:20270609T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-statement-2027-06-09@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -2003,7 +2310,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270609T183000Z
 DTEND:20270609T193000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-presser-2027-06-09@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -2021,7 +2328,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Liquidity Roll (/ES\, /NQ\, /MES\, /MNQ) → M7 back month
 DTSTART;VALUE=DATE:20270610
 DTEND;VALUE=DATE:20270611
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:futures-liquidity-roll-2027-06@compasseconomiccalendar.github.io
 CATEGORIES:futures_liquidity_roll,impact-medium
 DESCRIPTION:Volume and open interest migrate to the back-month contract ar
@@ -2039,7 +2346,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270610T123000Z
 DTEND:20270610T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-cpi-2027-06-10@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -2057,7 +2364,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270610T123000Z
 DTEND:20270610T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-06-10@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -2076,7 +2383,7 @@ BEGIN:VEVENT
 SUMMARY:Producer Price Index (PPI)
 DTSTART:20270611T123000Z
 DTEND:20270611T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-ppi-2027-06-11@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_ppi,impact-medium
 DESCRIPTION:Wholesale/producer inflation from the BLS. Watched as a lead-i
@@ -2094,7 +2401,7 @@ BEGIN:VEVENT
 SUMMARY:CME Official Roll Date (/ES\, /NQ\, /MES\, /MNQ)
 DTSTART;VALUE=DATE:20270614
 DTEND;VALUE=DATE:20270615
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:futures-official-roll-2027-06@compasseconomiccalendar.github.io
 CATEGORIES:futures_official_roll,impact-low
 DESCRIPTION:CME's stated roll date for equity index products: the Monday p
@@ -2112,7 +2419,7 @@ BEGIN:VEVENT
 SUMMARY:Retail Sales (Advance)
 DTSTART:20270616T123000Z
 DTEND:20270616T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-retail-sales-2027-06-16@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_retail_sales,impact-high
 DESCRIPTION:Census Bureau advance estimate of monthly retail and food serv
@@ -2131,7 +2438,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270617T123000Z
 DTEND:20270617T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-06-17@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -2150,7 +2457,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Juneteenth
 DTSTART;VALUE=DATE:20270618
 DTEND;VALUE=DATE:20270619
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-holiday-2027-06-18@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Juneteenth. CME equity index 
@@ -2167,7 +2474,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Expiration (/ES\, /NQ\, /MES\, /MNQ) — M7
 DTSTART:20270618T133000Z
 DTEND:20270618T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:futures-expiration-2027-06@compasseconomiccalendar.github.io
 CATEGORIES:futures_expiration,impact-medium
 DESCRIPTION:Front-month contract expires\, settling to the Special Opening
@@ -2184,7 +2491,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20270618T200000Z
 DTEND:20270618T203000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:quad-witching-2027-06@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -2202,7 +2509,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270624T123000Z
 DTEND:20270624T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-06-24@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -2221,7 +2528,7 @@ BEGIN:VEVENT
 SUMMARY:GDP (Third Estimate)
 DTSTART:20270625T123000Z
 DTEND:20270625T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-gdp-2027-06-25@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-low
 DESCRIPTION:Third estimate of quarterly GDP. The quarter is three months s
@@ -2238,7 +2545,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20270625T123000Z
 DTEND:20270625T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-pce-2027-06-25@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -2255,7 +2562,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Jun 9 meeting)
 DTSTART:20270630T180000Z
 DTEND:20270630T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-minutes-2027-06-09@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended June 9\, released at 2:
@@ -2275,7 +2582,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270701T123000Z
 DTEND:20270701T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-07-01@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -2294,7 +2601,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270701T140000Z
 DTEND:20270701T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-manufacturing-pmi-2027-07-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -2314,7 +2621,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270702T123000Z
 DTEND:20270702T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-employment-situation-2027-07-02@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_employment_situation,impact-high
 DESCRIPTION:Monthly jobs report from the BLS: nonfarm payrolls\, unemploym
@@ -2333,7 +2640,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Independence Day
 DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-holiday-2027-07-05@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Independence Day. CME equity 
@@ -2350,7 +2657,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270706T140000Z
 DTEND:20270706T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-services-pmi-2027-07-06@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -2371,7 +2678,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270708T123000Z
 DTEND:20270708T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-07-08@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -2390,7 +2697,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270714T123000Z
 DTEND:20270714T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-cpi-2027-07-14@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -2408,7 +2715,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270715T123000Z
 DTEND:20270715T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-07-15@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -2427,7 +2734,7 @@ BEGIN:VEVENT
 SUMMARY:Producer Price Index (PPI)
 DTSTART:20270715T123000Z
 DTEND:20270715T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-ppi-2027-07-15@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_ppi,impact-medium
 DESCRIPTION:Wholesale/producer inflation from the BLS. Watched as a lead-i
@@ -2445,7 +2752,7 @@ BEGIN:VEVENT
 SUMMARY:Retail Sales (Advance)
 DTSTART:20270716T123000Z
 DTEND:20270716T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-retail-sales-2027-07-16@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_retail_sales,impact-high
 DESCRIPTION:Census Bureau advance estimate of monthly retail and food serv
@@ -2464,7 +2771,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20270716T200000Z
 DTEND:20270716T203000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:monthly-opex-2027-07@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -2481,7 +2788,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270722T123000Z
 DTEND:20270722T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-07-22@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -2500,7 +2807,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20270727
 DTEND;VALUE=DATE:20270728
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-meeting-day1-2027-07-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -2517,7 +2824,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270728T180000Z
 DTEND:20270728T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-statement-2027-07-28@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -2535,7 +2842,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270728T183000Z
 DTEND:20270728T193000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-presser-2027-07-28@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -2553,7 +2860,7 @@ BEGIN:VEVENT
 SUMMARY:GDP (Advance Estimate)
 DTSTART:20270729T123000Z
 DTEND:20270729T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-gdp-2027-07-29@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-high
 DESCRIPTION:First (advance) estimate of quarterly GDP from the BEA. The ad
@@ -2571,7 +2878,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270729T123000Z
 DTEND:20270729T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-07-29@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -2590,7 +2897,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20270729T123000Z
 DTEND:20270729T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-pce-2027-07-29@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -2607,7 +2914,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270802T140000Z
 DTEND:20270802T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-manufacturing-pmi-2027-08-02@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -2627,7 +2934,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Quarterly Refunding Announcement
 DTSTART:20270804T123000Z
 DTEND:20270804T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:treasury-refunding-2027-08-04@compasseconomiccalendar.github.io
 CATEGORIES:treasury_quarterly_refunding,impact-high
 DESCRIPTION:Treasury announces the size and composition of the coming quar
@@ -2646,7 +2953,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270804T140000Z
 DTEND:20270804T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-services-pmi-2027-08-04@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -2667,7 +2974,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270805T123000Z
 DTEND:20270805T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-08-05@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -2686,7 +2993,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270806T123000Z
 DTEND:20270806T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-employment-situation-2027-08-06@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_employment_situation,impact-high
 DESCRIPTION:Monthly jobs report from the BLS: nonfarm payrolls\, unemploym
@@ -2705,7 +3012,7 @@ BEGIN:VEVENT
 SUMMARY:Producer Price Index (PPI)
 DTSTART:20270810T123000Z
 DTEND:20270810T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-ppi-2027-08-10@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_ppi,impact-medium
 DESCRIPTION:Wholesale/producer inflation from the BLS. Watched as a lead-i
@@ -2723,7 +3030,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270811T123000Z
 DTEND:20270811T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-cpi-2027-08-11@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -2741,7 +3048,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270812T123000Z
 DTEND:20270812T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-08-12@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -2760,7 +3067,7 @@ BEGIN:VEVENT
 SUMMARY:Retail Sales (Advance)
 DTSTART:20270816T123000Z
 DTEND:20270816T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-retail-sales-2027-08-16@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_retail_sales,impact-high
 DESCRIPTION:Census Bureau advance estimate of monthly retail and food serv
@@ -2779,7 +3086,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Jul 28 meeting)
 DTSTART:20270818T180000Z
 DTEND:20270818T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-minutes-2027-07-28@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended July 28\, released at 2
@@ -2799,7 +3106,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270819T123000Z
 DTEND:20270819T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-08-19@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -2818,7 +3125,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20270820T200000Z
 DTEND:20270820T203000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:monthly-opex-2027-08@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -2835,7 +3142,7 @@ BEGIN:VEVENT
 SUMMARY:GDP (Second Estimate)
 DTSTART:20270825T123000Z
 DTEND:20270825T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-gdp-2027-08-25@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-medium
 DESCRIPTION:Second estimate of quarterly GDP\, incorporating more complete
@@ -2853,7 +3160,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20270825T123000Z
 DTEND:20270825T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-pce-2027-08-25@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -2870,7 +3177,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270826T123000Z
 DTEND:20270826T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-08-26@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -2889,7 +3196,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20270901T140000Z
 DTEND:20270901T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-manufacturing-pmi-2027-09-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -2909,7 +3216,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270902T123000Z
 DTEND:20270902T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-09-02@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -2928,7 +3235,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20270903T123000Z
 DTEND:20270903T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-employment-situation-2027-09-03@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_employment_situation,impact-high
 DESCRIPTION:Monthly jobs report from the BLS: nonfarm payrolls\, unemploym
@@ -2947,7 +3254,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20270903T140000Z
 DTEND:20270903T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-services-pmi-2027-09-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -2968,7 +3275,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Labor Day
 DTSTART;VALUE=DATE:20270906
 DTEND;VALUE=DATE:20270907
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-holiday-2027-09-06@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Labor Day. CME equity index f
@@ -2985,7 +3292,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Liquidity Roll (/ES\, /NQ\, /MES\, /MNQ) → U7 back month
 DTSTART;VALUE=DATE:20270909
 DTEND;VALUE=DATE:20270910
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:futures-liquidity-roll-2027-09@compasseconomiccalendar.github.io
 CATEGORIES:futures_liquidity_roll,impact-medium
 DESCRIPTION:Volume and open interest migrate to the back-month contract ar
@@ -3003,7 +3310,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270909T123000Z
 DTEND:20270909T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-09-09@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -3022,7 +3329,7 @@ BEGIN:VEVENT
 SUMMARY:Producer Price Index (PPI)
 DTSTART:20270910T123000Z
 DTEND:20270910T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-ppi-2027-09-10@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_ppi,impact-medium
 DESCRIPTION:Wholesale/producer inflation from the BLS. Watched as a lead-i
@@ -3040,7 +3347,7 @@ BEGIN:VEVENT
 SUMMARY:CME Official Roll Date (/ES\, /NQ\, /MES\, /MNQ)
 DTSTART;VALUE=DATE:20270913
 DTEND;VALUE=DATE:20270914
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:futures-official-roll-2027-09@compasseconomiccalendar.github.io
 CATEGORIES:futures_official_roll,impact-low
 DESCRIPTION:CME's stated roll date for equity index products: the Monday p
@@ -3058,7 +3365,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20270914
 DTEND;VALUE=DATE:20270915
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-meeting-day1-2027-09-14@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -3075,7 +3382,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20270914T123000Z
 DTEND:20270914T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-cpi-2027-09-14@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -3093,7 +3400,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Summary of Economic Projections (Dot Plot)
 DTSTART:20270915T180000Z
 DTEND:20270915T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-sep-2027-09-15@compasseconomiccalendar.github.io
 CATEGORIES:fomc_sep,impact-high
 DESCRIPTION:Quarterly Summary of Economic Projections\, including the dot 
@@ -3111,7 +3418,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20270915T180000Z
 DTEND:20270915T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-statement-2027-09-15@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -3130,7 +3437,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20270915T183000Z
 DTEND:20270915T193000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-presser-2027-09-15@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -3148,7 +3455,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270916T123000Z
 DTEND:20270916T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-09-16@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -3167,7 +3474,7 @@ BEGIN:VEVENT
 SUMMARY:Retail Sales (Advance)
 DTSTART:20270916T123000Z
 DTEND:20270916T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-retail-sales-2027-09-16@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_retail_sales,impact-high
 DESCRIPTION:Census Bureau advance estimate of monthly retail and food serv
@@ -3186,7 +3493,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Expiration (/ES\, /NQ\, /MES\, /MNQ) — U7
 DTSTART:20270917T133000Z
 DTEND:20270917T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:futures-expiration-2027-09@compasseconomiccalendar.github.io
 CATEGORIES:futures_expiration,impact-medium
 DESCRIPTION:Front-month contract expires\, settling to the Special Opening
@@ -3203,7 +3510,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20270917T200000Z
 DTEND:20270917T203000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:quad-witching-2027-09@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -3221,7 +3528,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270923T123000Z
 DTEND:20270923T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-09-23@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -3240,7 +3547,7 @@ BEGIN:VEVENT
 SUMMARY:GDP (Third Estimate)
 DTSTART:20270930T123000Z
 DTEND:20270930T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-gdp-2027-09-30@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-low
 DESCRIPTION:Third estimate of quarterly GDP. The quarter is three months s
@@ -3257,7 +3564,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20270930T123000Z
 DTEND:20270930T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-09-30@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -3276,7 +3583,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20270930T123000Z
 DTEND:20270930T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-pce-2027-09-30@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -3293,7 +3600,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20271001T140000Z
 DTEND:20271001T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-manufacturing-pmi-2027-10-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -3313,7 +3620,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20271005T140000Z
 DTEND:20271005T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-services-pmi-2027-10-05@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -3334,7 +3641,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Sep 15 meeting)
 DTSTART:20271006T180000Z
 DTEND:20271006T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-minutes-2027-09-15@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended September 15\, released
@@ -3354,7 +3661,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20271007T123000Z
 DTEND:20271007T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-10-07@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -3373,7 +3680,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20271008T123000Z
 DTEND:20271008T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-employment-situation-2027-10-08@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_employment_situation,impact-high
 DESCRIPTION:Monthly jobs report from the BLS: nonfarm payrolls\, unemploym
@@ -3392,7 +3699,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20271014T123000Z
 DTEND:20271014T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-cpi-2027-10-14@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -3410,7 +3717,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20271014T123000Z
 DTEND:20271014T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-10-14@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -3429,7 +3736,7 @@ BEGIN:VEVENT
 SUMMARY:Producer Price Index (PPI)
 DTSTART:20271015T123000Z
 DTEND:20271015T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-ppi-2027-10-15@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_ppi,impact-medium
 DESCRIPTION:Wholesale/producer inflation from the BLS. Watched as a lead-i
@@ -3447,7 +3754,7 @@ BEGIN:VEVENT
 SUMMARY:Retail Sales (Advance)
 DTSTART:20271015T123000Z
 DTEND:20271015T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-retail-sales-2027-10-15@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_retail_sales,impact-high
 DESCRIPTION:Census Bureau advance estimate of monthly retail and food serv
@@ -3466,7 +3773,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20271015T200000Z
 DTEND:20271015T203000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:monthly-opex-2027-10@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -3483,7 +3790,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20271021T123000Z
 DTEND:20271021T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-10-21@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -3502,7 +3809,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20271026
 DTEND;VALUE=DATE:20271027
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-meeting-day1-2027-10-26@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -3519,7 +3826,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20271027T180000Z
 DTEND:20271027T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-statement-2027-10-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -3537,7 +3844,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20271027T183000Z
 DTEND:20271027T193000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-presser-2027-10-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -3555,7 +3862,7 @@ BEGIN:VEVENT
 SUMMARY:GDP (Advance Estimate)
 DTSTART:20271028T123000Z
 DTEND:20271028T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-gdp-2027-10-28@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-high
 DESCRIPTION:First (advance) estimate of quarterly GDP from the BEA. The ad
@@ -3573,7 +3880,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20271028T123000Z
 DTEND:20271028T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-10-28@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -3592,7 +3899,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20271028T123000Z
 DTEND:20271028T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-pce-2027-10-28@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -3609,7 +3916,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20271101T140000Z
 DTEND:20271101T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-manufacturing-pmi-2027-11-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -3629,7 +3936,7 @@ BEGIN:VEVENT
 SUMMARY:Treasury Quarterly Refunding Announcement
 DTSTART:20271103T123000Z
 DTEND:20271103T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:treasury-refunding-2027-11-03@compasseconomiccalendar.github.io
 CATEGORIES:treasury_quarterly_refunding,impact-high
 DESCRIPTION:Treasury announces the size and composition of the coming quar
@@ -3648,7 +3955,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20271103T140000Z
 DTEND:20271103T143000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-services-pmi-2027-11-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -3669,7 +3976,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20271104T123000Z
 DTEND:20271104T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-11-04@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -3688,7 +3995,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20271105T123000Z
 DTEND:20271105T130000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-employment-situation-2027-11-05@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_employment_situation,impact-high
 DESCRIPTION:Monthly jobs report from the BLS: nonfarm payrolls\, unemploym
@@ -3707,7 +4014,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20271110T133000Z
 DTEND:20271110T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-cpi-2027-11-10@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -3725,7 +4032,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20271110T133000Z
 DTEND:20271110T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-11-10@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -3746,7 +4053,7 @@ BEGIN:VEVENT
 SUMMARY:Producer Price Index (PPI)
 DTSTART:20271112T133000Z
 DTEND:20271112T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-ppi-2027-11-12@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_ppi,impact-medium
 DESCRIPTION:Wholesale/producer inflation from the BLS. Watched as a lead-i
@@ -3764,7 +4071,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Meeting Begins (Day 1)
 DTSTART;VALUE=DATE:20271116
 DTEND;VALUE=DATE:20271117
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-meeting-day1-2027-11-16@compasseconomiccalendar.github.io
 CATEGORIES:fomc_meeting_day_1,impact-low
 DESCRIPTION:First day of the two-day FOMC meeting. No statement is release
@@ -3781,7 +4088,7 @@ BEGIN:VEVENT
 SUMMARY:Retail Sales (Advance)
 DTSTART:20271116T133000Z
 DTEND:20271116T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-retail-sales-2027-11-16@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_retail_sales,impact-high
 DESCRIPTION:Census Bureau advance estimate of monthly retail and food serv
@@ -3800,7 +4107,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Oct 27 meeting)
 DTSTART:20271117T190000Z
 DTEND:20271117T193000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-minutes-2027-10-27@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended October 27\, released a
@@ -3820,7 +4127,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Summary of Economic Projections (Dot Plot)
 DTSTART:20271117T190000Z
 DTEND:20271117T193000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-sep-2027-11-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_sep,impact-high
 DESCRIPTION:Quarterly Summary of Economic Projections\, including the dot 
@@ -3838,7 +4145,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Statement & Rate Decision
 DTSTART:20271117T190000Z
 DTEND:20271117T193000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-statement-2027-11-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_statement,impact-high
 DESCRIPTION:Interest rate decision and policy statement released at 2:00pm
@@ -3857,7 +4164,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Chair Press Conference
 DTSTART:20271117T193000Z
 DTEND:20271117T203000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-presser-2027-11-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_press_conference,impact-high
 DESCRIPTION:Chair's press conference begins at 2:30pm ET. The Q&A regularl
@@ -3875,7 +4182,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20271118T133000Z
 DTEND:20271118T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-11-18@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -3894,7 +4201,7 @@ BEGIN:VEVENT
 SUMMARY:Monthly Options Expiration (OPEX)
 DTSTART:20271119T210000Z
 DTEND:20271119T213000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:monthly-opex-2027-11@compasseconomiccalendar.github.io
 CATEGORIES:monthly_opex,impact-medium
 DESCRIPTION:Monthly equity and index options expire on the third Friday. D
@@ -3911,7 +4218,7 @@ BEGIN:VEVENT
 SUMMARY:GDP (Second Estimate)
 DTSTART:20271124T133000Z
 DTEND:20271124T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-gdp-2027-11-24@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-medium
 DESCRIPTION:Second estimate of quarterly GDP\, incorporating more complete
@@ -3929,7 +4236,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20271124T133000Z
 DTEND:20271124T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-11-24@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -3950,7 +4257,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20271124T133000Z
 DTEND:20271124T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-pce-2027-11-24@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -3967,7 +4274,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Thanksgiving Day
 DTSTART;VALUE=DATE:20271125
 DTEND;VALUE=DATE:20271126
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-holiday-2027-11-25@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Thanksgiving Day. CME equity 
@@ -3984,7 +4291,7 @@ BEGIN:VEVENT
 SUMMARY:Early Close (1:00pm ET) — Day after Thanksgiving
 DTSTART:20271126T180000Z
 DTEND:20271126T183000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-early-close-2027-11-26@compasseconomiccalendar.github.io
 CATEGORIES:market_early_close,impact-low
 DESCRIPTION:US equity markets close at 1:00pm ET for Day after Thanksgivin
@@ -4001,7 +4308,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20271201T150000Z
 DTEND:20271201T153000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-manufacturing-pmi-2027-12-01@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -4021,7 +4328,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20271202T133000Z
 DTEND:20271202T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-12-02@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -4040,7 +4347,7 @@ BEGIN:VEVENT
 SUMMARY:Employment Situation (Nonfarm Payrolls)
 DTSTART:20271203T133000Z
 DTEND:20271203T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-employment-situation-2027-12-03@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_employment_situation,impact-high
 DESCRIPTION:Monthly jobs report from the BLS: nonfarm payrolls\, unemploym
@@ -4059,7 +4366,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20271203T150000Z
 DTEND:20271203T153000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-services-pmi-2027-12-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -4080,7 +4387,7 @@ BEGIN:VEVENT
 SUMMARY:FOMC Minutes (Nov 17 meeting)
 DTSTART:20271208T190000Z
 DTEND:20271208T193000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fomc-minutes-2027-11-17@compasseconomiccalendar.github.io
 CATEGORIES:fomc_minutes,impact-medium
 DESCRIPTION:Minutes of the FOMC meeting that ended November 17\, released 
@@ -4100,7 +4407,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Liquidity Roll (/ES\, /NQ\, /MES\, /MNQ) → Z7 back month
 DTSTART;VALUE=DATE:20271209
 DTEND;VALUE=DATE:20271210
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:futures-liquidity-roll-2027-12@compasseconomiccalendar.github.io
 CATEGORIES:futures_liquidity_roll,impact-medium
 DESCRIPTION:Volume and open interest migrate to the back-month contract ar
@@ -4118,7 +4425,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20271209T133000Z
 DTEND:20271209T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-12-09@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -4137,7 +4444,7 @@ BEGIN:VEVENT
 SUMMARY:Consumer Price Index (CPI)
 DTSTART:20271210T133000Z
 DTEND:20271210T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-cpi-2027-12-10@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_cpi,impact-high
 DESCRIPTION:Headline and core consumer inflation from the BLS. The core mo
@@ -4155,7 +4462,7 @@ BEGIN:VEVENT
 SUMMARY:CME Official Roll Date (/ES\, /NQ\, /MES\, /MNQ)
 DTSTART;VALUE=DATE:20271213
 DTEND;VALUE=DATE:20271214
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:futures-official-roll-2027-12@compasseconomiccalendar.github.io
 CATEGORIES:futures_official_roll,impact-low
 DESCRIPTION:CME's stated roll date for equity index products: the Monday p
@@ -4173,7 +4480,7 @@ BEGIN:VEVENT
 SUMMARY:Producer Price Index (PPI)
 DTSTART:20271215T133000Z
 DTEND:20271215T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-ppi-2027-12-15@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_ppi,impact-medium
 DESCRIPTION:Wholesale/producer inflation from the BLS. Watched as a lead-i
@@ -4191,7 +4498,7 @@ BEGIN:VEVENT
 SUMMARY:Retail Sales (Advance)
 DTSTART:20271215T133000Z
 DTEND:20271215T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-retail-sales-2027-12-15@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_retail_sales,impact-high
 DESCRIPTION:Census Bureau advance estimate of monthly retail and food serv
@@ -4210,7 +4517,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20271216T133000Z
 DTEND:20271216T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-12-16@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -4229,7 +4536,7 @@ BEGIN:VEVENT
 SUMMARY:Futures Expiration (/ES\, /NQ\, /MES\, /MNQ) — Z7
 DTSTART:20271217T143000Z
 DTEND:20271217T150000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:futures-expiration-2027-12@compasseconomiccalendar.github.io
 CATEGORIES:futures_expiration,impact-medium
 DESCRIPTION:Front-month contract expires\, settling to the Special Opening
@@ -4246,7 +4553,7 @@ BEGIN:VEVENT
 SUMMARY:Quad Witching
 DTSTART:20271217T210000Z
 DTEND:20271217T213000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:quad-witching-2027-12@compasseconomiccalendar.github.io
 CATEGORIES:quad_witching,impact-high
 DESCRIPTION:Index futures\, index options\, single-stock options and singl
@@ -4264,7 +4571,7 @@ BEGIN:VEVENT
 SUMMARY:GDP (Third Estimate)
 DTSTART:20271222T133000Z
 DTEND:20271222T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-gdp-2027-12-22@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_gdp,impact-low
 DESCRIPTION:Third estimate of quarterly GDP. The quarter is three months s
@@ -4281,7 +4588,7 @@ BEGIN:VEVENT
 SUMMARY:Personal Income & Outlays (PCE)
 DTSTART:20271222T133000Z
 DTEND:20271222T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-pce-2027-12-22@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_pce,impact-high
 DESCRIPTION:BEA report containing core PCE\, the Fed's preferred inflation
@@ -4298,7 +4605,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20271223T133000Z
 DTEND:20271223T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-12-23@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -4317,7 +4624,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Christmas Day
 DTSTART;VALUE=DATE:20271224
 DTEND;VALUE=DATE:20271225
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-holiday-2027-12-24@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Christmas Day. CME equity ind
@@ -4334,7 +4641,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20271230T133000Z
 DTEND:20271230T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2027-12-30@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -4353,7 +4660,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Manufacturing PMI (estimated)
 DTSTART:20280103T150000Z
 DTEND:20280103T153000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-manufacturing-pmi-2028-01-03@compasseconomiccalendar.github.io
 CATEGORIES:ism_manufacturing_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for manufacturing\, normally releas
@@ -4373,7 +4680,7 @@ BEGIN:VEVENT
 SUMMARY:ISM Services PMI (estimated)
 DTSTART:20280105T150000Z
 DTEND:20280105T153000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:ism-services-pmi-2028-01-05@compasseconomiccalendar.github.io
 CATEGORIES:ism_services_pmi,impact-high
 DESCRIPTION:Purchasing managers' index for services\, normally released on
@@ -4394,7 +4701,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20280106T133000Z
 DTEND:20280106T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2028-01-06@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -4413,7 +4720,7 @@ BEGIN:VEVENT
 SUMMARY:Initial Jobless Claims
 DTSTART:20280113T133000Z
 DTEND:20280113T140000Z
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:fred-jobless-claims-2028-01-13@compasseconomiccalendar.github.io
 CATEGORIES:macro_release_jobless_claims,impact-medium
 DESCRIPTION:Weekly initial and continuing unemployment claims\, released e
@@ -4432,7 +4739,7 @@ BEGIN:VEVENT
 SUMMARY:Market Closed — Martin Luther King Jr. Day
 DTSTART;VALUE=DATE:20280117
 DTEND;VALUE=DATE:20280118
-DTSTAMP:20261218T193222Z
+DTSTAMP:20261218T193538Z
 UID:market-holiday-2028-01-17@compasseconomiccalendar.github.io
 CATEGORIES:market_holiday,impact-low
 DESCRIPTION:US equity markets are closed for Martin Luther King Jr. Day. C
