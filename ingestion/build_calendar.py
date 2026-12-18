@@ -41,6 +41,7 @@ import json
 import os
 import re
 import sys
+import time as time_module
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
@@ -73,6 +74,10 @@ USER_AGENT = (
     "(+https://github.com/compasseconomiccalendar/compasseconomiccalendar.github.io)"
 )
 HTTP_TIMEOUT = 30
+# TreasuryDirect drops connections now and then (2026-12-18: "Network is
+# unreachable" from GitHub's runners for a few minutes). The refresh runs weekly,
+# so one failed request used to leave the feed with no auctions for a week.
+TREASURY_RETRY_DELAYS = (5, 20)   # seconds before the 2nd and 3rd attempts
 
 FOMC_URL = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
 
@@ -1472,8 +1477,75 @@ def treasury_close_time(item: Dict[str, Any]) -> Optional[str]:
     return parse_clock(_first_field(item, TREASURY_CLOSE_FIELDS))
 
 
+def _get_json_with_retry(
+    session: requests.Session, url: str, params: Dict[str, Any],
+    delays: Tuple[float, ...] = TREASURY_RETRY_DELAYS, sleep=time_module.sleep,
+) -> Any:
+    """GET and decode JSON, retrying connection errors, timeouts and 5xx.
+
+    A 4xx or a body that isn't JSON is not retried: those don't fix themselves.
+    """
+    for attempt in range(len(delays) + 1):
+        try:
+            response = session.get(url, params=params, timeout=HTTP_TIMEOUT)
+            response.raise_for_status()
+            return response.json()
+        except requests.HTTPError as exc:
+            status = getattr(exc.response, "status_code", None)
+            if status is not None and status < 500:
+                raise
+            error = exc
+        except (requests.ConnectionError, requests.Timeout) as exc:
+            error = exc
+        if attempt < len(delays):
+            print(f"  ! {url} attempt {attempt + 1} failed ({error}); retrying in "
+                  f"{delays[attempt]:g}s", file=sys.stderr)
+            sleep(delays[attempt])
+    raise error
+
+
+def carry_forward_treasury(
+    previous: Optional[Dict[str, Any]], events: List[Dict[str, Any]], window: Tuple[date, date]
+) -> List[Dict[str, Any]]:
+    """Auctions from the previously published feed, for when TreasuryDirect is down.
+
+    Only auctions still inside the window and not already in this build are kept,
+    marked ``carried_forward`` so the feed says where they came from.
+    """
+    if not previous:
+        return []
+    have = {event["id"] for event in events}
+    start_bound, end_bound = window
+    kept: List[Dict[str, Any]] = []
+    for event in previous.get("events") or []:
+        if event.get("event_type") != "treasury_auction" or event.get("id") in have:
+            continue
+        day = parse_date(event.get("date_et"))
+        if not day or not (start_bound <= day <= end_bound):
+            continue
+        copy = dict(event)
+        copy["carried_forward"] = True
+        copy["note"] = (f"{event.get('note', '')} Kept from the previous build because "
+                        "TreasuryDirect could not be reached; check treasurydirect.gov "
+                        "for changes.").strip()
+        kept.append(copy)
+    return kept
+
+
+def load_previous_feed(*paths: Path) -> Optional[Dict[str, Any]]:
+    """The last published calendar.json, if one is on disk (the refresh checkout has it)."""
+    for path in paths:
+        try:
+            with path.open(encoding="utf-8") as handle:
+                return json.load(handle)
+        except (OSError, ValueError):
+            continue
+    return None
+
+
 def fetch_treasury_events(
-    session: requests.Session, window: Tuple[date, date]
+    session: requests.Session, window: Tuple[date, date],
+    stats: Optional[Dict[str, Any]] = None, sleep=time_module.sleep,
 ) -> List[Dict[str, Any]]:
     """Fetch upcoming Treasury auctions and compute refunding announcements.
 
@@ -1486,17 +1558,14 @@ def fetch_treasury_events(
     fetched = 0
     dated = 0
 
+    failed: List[str] = []
     for endpoint in ("upcoming", "auctioned"):
         try:
-            response = session.get(
-                f"{TREASURY_BASE}/{endpoint}",
-                params={"format": "json"},
-                timeout=HTTP_TIMEOUT,
-            )
-            response.raise_for_status()
-            payload = response.json()
+            payload = _get_json_with_retry(
+                session, f"{TREASURY_BASE}/{endpoint}", {"format": "json"}, sleep=sleep)
         except (requests.RequestException, ValueError) as exc:
             print(f"  ! TreasuryDirect /{endpoint} failed: {exc}", file=sys.stderr)
+            failed.append(endpoint)
             continue
 
         for item in payload:
@@ -1509,6 +1578,9 @@ def fetch_treasury_events(
             key = f"{item.get('cusip', '')}-{auction_day.isoformat()}"
             records.setdefault(key, item)
         print(f"  treasurydirect /{endpoint}: {len(payload)} records fetched")
+
+    if stats is not None:
+        stats["treasury_failed_endpoints"] = failed
 
     # Records arrived but none carried a date we can read: the schema has
     # changed again. Fail the source so the build is marked partial and the
@@ -2294,6 +2366,14 @@ def build_coverage(
                 "Treat later months as incomplete, not empty."
             )
 
+    carried = sum(1 for event in events if event.get("carried_forward"))
+    if carried and "treasury_auctions" in summary:
+        summary["treasury_auctions"]["carried_forward"] = carried
+        warnings.append(
+            f"treasury_auctions: {carried} auction(s) kept from the previous build because "
+            "TreasuryDirect could not be reached; newly announced auctions may be missing."
+        )
+
     claims = sorted(event["date_et"] for event in events if event.get("source") == CLAIMS_COMPUTED_SOURCE)
     if claims and "macro_releases" in summary:
         summary["macro_releases"]["claims_computed_through"] = claims[-1]
@@ -2470,7 +2550,14 @@ def main() -> int:
     )
 
     if not args.skip_treasury:
-        run_source("Treasury auctions", lambda: fetch_treasury_events(session, window))
+        run_source("Treasury auctions", lambda: fetch_treasury_events(session, window, source_stats))
+        if source_stats.get("treasury_failed_endpoints"):
+            kept = carry_forward_treasury(
+                load_previous_feed(args.out, DEFAULT_OUT), events, window)
+            events.extend(kept)
+            source_stats["treasury_carried_forward"] = len(kept)
+            print(f"  kept {len(kept)} auction(s) from the previous build "
+                  f"(TreasuryDirect /{', /'.join(source_stats['treasury_failed_endpoints'])} failed)")
 
     run_source("CME futures (computed)", lambda: build_futures_events(window))
 

@@ -22,6 +22,7 @@ from build_calendar import (  # noqa: E402
     build_bea_schedule_events,
     build_bls_schedule_events,
     build_census_retail_events,
+    carry_forward_treasury,
     build_computed_claims_events,
     build_coverage,
     load_bls_schedule,
@@ -602,8 +603,90 @@ LEGACY_RECORD = {
 }
 
 
+class _FlakySession:
+    """Fails the first ``failures`` calls per endpoint with a connection error, or
+    forever with ``failures=None``; then serves the payload."""
+
+    def __init__(self, upcoming, failures=None, auctioned=()):
+        import requests
+        self._requests = requests
+        self._payloads = {"upcoming": list(upcoming), "auctioned": list(auctioned)}
+        self._failures = failures
+        self.calls = {"upcoming": 0, "auctioned": 0}
+
+    def get(self, url, params=None, timeout=None):
+        endpoint = url.rsplit("/", 1)[-1]
+        self.calls[endpoint] += 1
+        if self._failures is None or self.calls[endpoint] <= self._failures:
+            raise self._requests.ConnectionError("simulated outage (test)")
+        return _FakeResponse(self._payloads[endpoint])
+
+
 class TestTreasuryAuctions(unittest.TestCase):
     WINDOW = (date(2026, 11, 1), date(2027, 11, 1))
+
+    def test_a_brief_outage_is_retried(self):
+        sleeps = []
+        session = _FlakySession([CURRENT_RECORD], failures=2)
+        stats = {}
+        events = fetch_treasury_events(session, self.WINDOW, stats, sleep=sleeps.append)
+        self.assertEqual(len([e for e in events if e["event_type"] == "treasury_auction"]), 1)
+        self.assertEqual(session.calls["upcoming"], 3)
+        self.assertEqual(sleeps[:2], [5, 20])
+        self.assertEqual(stats["treasury_failed_endpoints"], [])
+
+    def test_a_long_outage_is_reported_not_raised(self):
+        session = _FlakySession([CURRENT_RECORD], failures=None)
+        stats = {}
+        events = fetch_treasury_events(session, self.WINDOW, stats, sleep=lambda s: None)
+        self.assertFalse([e for e in events if e["event_type"] == "treasury_auction"])
+        self.assertEqual(stats["treasury_failed_endpoints"], ["upcoming", "auctioned"])
+        self.assertEqual(session.calls["upcoming"], 3)
+
+    def test_client_errors_are_not_retried(self):
+        import requests
+
+        class NotFound(_FakeResponse):
+            status_code = 404
+
+            def raise_for_status(self):
+                raise requests.HTTPError("404", response=self)
+
+        class Session:
+            calls = 0
+
+            def get(self, url, params=None, timeout=None):
+                Session.calls += 1
+                return NotFound([])
+
+        stats = {}
+        fetch_treasury_events(Session(), self.WINDOW, stats, sleep=lambda s: self.fail("slept"))
+        self.assertEqual(Session.calls, 2)                     # once per endpoint
+        self.assertEqual(stats["treasury_failed_endpoints"], ["upcoming", "auctioned"])
+
+    def test_carry_forward_keeps_previous_auctions_in_window(self):
+        built = fetch_treasury_events(_FakeSession([CURRENT_RECORD]), self.WINDOW)
+        previous = {"events": built + [
+            {**built[0], "id": "treasury-auction-old", "date_et": "2026-10-01"},   # before the window
+        ]}
+        kept = carry_forward_treasury(previous, [], self.WINDOW)
+        self.assertEqual([e["date_et"] for e in kept], ["2026-11-09"])
+        self.assertTrue(kept[0]["carried_forward"])
+        self.assertIn("could not be reached", kept[0]["note"])
+        # Refunding (computed) events are rebuilt each run, never carried.
+        self.assertTrue(all(e["event_type"] == "treasury_auction" for e in kept))
+
+    def test_carry_forward_skips_what_this_build_already_has(self):
+        built = fetch_treasury_events(_FakeSession([CURRENT_RECORD]), self.WINDOW)
+        self.assertEqual(carry_forward_treasury({"events": built}, built, self.WINDOW), [])
+        self.assertEqual(carry_forward_treasury(None, [], self.WINDOW), [])
+
+    def test_coverage_flags_carried_auctions(self):
+        built = fetch_treasury_events(_FakeSession([CURRENT_RECORD]), self.WINDOW)
+        kept = carry_forward_treasury({"events": built}, [], self.WINDOW)
+        cov = build_coverage(kept, self.WINDOW)
+        self.assertEqual(cov["families"]["treasury_auctions"]["carried_forward"], 1)
+        self.assertTrue(any("kept from the previous build" in w for w in cov["warnings"]))
 
     def test_current_and_legacy_field_names_both_parse(self):
         for record in (CURRENT_RECORD, LEGACY_RECORD):

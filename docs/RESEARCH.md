@@ -166,6 +166,13 @@ Additional FRED ToS requirements:
 - **License:** Creative Commons CC0 (public domain, "intended for public access and use")
 - **Quarterly refunding:** First Wednesday of Feb/May/Aug/Nov
 - **TreasuryDirect API:** Available at `treasurydirect.gov/auctions/announcements-data-results/`
+- **⚠️ Outages (2026-12-18):** a refresh hit "Network is unreachable" for a few
+  minutes and published zero auctions; with a weekly refresh that would have
+  lasted until Sunday. Each endpoint is now retried (after 5 s and 20 s;
+  connection errors, timeouts and 5xx only). If one still fails, the build keeps
+  the auctions in the window from the previous `output/calendar.json`, marked
+  `carried_forward: true`, and coverage warns. With no previous file (the PR
+  check builds to a temp path), nothing is carried.
 
 #### Futures Contract Roll Dates (CME NQ, ES, MNQ, MES)
 - **Source:** Computed algorithmically — no API or license needed
