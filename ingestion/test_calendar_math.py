@@ -618,7 +618,7 @@ class _FlakySession:
         endpoint = url.rsplit("/", 1)[-1]
         self.calls[endpoint] += 1
         if self._failures is None or self.calls[endpoint] <= self._failures:
-            raise self._requests.ConnectionError("[Errno 101] Network is unreachable")
+            raise self._requests.ConnectionError("simulated outage (test)")
         return _FakeResponse(self._payloads[endpoint])
 
 
