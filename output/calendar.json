@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-14T04:01:32Z",
+  "generated_at_utc": "2026-12-18T18:08:52Z",
   "window": {
-    "start": "2026-12-13",
-    "end": "2028-01-13"
+    "start": "2026-12-18",
+    "end": "2028-01-18"
   },
   "timezone_note": "All timestamps are UTC. Eastern release times were converted via the IANA America/New_York zone, so DST is already accounted for.",
   "disclaimer": "For informational and educational purposes only. Not investment advice. Times are subject to change; verify against official sources before trading.",
@@ -11,6 +11,7 @@
     "fred": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
     "fred_terms_url": "https://fred.stlouisfed.org/docs/api/terms_of_use.html",
     "treasury": "TreasuryDirect auction data is public domain (CC0).",
+    "bls": "BLS release schedules are U.S. government works in the public domain.",
     "federal_reserve": "FOMC calendar data is a U.S. government work in the public domain."
   },
   "sources": [
@@ -23,6 +24,10 @@
       "url": "https://fred.stlouisfed.org/docs/api/fred/"
     },
     {
+      "name": "BLS release schedule (curated, CPI and jobs report past FRED's horizon)",
+      "url": "https://www.bls.gov/schedule/"
+    },
+    {
       "name": "TreasuryDirect",
       "url": "https://www.treasurydirect.gov/auctions/announcements-data-results/"
     },
@@ -32,42 +37,40 @@
     }
   ],
   "counts": {
-    "total": 132,
+    "total": 153,
     "by_event_type": {
-      "futures_official_roll": 5,
-      "treasury_auction": 13,
-      "macro_release_ppi": 1,
-      "fomc_testimony": 1,
-      "macro_release_retail_sales": 1,
-      "macro_release_industrial_production": 1,
-      "macro_release_housing_starts": 2,
-      "macro_release_jobless_claims": 3,
       "futures_expiration": 5,
       "quad_witching": 5,
+      "treasury_auction": 16,
       "macro_release_gdp": 1,
+      "macro_release_housing_starts": 1,
       "macro_release_pce": 1,
       "macro_release_factory_orders": 1,
+      "macro_release_jobless_claims": 2,
       "market_early_close": 2,
-      "market_holiday": 11,
+      "market_holiday": 12,
       "fomc_minutes": 9,
       "ism_manufacturing_pmi": 13,
       "ism_services_pmi": 13,
+      "macro_release_employment_situation": 12,
+      "macro_release_cpi": 12,
       "monthly_opex": 8,
       "fomc_meeting_day_1": 8,
       "fomc_statement": 8,
       "fomc_press_conference": 8,
       "treasury_quarterly_refunding": 4,
       "futures_liquidity_roll": 4,
+      "futures_official_roll": 4,
       "fomc_sep": 4
     },
     "by_market_impact": {
-      "low": 37,
-      "medium": 37,
-      "high": 58
+      "medium": 35,
+      "high": 81,
+      "low": 37
     }
   },
   "coverage": {
-    "window_end": "2028-01-13",
+    "window_end": "2028-01-18",
     "families": {
       "fomc": {
         "horizon": "reported",
@@ -78,16 +81,21 @@
       },
       "macro_releases": {
         "horizon": "reported",
-        "event_count": 10,
-        "first_event": "2026-12-15",
+        "event_count": 6,
+        "first_event": "2026-12-23",
         "confirmed_through": "2026-12-31",
-        "complete_to_window_end": false
+        "complete_to_window_end": false,
+        "bls_schedule_through": "2027-12-10",
+        "bls_schedule_types": [
+          "macro_release_cpi",
+          "macro_release_employment_situation"
+        ]
       },
       "fed_board": {
         "horizon": "reported",
-        "event_count": 2,
-        "first_event": "2026-12-15",
-        "confirmed_through": "2026-12-16",
+        "event_count": 0,
+        "first_event": null,
+        "confirmed_through": null,
         "complete_to_window_end": false
       },
       "ism": {
@@ -99,16 +107,16 @@
       },
       "market_sessions": {
         "horizon": "computed",
-        "event_count": 13,
+        "event_count": 14,
         "first_event": "2026-12-24",
-        "confirmed_through": "2027-12-24",
+        "confirmed_through": "2028-01-17",
         "complete_to_window_end": true
       },
       "treasury_auctions": {
         "horizon": "reported",
-        "event_count": 13,
-        "first_event": "2026-12-14",
-        "confirmed_through": "2026-12-23",
+        "event_count": 16,
+        "first_event": "2026-12-21",
+        "confirmed_through": "2026-12-29",
         "complete_to_window_end": false
       },
       "treasury_refunding": {
@@ -120,16 +128,17 @@
       },
       "futures": {
         "horizon": "computed",
-        "event_count": 27,
-        "first_event": "2026-12-14",
+        "event_count": 26,
+        "first_event": "2026-12-18",
         "confirmed_through": "2027-12-17",
         "complete_to_window_end": true
       }
     },
     "warnings": [
-      "macro_releases: upstream has published dates only through 2026-12-31, 378 days short of the window end 2028-01-13. Treat later months as incomplete, not empty.",
-      "fed_board: upstream has published dates only through 2026-12-16, 393 days short of the window end 2028-01-13. Treat later months as incomplete, not empty.",
-      "treasury_auctions: upstream has published dates only through 2026-12-23, 386 days short of the window end 2028-01-13. Treat later months as incomplete, not empty."
+      "macro_releases: upstream has published dates only through 2026-12-31, 383 days short of the window end 2028-01-18. Treat later months as incomplete, not empty.",
+      "fed_board: no events in the window.",
+      "treasury_auctions: upstream has published dates only through 2026-12-29, 385 days short of the window end 2028-01-18. Treat later months as incomplete, not empty.",
+      "macro_releases: cpi, employment situation dates continue through 2027-12-10 from the published BLS schedule (data/bls_schedule.json); other releases stop where FRED does."
     ]
   },
   "market_hours": {
@@ -150,340 +159,6 @@
     }
   },
   "events": [
-    {
-      "id": "futures-official-roll-2026-12",
-      "event_type": "futures_official_roll",
-      "title": "CME Official Roll Date (/ES, /NQ, /MES, /MNQ)",
-      "start_utc": "2026-12-14T00:00:00Z",
-      "end_utc": null,
-      "all_day": true,
-      "date_et": "2026-12-14",
-      "time_et": null,
-      "market_impact": "low",
-      "source": "computed",
-      "source_url": "https://www.cmegroup.com/trading/equity-index/rolldates.html",
-      "note": "CME's stated roll date for equity index products: the Monday prior to the third Friday. Most traders have already rolled by now -- see the liquidity roll the preceding Thursday.",
-      "symbols": [
-        "ES",
-        "NQ",
-        "MES",
-        "MNQ"
-      ],
-      "contract_code": "Z6",
-      "computed": true
-    },
-    {
-      "id": "treasury-auction-912797UD7-2026-12-14",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 13-Week Bill",
-      "start_utc": "2026-12-14T16:30:00Z",
-      "end_utc": "2026-12-14T17:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-14",
-      "time_et": "11:30",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 13-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "13-Week",
-      "cusip": "912797UD7",
-      "announcement_date": "2026-12-10",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-912797XM4-2026-12-14",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 26-Week Bill",
-      "start_utc": "2026-12-14T16:30:00Z",
-      "end_utc": "2026-12-14T17:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-14",
-      "time_et": "11:30",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 26-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "26-Week",
-      "cusip": "912797XM4",
-      "announcement_date": "2026-12-10",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "fred-ppi-2026-12-15",
-      "event_type": "macro_release_ppi",
-      "title": "Producer Price Index (PPI)",
-      "start_utc": "2026-12-15T13:30:00Z",
-      "end_utc": "2026-12-15T14:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-15",
-      "time_et": "08:30",
-      "market_impact": "medium",
-      "source": "FRED",
-      "source_url": "https://fred.stlouisfed.org/releases/46",
-      "note": "Wholesale/producer inflation from the BLS. Watched as a lead-in to CPI and for the PPI components that feed the PCE calculation.",
-      "fred_release_id": 46,
-      "primary_source_url": "https://www.bls.gov/schedule/news_release/ppi.htm",
-      "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-      "typical_move": {
-        "ratio": 1.1,
-        "notable": false,
-        "move_notable": false,
-        "vol_notable": false,
-        "summary": "Historically moves about as much as a normal day.",
-        "window": "recent",
-        "sample_start": "2023-12-02",
-        "vol_window": "full",
-        "spx": {
-          "median_abs_pct": 0.547,
-          "ratio": 1.1,
-          "n": 36
-        },
-        "ndx": {
-          "median_abs_pct": 0.789,
-          "ratio": 1.11,
-          "n": 36
-        },
-        "vol_crush": {
-          "median_pct": -0.227,
-          "excess_pct": 0.44,
-          "n": 126
-        }
-      }
-    },
-    {
-      "id": "fed-testimony-bowman-2026-12-15-1000",
-      "event_type": "fomc_testimony",
-      "title": "Vice Chair for Supervision Bowman testifies: Hearing on Oversight of Prudential Regulators",
-      "start_utc": "2026-12-15T15:00:00Z",
-      "end_utc": "2026-12-15T15:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-15",
-      "time_et": "10:00",
-      "market_impact": "medium",
-      "source": "federalreserve.gov",
-      "source_url": "https://www.federalreserve.gov/newsevents/calendar.htm",
-      "note": "Testimony - Vice Chair for Supervision Michelle W. Bowman. Before the U.S. Senate Committee on Banking, Housing, and Urban Affairs. Congressional testimony from a Board member; questions often stray onto rates and the outlook.",
-      "official_role": "Vice Chair for Supervision",
-      "official_name": "Bowman"
-    },
-    {
-      "id": "treasury-auction-912797VU8-2026-12-15",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 6-Week Bill",
-      "start_utc": "2026-12-15T16:30:00Z",
-      "end_utc": "2026-12-15T17:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-15",
-      "time_et": "11:30",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 6-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "6-Week",
-      "cusip": "912797VU8",
-      "announcement_date": "2026-12-10",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "fred-retail-sales-2026-12-16",
-      "event_type": "macro_release_retail_sales",
-      "title": "Retail Sales (Advance)",
-      "start_utc": "2026-12-16T13:30:00Z",
-      "end_utc": "2026-12-16T14:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-16",
-      "time_et": "08:30",
-      "market_impact": "high",
-      "source": "FRED",
-      "source_url": "https://fred.stlouisfed.org/releases/9",
-      "note": "Census Bureau advance estimate of monthly retail and food service sales. Consumer spending is roughly two-thirds of GDP, so the control-group figure moves growth expectations and index futures.",
-      "fred_release_id": 9,
-      "primary_source_url": "https://www.census.gov/retail/index.html",
-      "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-      "typical_move": {
-        "ratio": 1.13,
-        "notable": false,
-        "move_notable": false,
-        "vol_notable": false,
-        "summary": "Historically moves about as much as a normal day.",
-        "window": "recent",
-        "sample_start": "2023-12-02",
-        "vol_window": "full",
-        "spx": {
-          "median_abs_pct": 0.562,
-          "ratio": 1.13,
-          "n": 39
-        },
-        "ndx": {
-          "median_abs_pct": 0.561,
-          "ratio": 0.79,
-          "n": 39
-        },
-        "vol_crush": {
-          "median_pct": -0.084,
-          "excess_pct": 0.583,
-          "n": 126
-        }
-      }
-    },
-    {
-      "id": "fed-industrial-production-2026-12-16",
-      "event_type": "macro_release_industrial_production",
-      "title": "Industrial Production & Capacity Utilization",
-      "start_utc": "2026-12-16T14:15:00Z",
-      "end_utc": "2026-12-16T14:45:00Z",
-      "all_day": false,
-      "date_et": "2026-12-16",
-      "time_et": "09:15",
-      "market_impact": "medium",
-      "source": "federalreserve.gov",
-      "source_url": "https://www.federalreserve.gov/releases/g17/current/default.htm",
-      "note": "Monthly output of factories, mines and utilities, and how much spare capacity they have (G.17). A read on the goods economy and on inflation pressure."
-    },
-    {
-      "id": "treasury-auction-912797XS1-2026-12-16",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 17-Week Bill",
-      "start_utc": "2026-12-16T18:00:00Z",
-      "end_utc": "2026-12-16T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-16",
-      "time_et": "13:00",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 17-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "17-Week",
-      "cusip": "912797XS1",
-      "announcement_date": "2026-12-15",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "fred-housing-starts-2026-12-17",
-      "event_type": "macro_release_housing_starts",
-      "title": "Housing Starts & Building Permits",
-      "start_utc": "2026-12-17T13:30:00Z",
-      "end_utc": "2026-12-17T14:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-17",
-      "time_et": "08:30",
-      "market_impact": "medium",
-      "source": "FRED",
-      "source_url": "https://fred.stlouisfed.org/releases/27",
-      "note": "Census report on new homes started and permits issued. The most rate-sensitive corner of the economy, so a read on how policy is biting.",
-      "fred_release_id": 27,
-      "primary_source_url": "https://www.census.gov/construction/nrc/index.html",
-      "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-      "typical_move": {
-        "ratio": 0.8,
-        "notable": true,
-        "move_notable": true,
-        "vol_notable": false,
-        "summary": "Historically moves less than a normal day (0.8x).",
-        "window": "recent",
-        "sample_start": "2023-12-02",
-        "vol_window": "full",
-        "spx": {
-          "median_abs_pct": 0.397,
-          "ratio": 0.8,
-          "n": 65
-        },
-        "ndx": {
-          "median_abs_pct": 0.584,
-          "ratio": 0.82,
-          "n": 65
-        },
-        "vol_crush": {
-          "median_pct": -0.687,
-          "excess_pct": -0.02,
-          "n": 228
-        }
-      }
-    },
-    {
-      "id": "fred-jobless-claims-2026-12-17",
-      "event_type": "macro_release_jobless_claims",
-      "title": "Initial Jobless Claims",
-      "start_utc": "2026-12-17T13:30:00Z",
-      "end_utc": "2026-12-17T14:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-17",
-      "time_et": "08:30",
-      "market_impact": "medium",
-      "source": "FRED",
-      "source_url": "https://fred.stlouisfed.org/releases/180",
-      "note": "Weekly initial and continuing unemployment claims, released every Thursday at 8:30am ET. The highest-frequency read on the labour market; the four-week average is what traders watch for a trend.",
-      "fred_release_id": 180,
-      "primary_source_url": "https://www.dol.gov/ui/data.pdf",
-      "attribution": "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
-      "typical_move": {
-        "ratio": 1.03,
-        "notable": false,
-        "move_notable": false,
-        "vol_notable": false,
-        "summary": "Historically moves about as much as a normal day.",
-        "window": "recent",
-        "sample_start": "2023-12-02",
-        "vol_window": "full",
-        "spx": {
-          "median_abs_pct": 0.51,
-          "ratio": 1.03,
-          "n": 149
-        },
-        "ndx": {
-          "median_abs_pct": 0.69,
-          "ratio": 0.97,
-          "n": 149
-        },
-        "vol_crush": {
-          "median_pct": -0.673,
-          "excess_pct": -0.006,
-          "n": 519
-        }
-      }
-    },
-    {
-      "id": "treasury-auction-912797WQ6-2026-12-17",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 4-Week Bill",
-      "start_utc": "2026-12-17T18:00:00Z",
-      "end_utc": "2026-12-17T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-17",
-      "time_et": "13:00",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 4-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "4-Week",
-      "cusip": "912797WQ6",
-      "announcement_date": "2026-12-15",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-912797WZ6-2026-12-17",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 8-Week Bill",
-      "start_utc": "2026-12-17T18:00:00Z",
-      "end_utc": "2026-12-17T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-17",
-      "time_et": "13:00",
-      "market_impact": "low",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 8-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Bill",
-      "security_term": "8-Week",
-      "cusip": "912797WZ6",
-      "announcement_date": "2026-12-15",
-      "part_of_quarterly_refunding": false
-    },
     {
       "id": "futures-expiration-2026-12",
       "event_type": "futures_expiration",
@@ -527,15 +202,15 @@
       "id": "treasury-auction-912797WL7-2026-12-21",
       "event_type": "treasury_auction",
       "title": "Treasury Auction: 13-Week Bill",
-      "start_utc": "2026-12-21T18:00:00Z",
-      "end_utc": "2026-12-21T18:30:00Z",
+      "start_utc": "2026-12-21T16:30:00Z",
+      "end_utc": "2026-12-21T17:00:00Z",
       "all_day": false,
       "date_et": "2026-12-21",
-      "time_et": "13:00",
+      "time_et": "11:30",
       "market_impact": "low",
       "source": "TreasuryDirect",
       "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 13-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "note": "Competitive bidding for the 13-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
       "security_type": "Bill",
       "security_term": "13-Week",
       "cusip": "912797WL7",
@@ -546,15 +221,15 @@
       "id": "treasury-auction-912797XN2-2026-12-21",
       "event_type": "treasury_auction",
       "title": "Treasury Auction: 26-Week Bill",
-      "start_utc": "2026-12-21T18:00:00Z",
-      "end_utc": "2026-12-21T18:30:00Z",
+      "start_utc": "2026-12-21T16:30:00Z",
+      "end_utc": "2026-12-21T17:00:00Z",
       "all_day": false,
       "date_et": "2026-12-21",
-      "time_et": "13:00",
+      "time_et": "11:30",
       "market_impact": "low",
       "source": "TreasuryDirect",
       "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 26-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "note": "Competitive bidding for the 26-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
       "security_type": "Bill",
       "security_term": "26-Week",
       "cusip": "912797XN2",
@@ -565,15 +240,15 @@
       "id": "treasury-auction-912797VV6-2026-12-22",
       "event_type": "treasury_auction",
       "title": "Treasury Auction: 6-Week Bill",
-      "start_utc": "2026-12-22T18:00:00Z",
-      "end_utc": "2026-12-22T18:30:00Z",
+      "start_utc": "2026-12-22T16:30:00Z",
+      "end_utc": "2026-12-22T17:00:00Z",
       "all_day": false,
       "date_et": "2026-12-22",
-      "time_et": "13:00",
+      "time_et": "11:30",
       "market_impact": "low",
       "source": "TreasuryDirect",
       "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 6-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "note": "Competitive bidding for the 6-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
       "security_type": "Bill",
       "security_term": "6-Week",
       "cusip": "912797VV6",
@@ -584,15 +259,15 @@
       "id": "treasury-auction-912797XL6-2026-12-22",
       "event_type": "treasury_auction",
       "title": "Treasury Auction: 52-Week Bill",
-      "start_utc": "2026-12-22T18:00:00Z",
-      "end_utc": "2026-12-22T18:30:00Z",
+      "start_utc": "2026-12-22T16:30:00Z",
+      "end_utc": "2026-12-22T17:00:00Z",
       "all_day": false,
       "date_et": "2026-12-22",
-      "time_et": "13:00",
+      "time_et": "11:30",
       "market_impact": "low",
       "source": "TreasuryDirect",
       "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 52-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "note": "Competitive bidding for the 52-Week Bill closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
       "security_type": "Bill",
       "security_term": "52-Week",
       "cusip": "912797XL6",
@@ -792,6 +467,44 @@
       }
     },
     {
+      "id": "treasury-auction-91282CRS2-2026-12-23",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 1-Year 10-Month Note",
+      "start_utc": "2026-12-23T16:30:00Z",
+      "end_utc": "2026-12-23T17:00:00Z",
+      "all_day": false,
+      "date_et": "2026-12-23",
+      "time_et": "11:30",
+      "market_impact": "medium",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 1-Year 10-Month Note closes at 11:30 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Note",
+      "security_term": "1-Year 10-Month",
+      "cusip": "91282CRS2",
+      "announcement_date": "2026-12-17",
+      "part_of_quarterly_refunding": false
+    },
+    {
+      "id": "treasury-auction-912797XT9-2026-12-23",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 17-Week Bill",
+      "start_utc": "2026-12-23T18:00:00Z",
+      "end_utc": "2026-12-23T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-23",
+      "time_et": "13:00",
+      "market_impact": "low",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 17-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Bill",
+      "security_term": "17-Week",
+      "cusip": "912797XT9",
+      "announcement_date": "2026-12-22",
+      "part_of_quarterly_refunding": false
+    },
+    {
       "id": "treasury-auction-91282CRR4-2026-12-23",
       "event_type": "treasury_auction",
       "title": "Treasury Auction: 4-Year 10-Month Note",
@@ -807,25 +520,6 @@
       "security_type": "Note",
       "security_term": "4-Year 10-Month",
       "cusip": "91282CRR4",
-      "announcement_date": "2026-12-17",
-      "part_of_quarterly_refunding": false
-    },
-    {
-      "id": "treasury-auction-91282CRS2-2026-12-23",
-      "event_type": "treasury_auction",
-      "title": "Treasury Auction: 1-Year 10-Month Note",
-      "start_utc": "2026-12-23T18:00:00Z",
-      "end_utc": "2026-12-23T18:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-23",
-      "time_et": "13:00",
-      "market_impact": "medium",
-      "source": "TreasuryDirect",
-      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
-      "note": "Competitive bidding for the 1-Year 10-Month Note closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
-      "security_type": "Note",
-      "security_term": "1-Year 10-Month",
-      "cusip": "91282CRS2",
       "announcement_date": "2026-12-17",
       "part_of_quarterly_refunding": false
     },
@@ -888,6 +582,44 @@
       "computed": true
     },
     {
+      "id": "treasury-auction-912797WR4-2026-12-24",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 4-Week Bill",
+      "start_utc": "2026-12-24T18:00:00Z",
+      "end_utc": "2026-12-24T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-24",
+      "time_et": "13:00",
+      "market_impact": "low",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 4-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Bill",
+      "security_term": "4-Week",
+      "cusip": "912797WR4",
+      "announcement_date": "2026-12-22",
+      "part_of_quarterly_refunding": false
+    },
+    {
+      "id": "treasury-auction-912797XA0-2026-12-24",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 8-Week Bill",
+      "start_utc": "2026-12-24T18:00:00Z",
+      "end_utc": "2026-12-24T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-24",
+      "time_et": "13:00",
+      "market_impact": "low",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 8-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Bill",
+      "security_term": "8-Week",
+      "cusip": "912797XA0",
+      "announcement_date": "2026-12-22",
+      "part_of_quarterly_refunding": false
+    },
+    {
       "id": "market-holiday-2026-12-25",
       "event_type": "market_holiday",
       "title": "Market Closed — Christmas Day",
@@ -902,6 +634,120 @@
       "note": "US equity markets are closed for Christmas Day. CME equity index futures are also closed or on a holiday schedule -- check CME's calendar for the exact session.",
       "holiday_name": "Christmas Day",
       "computed": true
+    },
+    {
+      "id": "treasury-auction-912797WM5-2026-12-28",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 13-Week Bill",
+      "start_utc": "2026-12-28T18:00:00Z",
+      "end_utc": "2026-12-28T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-28",
+      "time_et": "13:00",
+      "market_impact": "low",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 13-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Bill",
+      "security_term": "13-Week",
+      "cusip": "912797WM5",
+      "announcement_date": "2026-12-24",
+      "part_of_quarterly_refunding": false
+    },
+    {
+      "id": "treasury-auction-912797XP7-2026-12-28",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 26-Week Bill",
+      "start_utc": "2026-12-28T18:00:00Z",
+      "end_utc": "2026-12-28T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-28",
+      "time_et": "13:00",
+      "market_impact": "low",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 26-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Bill",
+      "security_term": "26-Week",
+      "cusip": "912797XP7",
+      "announcement_date": "2026-12-24",
+      "part_of_quarterly_refunding": false
+    },
+    {
+      "id": "treasury-auction-91282CSC6-2026-12-28",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 2-Year Note",
+      "start_utc": "2026-12-28T18:00:00Z",
+      "end_utc": "2026-12-28T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-28",
+      "time_et": "13:00",
+      "market_impact": "medium",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 2-Year Note closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Note",
+      "security_term": "2-Year",
+      "cusip": "91282CSC6",
+      "announcement_date": "2026-12-24",
+      "part_of_quarterly_refunding": false
+    },
+    {
+      "id": "treasury-auction-91282CSD4-2026-12-28",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 5-Year Note",
+      "start_utc": "2026-12-28T18:00:00Z",
+      "end_utc": "2026-12-28T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-28",
+      "time_et": "13:00",
+      "market_impact": "medium",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 5-Year Note closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Note",
+      "security_term": "5-Year",
+      "cusip": "91282CSD4",
+      "announcement_date": "2026-12-24",
+      "part_of_quarterly_refunding": false
+    },
+    {
+      "id": "treasury-auction-912797WB9-2026-12-29",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 6-Week Bill",
+      "start_utc": "2026-12-29T18:00:00Z",
+      "end_utc": "2026-12-29T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-29",
+      "time_et": "13:00",
+      "market_impact": "low",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 6-Week Bill closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Bill",
+      "security_term": "6-Week",
+      "cusip": "912797WB9",
+      "announcement_date": "2026-12-24",
+      "part_of_quarterly_refunding": false
+    },
+    {
+      "id": "treasury-auction-91282CSE2-2026-12-29",
+      "event_type": "treasury_auction",
+      "title": "Treasury Auction: 7-Year Note",
+      "start_utc": "2026-12-29T18:00:00Z",
+      "end_utc": "2026-12-29T18:30:00Z",
+      "all_day": false,
+      "date_et": "2026-12-29",
+      "time_et": "13:00",
+      "market_impact": "medium",
+      "source": "TreasuryDirect",
+      "source_url": "https://www.treasurydirect.gov/auctions/announcements-data-results/",
+      "note": "Competitive bidding for the 7-Year Note closes at 13:00 ET. A weak auction (low bid-to-cover, high tail) pushes yields up and typically pressures index futures.",
+      "security_type": "Note",
+      "security_term": "7-Year",
+      "cusip": "91282CSE2",
+      "announcement_date": "2026-12-24",
+      "part_of_quarterly_refunding": false
     },
     {
       "id": "fomc-minutes-2026-12-09",
@@ -1009,6 +855,88 @@
       "note": "Purchasing managers' index for services, normally released on the third business day of the month at 10:00am ET. Services are the bulk of the US economy, so this often outweighs the manufacturing print. Date is estimated -- confirm against ism.ws before trading it.",
       "computed": true,
       "approximate": true
+    },
+    {
+      "id": "fred-employment-situation-2027-01-08",
+      "event_type": "macro_release_employment_situation",
+      "title": "Employment Situation (Nonfarm Payrolls)",
+      "start_utc": "2027-01-08T13:30:00Z",
+      "end_utc": "2027-01-08T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-01-08",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "note": "Monthly jobs report from the BLS: nonfarm payrolls, unemployment rate and average hourly earnings. Typically the highest-volatility scheduled release of the month for index futures. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2026-12",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.48,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.734,
+          "ratio": 1.48,
+          "n": 35
+        },
+        "ndx": {
+          "median_abs_pct": 1.221,
+          "ratio": 1.72,
+          "n": 35
+        },
+        "vol_crush": {
+          "median_pct": -2.982,
+          "excess_pct": -2.315,
+          "n": 118
+        }
+      }
+    },
+    {
+      "id": "fred-cpi-2027-01-13",
+      "event_type": "macro_release_cpi",
+      "title": "Consumer Price Index (CPI)",
+      "start_utc": "2027-01-13T13:30:00Z",
+      "end_utc": "2027-01-13T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-01-13",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "note": "Headline and core consumer inflation from the BLS. The core month-over-month print drives the immediate rates and equity reaction. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2026-12",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.31,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.65,
+          "ratio": 1.31,
+          "n": 36
+        },
+        "ndx": {
+          "median_abs_pct": 0.959,
+          "ratio": 1.35,
+          "n": 36
+        },
+        "vol_crush": {
+          "median_pct": -1.805,
+          "excess_pct": -1.138,
+          "n": 124
+        }
+      }
     },
     {
       "id": "monthly-opex-2027-01",
@@ -1188,6 +1116,88 @@
       "approximate": true
     },
     {
+      "id": "fred-employment-situation-2027-02-05",
+      "event_type": "macro_release_employment_situation",
+      "title": "Employment Situation (Nonfarm Payrolls)",
+      "start_utc": "2027-02-05T13:30:00Z",
+      "end_utc": "2027-02-05T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-02-05",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "note": "Monthly jobs report from the BLS: nonfarm payrolls, unemployment rate and average hourly earnings. Typically the highest-volatility scheduled release of the month for index futures. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-01",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.48,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.734,
+          "ratio": 1.48,
+          "n": 35
+        },
+        "ndx": {
+          "median_abs_pct": 1.221,
+          "ratio": 1.72,
+          "n": 35
+        },
+        "vol_crush": {
+          "median_pct": -2.982,
+          "excess_pct": -2.315,
+          "n": 118
+        }
+      }
+    },
+    {
+      "id": "fred-cpi-2027-02-11",
+      "event_type": "macro_release_cpi",
+      "title": "Consumer Price Index (CPI)",
+      "start_utc": "2027-02-11T13:30:00Z",
+      "end_utc": "2027-02-11T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-02-11",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "note": "Headline and core consumer inflation from the BLS. The core month-over-month print drives the immediate rates and equity reaction. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-01",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.31,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.65,
+          "ratio": 1.31,
+          "n": 36
+        },
+        "ndx": {
+          "median_abs_pct": 0.959,
+          "ratio": 1.35,
+          "n": 36
+        },
+        "vol_crush": {
+          "median_pct": -1.805,
+          "excess_pct": -1.138,
+          "n": 124
+        }
+      }
+    },
+    {
       "id": "market-holiday-2027-02-15",
       "event_type": "market_holiday",
       "title": "Market Closed — Presidents' Day",
@@ -1292,6 +1302,88 @@
       "note": "Purchasing managers' index for services, normally released on the third business day of the month at 10:00am ET. Services are the bulk of the US economy, so this often outweighs the manufacturing print. Date is estimated -- confirm against ism.ws before trading it.",
       "computed": true,
       "approximate": true
+    },
+    {
+      "id": "fred-employment-situation-2027-03-05",
+      "event_type": "macro_release_employment_situation",
+      "title": "Employment Situation (Nonfarm Payrolls)",
+      "start_utc": "2027-03-05T13:30:00Z",
+      "end_utc": "2027-03-05T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-03-05",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "note": "Monthly jobs report from the BLS: nonfarm payrolls, unemployment rate and average hourly earnings. Typically the highest-volatility scheduled release of the month for index futures. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-02",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.48,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.734,
+          "ratio": 1.48,
+          "n": 35
+        },
+        "ndx": {
+          "median_abs_pct": 1.221,
+          "ratio": 1.72,
+          "n": 35
+        },
+        "vol_crush": {
+          "median_pct": -2.982,
+          "excess_pct": -2.315,
+          "n": 118
+        }
+      }
+    },
+    {
+      "id": "fred-cpi-2027-03-10",
+      "event_type": "macro_release_cpi",
+      "title": "Consumer Price Index (CPI)",
+      "start_utc": "2027-03-10T13:30:00Z",
+      "end_utc": "2027-03-10T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-03-10",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "note": "Headline and core consumer inflation from the BLS. The core month-over-month print drives the immediate rates and equity reaction. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-02",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.31,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.65,
+          "ratio": 1.31,
+          "n": 36
+        },
+        "ndx": {
+          "median_abs_pct": 0.959,
+          "ratio": 1.35,
+          "n": 36
+        },
+        "vol_crush": {
+          "median_pct": -1.805,
+          "excess_pct": -1.138,
+          "n": 124
+        }
+      }
     },
     {
       "id": "futures-liquidity-roll-2027-03",
@@ -1497,6 +1589,47 @@
       "approximate": true
     },
     {
+      "id": "fred-employment-situation-2027-04-02",
+      "event_type": "macro_release_employment_situation",
+      "title": "Employment Situation (Nonfarm Payrolls)",
+      "start_utc": "2027-04-02T12:30:00Z",
+      "end_utc": "2027-04-02T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-04-02",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "note": "Monthly jobs report from the BLS: nonfarm payrolls, unemployment rate and average hourly earnings. Typically the highest-volatility scheduled release of the month for index futures. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-03",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.48,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.734,
+          "ratio": 1.48,
+          "n": 35
+        },
+        "ndx": {
+          "median_abs_pct": 1.221,
+          "ratio": 1.72,
+          "n": 35
+        },
+        "vol_crush": {
+          "median_pct": -2.982,
+          "excess_pct": -2.315,
+          "n": 118
+        }
+      }
+    },
+    {
       "id": "ism-services-pmi-2027-04-05",
       "event_type": "ism_services_pmi",
       "title": "ISM Services PMI (estimated)",
@@ -1528,6 +1661,47 @@
       "meeting_end_date": "2027-03-17",
       "confirmed": false,
       "approximate": true
+    },
+    {
+      "id": "fred-cpi-2027-04-13",
+      "event_type": "macro_release_cpi",
+      "title": "Consumer Price Index (CPI)",
+      "start_utc": "2027-04-13T12:30:00Z",
+      "end_utc": "2027-04-13T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-04-13",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "note": "Headline and core consumer inflation from the BLS. The core month-over-month print drives the immediate rates and equity reaction. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-03",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.31,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.65,
+          "ratio": 1.31,
+          "n": 36
+        },
+        "ndx": {
+          "median_abs_pct": 0.959,
+          "ratio": 1.35,
+          "n": 36
+        },
+        "vol_crush": {
+          "median_pct": -1.805,
+          "excess_pct": -1.138,
+          "n": 124
+        }
+      }
     },
     {
       "id": "monthly-opex-2027-04",
@@ -1691,6 +1865,88 @@
       "approximate": true
     },
     {
+      "id": "fred-employment-situation-2027-05-07",
+      "event_type": "macro_release_employment_situation",
+      "title": "Employment Situation (Nonfarm Payrolls)",
+      "start_utc": "2027-05-07T12:30:00Z",
+      "end_utc": "2027-05-07T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-05-07",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "note": "Monthly jobs report from the BLS: nonfarm payrolls, unemployment rate and average hourly earnings. Typically the highest-volatility scheduled release of the month for index futures. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-04",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.48,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.734,
+          "ratio": 1.48,
+          "n": 35
+        },
+        "ndx": {
+          "median_abs_pct": 1.221,
+          "ratio": 1.72,
+          "n": 35
+        },
+        "vol_crush": {
+          "median_pct": -2.982,
+          "excess_pct": -2.315,
+          "n": 118
+        }
+      }
+    },
+    {
+      "id": "fred-cpi-2027-05-12",
+      "event_type": "macro_release_cpi",
+      "title": "Consumer Price Index (CPI)",
+      "start_utc": "2027-05-12T12:30:00Z",
+      "end_utc": "2027-05-12T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-05-12",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "note": "Headline and core consumer inflation from the BLS. The core month-over-month print drives the immediate rates and equity reaction. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-04",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.31,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.65,
+          "ratio": 1.31,
+          "n": 36
+        },
+        "ndx": {
+          "median_abs_pct": 0.959,
+          "ratio": 1.35,
+          "n": 36
+        },
+        "vol_crush": {
+          "median_pct": -1.805,
+          "excess_pct": -1.138,
+          "n": 124
+        }
+      }
+    },
+    {
       "id": "fomc-minutes-2027-04-28",
       "event_type": "fomc_minutes",
       "title": "FOMC Minutes (Apr 28 meeting)",
@@ -1795,6 +2051,47 @@
       "note": "Purchasing managers' index for services, normally released on the third business day of the month at 10:00am ET. Services are the bulk of the US economy, so this often outweighs the manufacturing print. Date is estimated -- confirm against ism.ws before trading it.",
       "computed": true,
       "approximate": true
+    },
+    {
+      "id": "fred-employment-situation-2027-06-04",
+      "event_type": "macro_release_employment_situation",
+      "title": "Employment Situation (Nonfarm Payrolls)",
+      "start_utc": "2027-06-04T12:30:00Z",
+      "end_utc": "2027-06-04T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-06-04",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "note": "Monthly jobs report from the BLS: nonfarm payrolls, unemployment rate and average hourly earnings. Typically the highest-volatility scheduled release of the month for index futures. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-05",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.48,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.734,
+          "ratio": 1.48,
+          "n": 35
+        },
+        "ndx": {
+          "median_abs_pct": 1.221,
+          "ratio": 1.72,
+          "n": 35
+        },
+        "vol_crush": {
+          "median_pct": -2.982,
+          "excess_pct": -2.315,
+          "n": 118
+        }
+      }
     },
     {
       "id": "fomc-meeting-day1-2027-06-08",
@@ -1907,6 +2204,47 @@
       "computed": true
     },
     {
+      "id": "fred-cpi-2027-06-10",
+      "event_type": "macro_release_cpi",
+      "title": "Consumer Price Index (CPI)",
+      "start_utc": "2027-06-10T12:30:00Z",
+      "end_utc": "2027-06-10T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-06-10",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "note": "Headline and core consumer inflation from the BLS. The core month-over-month print drives the immediate rates and equity reaction. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-05",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.31,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.65,
+          "ratio": 1.31,
+          "n": 36
+        },
+        "ndx": {
+          "median_abs_pct": 0.959,
+          "ratio": 1.35,
+          "n": 36
+        },
+        "vol_crush": {
+          "median_pct": -1.805,
+          "excess_pct": -1.138,
+          "n": 124
+        }
+      }
+    },
+    {
       "id": "futures-official-roll-2027-06",
       "event_type": "futures_official_roll",
       "title": "CME Official Roll Date (/ES, /NQ, /MES, /MNQ)",
@@ -2017,6 +2355,47 @@
       "approximate": true
     },
     {
+      "id": "fred-employment-situation-2027-07-02",
+      "event_type": "macro_release_employment_situation",
+      "title": "Employment Situation (Nonfarm Payrolls)",
+      "start_utc": "2027-07-02T12:30:00Z",
+      "end_utc": "2027-07-02T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-07-02",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "note": "Monthly jobs report from the BLS: nonfarm payrolls, unemployment rate and average hourly earnings. Typically the highest-volatility scheduled release of the month for index futures. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-06",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.48,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.734,
+          "ratio": 1.48,
+          "n": 35
+        },
+        "ndx": {
+          "median_abs_pct": 1.221,
+          "ratio": 1.72,
+          "n": 35
+        },
+        "vol_crush": {
+          "median_pct": -2.982,
+          "excess_pct": -2.315,
+          "n": 118
+        }
+      }
+    },
+    {
       "id": "market-holiday-2027-07-05",
       "event_type": "market_holiday",
       "title": "Market Closed — Independence Day",
@@ -2047,6 +2426,47 @@
       "note": "Purchasing managers' index for services, normally released on the third business day of the month at 10:00am ET. Services are the bulk of the US economy, so this often outweighs the manufacturing print. Date is estimated -- confirm against ism.ws before trading it.",
       "computed": true,
       "approximate": true
+    },
+    {
+      "id": "fred-cpi-2027-07-14",
+      "event_type": "macro_release_cpi",
+      "title": "Consumer Price Index (CPI)",
+      "start_utc": "2027-07-14T12:30:00Z",
+      "end_utc": "2027-07-14T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-07-14",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "note": "Headline and core consumer inflation from the BLS. The core month-over-month print drives the immediate rates and equity reaction. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-06",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.31,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.65,
+          "ratio": 1.31,
+          "n": 36
+        },
+        "ndx": {
+          "median_abs_pct": 0.959,
+          "ratio": 1.35,
+          "n": 36
+        },
+        "vol_crush": {
+          "median_pct": -1.805,
+          "excess_pct": -1.138,
+          "n": 124
+        }
+      }
     },
     {
       "id": "monthly-opex-2027-07",
@@ -2210,6 +2630,88 @@
       "approximate": true
     },
     {
+      "id": "fred-employment-situation-2027-08-06",
+      "event_type": "macro_release_employment_situation",
+      "title": "Employment Situation (Nonfarm Payrolls)",
+      "start_utc": "2027-08-06T12:30:00Z",
+      "end_utc": "2027-08-06T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-08-06",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "note": "Monthly jobs report from the BLS: nonfarm payrolls, unemployment rate and average hourly earnings. Typically the highest-volatility scheduled release of the month for index futures. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-07",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.48,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.734,
+          "ratio": 1.48,
+          "n": 35
+        },
+        "ndx": {
+          "median_abs_pct": 1.221,
+          "ratio": 1.72,
+          "n": 35
+        },
+        "vol_crush": {
+          "median_pct": -2.982,
+          "excess_pct": -2.315,
+          "n": 118
+        }
+      }
+    },
+    {
+      "id": "fred-cpi-2027-08-11",
+      "event_type": "macro_release_cpi",
+      "title": "Consumer Price Index (CPI)",
+      "start_utc": "2027-08-11T12:30:00Z",
+      "end_utc": "2027-08-11T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-08-11",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "note": "Headline and core consumer inflation from the BLS. The core month-over-month print drives the immediate rates and equity reaction. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-07",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.31,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.65,
+          "ratio": 1.31,
+          "n": 36
+        },
+        "ndx": {
+          "median_abs_pct": 0.959,
+          "ratio": 1.35,
+          "n": 36
+        },
+        "vol_crush": {
+          "median_pct": -1.805,
+          "excess_pct": -1.138,
+          "n": 124
+        }
+      }
+    },
+    {
       "id": "fomc-minutes-2027-07-28",
       "event_type": "fomc_minutes",
       "title": "FOMC Minutes (Jul 28 meeting)",
@@ -2282,6 +2784,47 @@
       "note": "Purchasing managers' index for manufacturing, normally released on the first business day of the month at 10:00am ET. A sub-50 print reads as contraction. Date is estimated from ISM's usual pattern -- confirm against ism.ws before trading it.",
       "computed": true,
       "approximate": true
+    },
+    {
+      "id": "fred-employment-situation-2027-09-03",
+      "event_type": "macro_release_employment_situation",
+      "title": "Employment Situation (Nonfarm Payrolls)",
+      "start_utc": "2027-09-03T12:30:00Z",
+      "end_utc": "2027-09-03T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-09-03",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "note": "Monthly jobs report from the BLS: nonfarm payrolls, unemployment rate and average hourly earnings. Typically the highest-volatility scheduled release of the month for index futures. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-08",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.48,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.734,
+          "ratio": 1.48,
+          "n": 35
+        },
+        "ndx": {
+          "median_abs_pct": 1.221,
+          "ratio": 1.72,
+          "n": 35
+        },
+        "vol_crush": {
+          "median_pct": -2.982,
+          "excess_pct": -2.315,
+          "n": 118
+        }
+      }
     },
     {
       "id": "ism-services-pmi-2027-09-03",
@@ -2374,6 +2917,47 @@
       "note": "First day of the two-day FOMC meeting. No statement is released today; the decision comes tomorrow at 2:00pm ET.",
       "meeting_start_date": "2027-09-14",
       "meeting_end_date": "2027-09-15"
+    },
+    {
+      "id": "fred-cpi-2027-09-14",
+      "event_type": "macro_release_cpi",
+      "title": "Consumer Price Index (CPI)",
+      "start_utc": "2027-09-14T12:30:00Z",
+      "end_utc": "2027-09-14T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-09-14",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "note": "Headline and core consumer inflation from the BLS. The core month-over-month print drives the immediate rates and equity reaction. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-08",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.31,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.65,
+          "ratio": 1.31,
+          "n": 36
+        },
+        "ndx": {
+          "median_abs_pct": 0.959,
+          "ratio": 1.35,
+          "n": 36
+        },
+        "vol_crush": {
+          "median_pct": -1.805,
+          "excess_pct": -1.138,
+          "n": 124
+        }
+      }
     },
     {
       "id": "fomc-sep-2027-09-15",
@@ -2536,6 +3120,88 @@
       "approximate": true
     },
     {
+      "id": "fred-employment-situation-2027-10-08",
+      "event_type": "macro_release_employment_situation",
+      "title": "Employment Situation (Nonfarm Payrolls)",
+      "start_utc": "2027-10-08T12:30:00Z",
+      "end_utc": "2027-10-08T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-10-08",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "note": "Monthly jobs report from the BLS: nonfarm payrolls, unemployment rate and average hourly earnings. Typically the highest-volatility scheduled release of the month for index futures. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-09",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.48,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.734,
+          "ratio": 1.48,
+          "n": 35
+        },
+        "ndx": {
+          "median_abs_pct": 1.221,
+          "ratio": 1.72,
+          "n": 35
+        },
+        "vol_crush": {
+          "median_pct": -2.982,
+          "excess_pct": -2.315,
+          "n": 118
+        }
+      }
+    },
+    {
+      "id": "fred-cpi-2027-10-14",
+      "event_type": "macro_release_cpi",
+      "title": "Consumer Price Index (CPI)",
+      "start_utc": "2027-10-14T12:30:00Z",
+      "end_utc": "2027-10-14T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-10-14",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "note": "Headline and core consumer inflation from the BLS. The core month-over-month print drives the immediate rates and equity reaction. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-09",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.31,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.65,
+          "ratio": 1.31,
+          "n": 36
+        },
+        "ndx": {
+          "median_abs_pct": 0.959,
+          "ratio": 1.35,
+          "n": 36
+        },
+        "vol_crush": {
+          "median_pct": -1.805,
+          "excess_pct": -1.138,
+          "n": 124
+        }
+      }
+    },
+    {
       "id": "monthly-opex-2027-10",
       "event_type": "monthly_opex",
       "title": "Monthly Options Expiration (OPEX)",
@@ -2695,6 +3361,88 @@
       "note": "Purchasing managers' index for services, normally released on the third business day of the month at 10:00am ET. Services are the bulk of the US economy, so this often outweighs the manufacturing print. Date is estimated -- confirm against ism.ws before trading it.",
       "computed": true,
       "approximate": true
+    },
+    {
+      "id": "fred-employment-situation-2027-11-05",
+      "event_type": "macro_release_employment_situation",
+      "title": "Employment Situation (Nonfarm Payrolls)",
+      "start_utc": "2027-11-05T12:30:00Z",
+      "end_utc": "2027-11-05T13:00:00Z",
+      "all_day": false,
+      "date_et": "2027-11-05",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "note": "Monthly jobs report from the BLS: nonfarm payrolls, unemployment rate and average hourly earnings. Typically the highest-volatility scheduled release of the month for index futures. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-10",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.48,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.734,
+          "ratio": 1.48,
+          "n": 35
+        },
+        "ndx": {
+          "median_abs_pct": 1.221,
+          "ratio": 1.72,
+          "n": 35
+        },
+        "vol_crush": {
+          "median_pct": -2.982,
+          "excess_pct": -2.315,
+          "n": 118
+        }
+      }
+    },
+    {
+      "id": "fred-cpi-2027-11-10",
+      "event_type": "macro_release_cpi",
+      "title": "Consumer Price Index (CPI)",
+      "start_utc": "2027-11-10T13:30:00Z",
+      "end_utc": "2027-11-10T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-11-10",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "note": "Headline and core consumer inflation from the BLS. The core month-over-month print drives the immediate rates and equity reaction. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-10",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.31,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.65,
+          "ratio": 1.31,
+          "n": 36
+        },
+        "ndx": {
+          "median_abs_pct": 0.959,
+          "ratio": 1.35,
+          "n": 36
+        },
+        "vol_crush": {
+          "median_pct": -1.805,
+          "excess_pct": -1.138,
+          "n": 124
+        }
+      }
     },
     {
       "id": "fomc-meeting-day1-2027-11-16",
@@ -2891,6 +3639,47 @@
       "approximate": true
     },
     {
+      "id": "fred-employment-situation-2027-12-03",
+      "event_type": "macro_release_employment_situation",
+      "title": "Employment Situation (Nonfarm Payrolls)",
+      "start_utc": "2027-12-03T13:30:00Z",
+      "end_utc": "2027-12-03T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-12-03",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/empsit.htm",
+      "note": "Monthly jobs report from the BLS: nonfarm payrolls, unemployment rate and average hourly earnings. Typically the highest-volatility scheduled release of the month for index futures. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-11",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.48,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.5x as much as a normal day. Implied volatility usually drops into it (-3.0% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.734,
+          "ratio": 1.48,
+          "n": 35
+        },
+        "ndx": {
+          "median_abs_pct": 1.221,
+          "ratio": 1.72,
+          "n": 35
+        },
+        "vol_crush": {
+          "median_pct": -2.982,
+          "excess_pct": -2.315,
+          "n": 118
+        }
+      }
+    },
+    {
       "id": "ism-services-pmi-2027-12-03",
       "event_type": "ism_services_pmi",
       "title": "ISM Services PMI (estimated)",
@@ -2944,6 +3733,47 @@
       ],
       "contract_code": "Z7",
       "computed": true
+    },
+    {
+      "id": "fred-cpi-2027-12-10",
+      "event_type": "macro_release_cpi",
+      "title": "Consumer Price Index (CPI)",
+      "start_utc": "2027-12-10T13:30:00Z",
+      "end_utc": "2027-12-10T14:00:00Z",
+      "all_day": false,
+      "date_et": "2027-12-10",
+      "time_et": "08:30",
+      "market_impact": "high",
+      "source": "BLS schedule",
+      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "note": "Headline and core consumer inflation from the BLS. The core month-over-month print drives the immediate rates and equity reaction. Date from the published BLS schedule; FRED has not posted it yet.",
+      "reference_month": "2027-11",
+      "schedule_checked": "2026-12-16",
+      "typical_move": {
+        "ratio": 1.31,
+        "notable": true,
+        "move_notable": true,
+        "vol_notable": true,
+        "summary": "Historically moves about 1.3x as much as a normal day. Implied volatility usually drops into it (-1.8% vs -0.7% on an ordinary day), so the market prices real uncertainty here.",
+        "window": "recent",
+        "sample_start": "2023-12-02",
+        "vol_window": "full",
+        "spx": {
+          "median_abs_pct": 0.65,
+          "ratio": 1.31,
+          "n": 36
+        },
+        "ndx": {
+          "median_abs_pct": 0.959,
+          "ratio": 1.35,
+          "n": 36
+        },
+        "vol_crush": {
+          "median_pct": -1.805,
+          "excess_pct": -1.138,
+          "n": 124
+        }
+      }
     },
     {
       "id": "futures-official-roll-2027-12",
@@ -3053,6 +3883,22 @@
       "note": "Purchasing managers' index for services, normally released on the third business day of the month at 10:00am ET. Services are the bulk of the US economy, so this often outweighs the manufacturing print. Date is estimated -- confirm against ism.ws before trading it.",
       "computed": true,
       "approximate": true
+    },
+    {
+      "id": "market-holiday-2028-01-17",
+      "event_type": "market_holiday",
+      "title": "Market Closed — Martin Luther King Jr. Day",
+      "start_utc": "2028-01-17T00:00:00Z",
+      "end_utc": null,
+      "all_day": true,
+      "date_et": "2028-01-17",
+      "time_et": null,
+      "market_impact": "low",
+      "source": "computed",
+      "source_url": "https://www.nyse.com/markets/hours-calendars",
+      "note": "US equity markets are closed for Martin Luther King Jr. Day. CME equity index futures are also closed or on a holiday schedule -- check CME's calendar for the exact session.",
+      "holiday_name": "Martin Luther King Jr. Day",
+      "computed": true
     }
   ],
   "typical_moves": {
