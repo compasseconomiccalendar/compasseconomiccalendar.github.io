@@ -302,6 +302,11 @@ BEA_SCHEDULE_URL = "https://www.bea.gov/news/schedule"
 # which is what carries GDP and PCE past FRED's horizon.
 BEA_NEXT_YEAR_URL = "https://www.bea.gov/news/schedule/next-year"
 BEA_SCHEDULE_SOURCE = "BEA schedule"
+# Census posts the advance retail sales dates for the rest of this year and all
+# of next (checked 2026-12-18: through the December 2027 release). robots.txt
+# allows /retail/ with a 3-second crawl delay; one request per build.
+CENSUS_RETAIL_SCHEDULE_URL = "https://www.census.gov/retail/release_schedule.html"
+CENSUS_SCHEDULE_SOURCE = "Census schedule"
 
 # (needle in the BEA release title, variant tag, market impact)
 GDP_VARIANTS = (
@@ -1333,6 +1338,93 @@ def build_bea_schedule_events(
     return events
 
 
+# --------------------------------------------------------------------------
+# Census retail sales schedule
+# --------------------------------------------------------------------------
+
+def parse_census_retail_schedule(html: str) -> List[Dict[str, Any]]:
+    """Advance Monthly Retail Trade Report rows from census.gov/retail/release_schedule.html.
+
+    The page has one table per report under an <h2> naming it; only the advance
+    report is the market-moving retail sales release. Returns
+    [{"date": date, "reference_month": "YYYY-MM"}]. Rows such as "To be
+    announced at a later date" are skipped.
+    """
+    soup = BeautifulSoup(html, "html.parser")
+    heading = next(
+        (h for h in soup.find_all(["h2", "h3"])
+         if "advance monthly retail trade report" in h.get_text(" ", strip=True).lower()),
+        None,
+    )
+    table = heading.find_next("table") if heading else None
+    if table is None:
+        raise RuntimeError("Census retail schedule: advance report table not found")
+
+    rows: List[Dict[str, Any]] = []
+    for tr in table.find_all("tr"):
+        cells = [td.get_text(" ", strip=True) for td in tr.find_all(["td", "th"])]
+        if len(cells) < 2:
+            continue
+        released = re.match(r"^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$", cells[1])
+        covered = re.match(r"^([A-Za-z]+)\s+(\d{4})$", cells[0])
+        if not released or not covered:
+            continue  # header row, "To be announced"
+        month, ref_month = released.group(1).lower(), covered.group(1).lower()
+        if month not in MONTHS or ref_month not in MONTHS:
+            continue
+        try:
+            day = date(int(released.group(3)), MONTHS[month], int(released.group(2)))
+        except ValueError:
+            continue
+        rows.append({"date": day,
+                     "reference_month": f"{covered.group(2)}-{MONTHS[ref_month]:02d}"})
+    return rows
+
+
+def build_census_retail_events(
+    window: Tuple[date, date],
+    existing: List[Dict[str, Any]],
+    rows: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    """Retail sales events from the Census schedule for dates FRED has not posted.
+
+    Same hand-off as the BLS and BEA schedules: after FRED's last date, not within
+    ten days of a FRED date, and FRED's own event id.
+    """
+    meta = next(m for m in FRED_RELEASES if m["slug"] == "retail-sales")
+    event_type = "macro_release_retail_sales"
+    fred_days = sorted(
+        parse_date(event["date_et"]) for event in existing
+        if event["event_type"] == event_type and event.get("source") == "FRED"
+    )
+    fred_last = fred_days[-1] if fred_days else None
+    start_bound, end_bound = window
+    events: List[Dict[str, Any]] = []
+
+    for row in sorted(rows, key=lambda r: r["date"]):
+        day = row["date"]
+        if not (start_bound <= day <= end_bound):
+            continue
+        if fred_last and day <= fred_last:
+            continue
+        if any(abs((day - fred_day).days) <= 10 for fred_day in fred_days):
+            continue
+        events.append(make_event(
+            event_id=f"fred-retail-sales-{day.isoformat()}",
+            event_type=event_type,
+            title=meta["title"],
+            day=day,
+            time_et=meta["time_et"],
+            market_impact=meta["market_impact"],
+            source=CENSUS_SCHEDULE_SOURCE,
+            source_url=CENSUS_RETAIL_SCHEDULE_URL,
+            note=f"{meta['note']} Date from the published Census schedule; FRED has not posted it yet.",
+            reference_month=row["reference_month"],
+            confirmed_by="census.gov",
+        ))
+    return events
+
+
 def retime_event(event: Dict[str, Any], time_et: str) -> None:
     """Move an event to a new Eastern wall-clock time, recomputing UTC."""
     day = parse_date(event["date_et"])
@@ -2062,7 +2154,7 @@ MAY_BE_EMPTY = {"fed_board": "fed_board_entries"}
 
 # Sources that extend FRED's releases from a published agency schedule. Coverage
 # keeps confirmed_through on FRED alone and reports these separately.
-SCHEDULE_SOURCES = (BLS_SCHEDULE_SOURCE, BEA_SCHEDULE_SOURCE)
+SCHEDULE_SOURCES = (BLS_SCHEDULE_SOURCE, BEA_SCHEDULE_SOURCE, CENSUS_SCHEDULE_SOURCE)
 
 
 def build_coverage(
@@ -2143,6 +2235,15 @@ def build_coverage(
                 "Treat later months as incomplete, not empty."
             )
 
+    census = sorted(event["date_et"] for event in events if event.get("source") == CENSUS_SCHEDULE_SOURCE)
+    if census and "macro_releases" in summary:
+        summary["macro_releases"]["census_schedule_through"] = census[-1]
+        summary["macro_releases"]["census_schedule_types"] = ["macro_release_retail_sales"]
+        warnings.append(
+            f"macro_releases: retail sales dates continue through {census[-1]} from the "
+            "published Census schedule (census.gov/retail/release_schedule.html)."
+        )
+
     bea = sorted(event["date_et"] for event in events if event.get("source") == BEA_SCHEDULE_SOURCE)
     if bea and "macro_releases" in summary:
         types = sorted({event["event_type"] for event in events if event.get("source") == BEA_SCHEDULE_SOURCE})
@@ -2202,6 +2303,7 @@ def build_document(
             "treasury": "TreasuryDirect auction data is public domain (CC0).",
             "bls": "BLS release schedules are U.S. government works in the public domain.",
             "bea": "BEA release schedules are U.S. government works in the public domain.",
+            "census": "Census Bureau release schedules are U.S. government works in the public domain.",
             "federal_reserve": "FOMC calendar data is a U.S. government work in the public domain.",
         },
         "sources": [
@@ -2211,6 +2313,8 @@ def build_document(
              "url": "https://www.bls.gov/schedule/"},
             {"name": "BEA release schedule (GDP and PCE past FRED's horizon)",
              "url": BEA_SCHEDULE_URL},
+            {"name": "Census retail sales release schedule (past FRED's horizon)",
+             "url": CENSUS_RETAIL_SCHEDULE_URL},
             {"name": "TreasuryDirect", "url": "https://www.treasurydirect.gov/auctions/announcements-data-results/"},
             {"name": "CME equity index roll dates", "url": "https://www.cmegroup.com/trading/equity-index/rolldates.html"},
         ],
@@ -2232,6 +2336,10 @@ def main() -> int:
     parser.add_argument(
         "--skip-bea", action="store_true",
         help="skip the BEA schedule enrichment (GDP estimate differentiation)",
+    )
+    parser.add_argument(
+        "--skip-census", action="store_true",
+        help="skip the Census retail sales schedule (dates past FRED's horizon)",
     )
     parser.add_argument(
         "--skip-ism", action="store_true",
@@ -2325,6 +2433,19 @@ def main() -> int:
                 print(f"  {len(added)} GDP/PCE event(s) from the BEA schedule")
             except Exception as exc:  # noqa: BLE001
                 print(f"  ! BEA schedule events skipped: {exc}", file=sys.stderr)
+
+    # Like BEA, non-fatal: without it retail sales simply stops where FRED does.
+    if not args.skip_census:
+        print("- Census retail sales schedule (past FRED's horizon)")
+        try:
+            response = session.get(CENSUS_RETAIL_SCHEDULE_URL, timeout=HTTP_TIMEOUT)
+            response.raise_for_status()
+            added = build_census_retail_events(
+                window, events, parse_census_retail_schedule(response.text))
+            events.extend(added)
+            print(f"  {len(added)} retail sales event(s) from the Census schedule")
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ! Census retail schedule skipped: {exc}", file=sys.stderr)
 
     if failures and not args.allow_partial:
         print(
