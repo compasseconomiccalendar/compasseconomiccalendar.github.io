@@ -226,6 +226,28 @@ class EmptyFamilyTest(unittest.TestCase):
         self.assertTrue(report.ok, report.failures)
         self.assertIn("treasury_auctions", " | ".join(report.warnings))
 
+    def test_empty_ok_family_only_warns(self) -> None:
+        # The build saw the Fed Board answer with entries, none in the window.
+        document = healthy_feed()
+        document["coverage"]["families"] = {
+            "fomc": {"horizon": "reported", "event_count": 28},
+            "fed_board": {"horizon": "reported", "event_count": 0,
+                          "empty_ok": True, "source_entries": 2627},
+        }
+        report = run_checks(document)
+        self.assertTrue(report.ok, report.failures)
+        self.assertIn("fed_board", " | ".join(report.warnings))
+
+    def test_empty_ok_does_not_hide_other_empty_families(self) -> None:
+        document = self.feed_with_empty_family()
+        document["coverage"]["families"]["fed_board"] = {
+            "horizon": "reported", "event_count": 0, "empty_ok": True, "source_entries": 5}
+        report = run_checks(document)
+        self.assertFalse(report.ok)
+        failures = " | ".join(report.failures)
+        self.assertIn("treasury_auctions", failures)
+        self.assertNotIn("fed_board", failures)
+
     def test_populated_families_pass(self) -> None:
         document = self.feed_with_empty_family()
         document["coverage"]["families"]["treasury_auctions"]["event_count"] = 12
