@@ -336,8 +336,14 @@ def check_events(report: Report, document: Dict[str, Any], now: datetime, args: 
     families = (document.get("coverage") or {}).get("families") or {}
     empty = sorted(
         name for name, info in families.items()
-        if isinstance(info, dict) and not info.get("event_count")
+        if isinstance(info, dict) and not info.get("event_count") and not info.get("empty_ok")
     )
+    # empty_ok: the build saw the source answer with real entries, none in the window
+    # (the Fed Board over the holidays). Still worth seeing, but not a broken source.
+    for name, info in sorted(families.items()):
+        if isinstance(info, dict) and not info.get("event_count") and info.get("empty_ok"):
+            report.warn(False, f"{name} has no events yet; its source answered with "
+                               f"{info.get('source_entries')} entries, none in the window")
     message = (
         "coverage families with no events (their source has probably broken): "
         + ", ".join(empty)
