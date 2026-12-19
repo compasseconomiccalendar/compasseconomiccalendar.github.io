@@ -46,7 +46,7 @@ FEATURES
 • Toolbar countdown badge, keyboard shortcut (Alt+Shift+C), dark and light themes
 
 PRIVACY
-No account, no analytics, no tracking. Compass reads one public schedule file and keeps your settings on your device.
+No account, no analytics, no tracking. Compass reads one public schedule file. Your settings stay in your browser and sync only through your own Chrome account if you have sync turned on.
 
 Schedule data comes from official public sources: the Federal Reserve, BLS, BEA, Census, Treasury and CME. Times are subject to change; verify against the official source (one click from any event) before trading.
 
