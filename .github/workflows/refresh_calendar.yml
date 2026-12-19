@@ -2,16 +2,19 @@ name: Refresh calendar
 
 on:
   schedule:
-    # 13:00 UTC every Sunday = 6:00am MST. GitHub's cron is always UTC and does
-    # not follow DST, so this lands at 7:00am MDT for the summer half of the
-    # year. The feed only needs to be fresh, not punctual.
-    - cron: "0 13 * * 0"
+    # 09:17 UTC every day = 4:17am EST / 5:17am EDT (GitHub's cron is always
+    # UTC). Daily because Treasury auctions and Fed Chair remarks are posted
+    # only days ahead, and so a failed run heals itself the next morning.
+    # Early enough to finish before the 8:30am ET releases even when GitHub
+    # starts it late; off the hour because that is when its queue is longest.
+    - cron: "17 9 * * *"
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - "ingestion/**"
       - "data/overrides.json"
+      - "data/bls_schedule.json"
       - ".github/workflows/refresh_calendar.yml"
 
 permissions:

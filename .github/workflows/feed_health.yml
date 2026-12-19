@@ -10,8 +10,8 @@ name: Feed health
 
 on:
   schedule:
-    # 14:00 UTC daily = an hour after the Sunday refresh window, so Sunday's
-    # run reports on a feed that was just rebuilt.
+    # 14:00 UTC daily, several hours after the 09:17 UTC refresh, so it
+    # reports on that morning's feed even when GitHub starts the refresh late.
     - cron: "0 14 * * *"
   workflow_dispatch:
   push:

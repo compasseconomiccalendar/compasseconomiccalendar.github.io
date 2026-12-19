@@ -167,8 +167,8 @@ Additional FRED ToS requirements:
 - **Quarterly refunding:** First Wednesday of Feb/May/Aug/Nov
 - **TreasuryDirect API:** Available at `treasurydirect.gov/auctions/announcements-data-results/`
 - **⚠️ Outages (2026-12-18):** a refresh hit "Network is unreachable" for a few
-  minutes and published zero auctions; with a weekly refresh that would have
-  lasted until Sunday. Each endpoint is now retried (after 5 s and 20 s;
+  minutes and published zero auctions; the refresh was weekly then, so that
+  would have lasted until Sunday (it has run daily since). Each endpoint is now retried (after 5 s and 20 s;
   connection errors, timeouts and 5xx only). If one still fails, the build keeps
   the auctions in the window from the previous `output/calendar.json`, marked
   `carried_forward: true`, and coverage warns. With no previous file (the PR
@@ -313,7 +313,7 @@ Manifest V3 constraints make a pure client-side extension fragile:
 ```
 ┌─────────────────────────────────────────┐
 │         Python Ingestion Job            │
-│  (GitHub Actions cron, daily/weekly)    │
+│  (GitHub Actions cron, daily)           │
 │                                         │
 │  • FRED release/dates × 9, resolved by  │
 │    name, w/ include_no_data=true        │
