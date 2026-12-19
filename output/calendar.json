@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-18T20:01:30Z",
+  "generated_at_utc": "2026-12-19T23:21:57Z",
   "window": {
-    "start": "2026-12-18",
-    "end": "2028-01-18"
+    "start": "2026-12-19",
+    "end": "2028-01-19"
   },
   "timezone_note": "All timestamps are UTC. Eastern release times were converted via the IANA America/New_York zone, so DST is already accounted for.",
   "disclaimer": "For informational and educational purposes only. Not investment advice. Times are subject to change; verify against official sources before trading.",
@@ -47,10 +47,8 @@
     }
   ],
   "counts": {
-    "total": 255,
+    "total": 253,
     "by_event_type": {
-      "futures_expiration": 5,
-      "quad_witching": 5,
       "treasury_auction": 16,
       "macro_release_gdp": 13,
       "macro_release_housing_starts": 1,
@@ -73,16 +71,18 @@
       "treasury_quarterly_refunding": 4,
       "futures_liquidity_roll": 4,
       "futures_official_roll": 4,
-      "fomc_sep": 4
+      "fomc_sep": 4,
+      "futures_expiration": 4,
+      "quad_witching": 4
     },
     "by_market_impact": {
-      "medium": 105,
-      "high": 109,
-      "low": 41
+      "low": 41,
+      "high": 108,
+      "medium": 104
     }
   },
   "coverage": {
-    "window_end": "2028-01-18",
+    "window_end": "2028-01-19",
     "families": {
       "fomc": {
         "horizon": "reported",
@@ -153,16 +153,16 @@
       },
       "futures": {
         "horizon": "computed",
-        "event_count": 26,
-        "first_event": "2026-12-18",
+        "event_count": 24,
+        "first_event": "2027-01-15",
         "confirmed_through": "2027-12-17",
         "complete_to_window_end": true
       }
     },
     "warnings": [
-      "macro_releases: upstream has published dates only through 2026-12-31, 383 days short of the window end 2028-01-18. Treat later months as incomplete, not empty.",
+      "macro_releases: upstream has published dates only through 2026-12-31, 384 days short of the window end 2028-01-19. Treat later months as incomplete, not empty.",
       "fed_board: no events in the window, but the source answered with 2627 entries, so nothing is scheduled yet rather than broken.",
-      "treasury_auctions: upstream has published dates only through 2026-12-29, 385 days short of the window end 2028-01-18. Treat later months as incomplete, not empty.",
+      "treasury_auctions: upstream has published dates only through 2026-12-29, 386 days short of the window end 2028-01-19. Treat later months as incomplete, not empty.",
       "macro_releases: jobless claims dates continue through 2028-01-13, computed from the weekly Thursday pattern (holiday weeks flagged approximate).",
       "macro_releases: retail sales dates continue through 2027-12-15 from the published Census schedule (census.gov/retail/release_schedule.html).",
       "macro_releases: gdp, pce dates continue through 2027-12-22 from the published BEA schedule (bea.gov/news/schedule).",
@@ -187,45 +187,6 @@
     }
   },
   "events": [
-    {
-      "id": "futures-expiration-2026-12",
-      "event_type": "futures_expiration",
-      "title": "Futures Expiration (/ES, /NQ, /MES, /MNQ) — Z6",
-      "start_utc": "2026-12-18T14:30:00Z",
-      "end_utc": "2026-12-18T15:00:00Z",
-      "all_day": false,
-      "date_et": "2026-12-18",
-      "time_et": "09:30",
-      "market_impact": "medium",
-      "source": "computed",
-      "source_url": "https://www.cmegroup.com/trading/equity-index/rolldates.html",
-      "note": "Front-month contract expires, settling to the Special Opening Quotation at the 9:30am ET cash open.",
-      "symbols": [
-        "ES",
-        "NQ",
-        "MES",
-        "MNQ"
-      ],
-      "contract_code": "Z6",
-      "computed": true,
-      "holiday_adjusted": false
-    },
-    {
-      "id": "quad-witching-2026-12",
-      "event_type": "quad_witching",
-      "title": "Quad Witching",
-      "start_utc": "2026-12-18T21:00:00Z",
-      "end_utc": "2026-12-18T21:30:00Z",
-      "all_day": false,
-      "date_et": "2026-12-18",
-      "time_et": "16:00",
-      "market_impact": "high",
-      "source": "computed",
-      "source_url": "https://www.cmegroup.com/trading/equity-index/rolldates.html",
-      "note": "Index futures, index options, single-stock options and single-stock futures all expire. Expect elevated volume all session and a large closing auction.",
-      "computed": true,
-      "holiday_adjusted": false
-    },
     {
       "id": "treasury-auction-912797WL7-2026-12-21",
       "event_type": "treasury_auction",
