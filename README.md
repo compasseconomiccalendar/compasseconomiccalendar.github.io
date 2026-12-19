@@ -33,7 +33,10 @@ architecture research behind this design.
 | FRED API | Employment Situation, CPI, PPI, GDP, Personal Income & Outlays, Initial Jobless Claims (weekly), Retail Sales (8:30am ET); Factory Orders M3, JOLTS (10:00am ET) |
 | Computed (exchange rules) | NYSE/Nasdaq closures and 1:00pm early closes — federal holidays *minus* Columbus and Veterans Day, *plus* Good Friday, with the NYSE Saturday-New-Year exception |
 | Computed (ISM pattern) | ISM Manufacturing PMI (1st business day) and Services PMI (3rd business day), 10:00am ET — **flagged `approximate`** |
-| bea.gov (enrichment) | Differentiates GDP advance / second / third estimates so only the advance print is rated high impact |
+| bea.gov | Differentiates GDP advance / second / third estimates so only the advance print is rated high impact; GDP and PCE dates past FRED's last one |
+| BLS schedule (`data/bls_schedule.json`, copied by hand each autumn) | CPI, Employment Situation and PPI dates past FRED's last one |
+| census.gov | Retail Sales dates past FRED's last one |
+| Computed (weekly pattern) | Jobless claims dates past FRED's last one — Thursdays, or the Wednesday before a Thursday holiday (**flagged `approximate`**) |
 | TreasuryDirect | Bill/note/bond/TIPS auctions, plus computed quarterly refunding announcements |
 | Computed (CME rules) | Liquidity roll, CME official roll, futures expiration, quad witching, monthly OPEX for /ES, /NQ, /MES, /MNQ |
 
@@ -109,7 +112,9 @@ Useful `build_calendar.py` flags:
 | `--months N` | Forward coverage window (default 13) |
 | `--past-days N` | Retain N days of history (default 0) |
 | `--skip-fred` / `--skip-treasury` / `--skip-fomc` | Skip a source |
-| `--skip-bea` | Skip the BEA GDP-estimate enrichment |
+| `--skip-bea` | Skip the BEA schedule (GDP estimates, GDP/PCE dates past FRED) |
+| `--skip-census` | Skip the Census retail sales schedule |
+| `--skip-claims` | Skip the computed jobless claims dates past FRED |
 | `--skip-ism` | Skip the computed (approximate) ISM dates |
 | `--allow-partial` | Publish even if a source fails (default: fail the build) |
 
@@ -228,7 +233,7 @@ difference out, and the job uses it to correct `market_impact`:
 Enriched events gain `bea_release_title` and `confirmed_by: "bea.gov"`, and
 BEA's stated release time overrides the assumed 8:30am ET if they differ.
 This step is **non-fatal** — if BEA is unreachable the calendar is still
-complete, just with coarser GDP ratings. Disable with `--skip-bea`.
+complete, just with coarser GDP ratings and no GDP/PCE dates past FRED's. Disable with `--skip-bea`.
 
 ---
 
@@ -251,9 +256,9 @@ new. Anything touched is tagged `"manually_overridden": true` in the output.
 
 ## Automation
 
-`.github/workflows/refresh_calendar.yml` runs Sundays at 13:00 UTC (6:00am MST
-/ 7:00am MDT — GitHub cron doesn't follow DST), and also on any push that
-touches `ingestion/`. It runs the tests, rebuilds both artifacts, commits them,
+`.github/workflows/refresh_calendar.yml` runs daily at 09:17 UTC (4:17am EST
+/ 5:17am EDT — GitHub cron doesn't follow DST), and also on any push to `main`
+that touches `ingestion/`, `data/overrides.json` or `data/bls_schedule.json`. It runs the tests, rebuilds both artifacts, commits them,
 and deploys `calendar.json` + `compass_calendar.ics` + a landing page to GitHub
 Pages.
 
@@ -281,7 +286,7 @@ python scripts/check_feed.py
 python scripts/check_feed.py --file output/calendar.json --skip-ics
 ```
 
-It verifies the feed parses, is on schema 1.x, was generated within 9 days (the
+It verifies the feed parses, is on schema 1.x, was generated within 3 days (the
 extension warns users at 10), still has forward coverage with no hole in the
 next two weeks, carries the verbatim FRED attribution, and that every
 `event_type` maps to a filter chip the popup knows — plus that both `.ics` files
@@ -311,23 +316,20 @@ It runs in two places:
   conference once it is scheduled, which means the link is missing on future
   meetings. A presser has followed every meeting since 2019, so one is emitted
   for every meeting and flagged `"confirmed": false` until the Fed lists it.
-- **Macro releases only reach ~5 months out, and no automated source fixes
-  that.** Measured 2026-07-28: FRED returns 5–6 scheduled dates per release,
-  ending 2026-12-23, while FOMC and futures events run to 2027-08. Both
-  alternatives were investigated and neither helps:
-  - **BLS cannot be scraped.** Every path (`/schedule/`, the annual schedule
-    pages, the RSS feed, `download.bls.gov`) returns HTTP 403 with an explicit
-    policy statement that "bot activity that doesn't conform to BLS usage
-    policy is prohibited." `api.bls.gov` is reachable but serves time-series
-    data only — it has no release-schedule endpoint.
-  - **BEA adds no horizon.** Its schedule page is scrapeable and permitted,
-    but its last dated row is 2026-12-23 — the same date FRED already gives.
-    It is used for precision instead (see below), not for coverage.
+- **Some macro releases stop where FRED does.** FRED lists dates only a few
+  months out, often to the end of the year. Past its last date, other
+  schedules fill in:
+  - **GDP and PCE** from BEA's next-year page, **retail sales** from Census, and
+    **jobless claims** from the weekly pattern. These need no upkeep.
+  - **CPI, jobs and PPI** from `data/bls_schedule.json`. BLS blocks automated
+    requests to its schedule pages, so **each autumn, copy the next year's dates
+    into that file** once BLS publishes them. Pushing it to `main` refreshes the
+    feed.
+  - **Factory orders, JOLTS, housing starts and the employment cost index** have
+    no second source and appear as FRED posts them.
 
-  The only real fix is hand-curation once the agencies publish next-year
-  schedules (typically late in the prior year). Drop those dates into
-  `data/overrides.json`; the merge mechanism already exists. Until then the
-  `coverage` block tells consumers exactly where the data stops.
+  FRED stays authoritative for every date it lists, and the `coverage` block
+  tells consumers exactly where each source stops.
 - **FRED release dates are upstream-reported.** FRED notes that release dates
   come from the data sources and don't necessarily reflect when data will be
   available. Cross-check FOMC and Treasury dates against the primary sites.

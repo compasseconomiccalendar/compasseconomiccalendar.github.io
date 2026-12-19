@@ -2,7 +2,7 @@
 """Health-check the published Compass Economic Calendar feed.
 
 The extension is a thin client over one static JSON (docs/RESEARCH.md section
-4.2), so the feed *is* the product: if the weekly refresh silently stops or
+4.2), so the feed *is* the product: if the daily refresh silently stops or
 publishes a malformed file, every install shows an empty or stale calendar and
 nothing in the repo goes red. This script is the missing alarm.
 
@@ -45,10 +45,10 @@ DEFAULT_FEED_BASE = "https://compasseconomiccalendar.github.io"
 # client needs a release before the feed carrying it goes live.
 EXPECTED_SCHEMA_MAJOR = 1
 
-# The refresh runs weekly and extension/src/filters.js `isStale` warns the user
-# at 10 days. Alerting at 9 leaves one missed build of slack and still fires
-# before anyone sees a stale badge.
-DEFAULT_MAX_AGE_DAYS = 9
+# The refresh runs daily. Three days tolerates a couple of failed runs, which
+# the next one repairs, and still alerts a week before the extension's
+# `isStale` (extension/src/filters.js) warns users at 10 days.
+DEFAULT_MAX_AGE_DAYS = 3
 
 REQUIRED_TOP_LEVEL = (
     "schema_version",
@@ -195,7 +195,7 @@ def check_envelope(report: Report, document: Dict[str, Any], max_age_days: int, 
         report.check(
             age <= timedelta(days=max_age_days),
             f"feed is {age.days} days old (generated {document['generated_at_utc']}); "
-            f"the weekly refresh has likely stopped -- users see a stale warning at 10 days",
+            f"the daily refresh has likely stopped -- users see a stale warning at 10 days",
         )
         report.check(
             age >= timedelta(minutes=-10),

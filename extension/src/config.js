@@ -65,7 +65,7 @@ export const NOTIFY_PREFIX = "compass:notify:";
 export const SNOOZE_MINUTES = 60;
 export const STALE_AFTER_DAYS = 10;
 
-// The feed rebuilds weekly; twice a day is plenty and stays well clear of the
+// The feed rebuilds daily; twice a day is plenty and stays well clear of the
 // MV3 alarm floor (30s since Chrome 120).
 export const REFRESH_PERIOD_MINUTES = 12 * 60;
 

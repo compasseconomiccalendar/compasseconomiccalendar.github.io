@@ -75,8 +75,8 @@ USER_AGENT = (
 )
 HTTP_TIMEOUT = 30
 # TreasuryDirect drops connections now and then (2026-12-18: "Network is
-# unreachable" from GitHub's runners for a few minutes). The refresh runs weekly,
-# so one failed request used to leave the feed with no auctions for a week.
+# unreachable" from GitHub's runners for a few minutes). Without a
+# retry, one failed request leaves the feed with no auctions until the next build.
 TREASURY_RETRY_DELAYS = (5, 20)   # seconds before the 2nd and 3rd attempts
 
 FOMC_URL = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
