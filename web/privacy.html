@@ -36,10 +36,12 @@
         <tr>
           <td><code>storage.local</code></td>
           <td>A cached copy of the public calendar feed, its HTTP ETag, the
-              time of the last fetch, and the last fetch error if there was
-              one</td>
+              time of the last fetch, the last fetch error if there was
+              one, and the ids of any events whose alerts you have snoozed,
+              with the time each snooze ends</td>
           <td>So the extension works offline and can skip re-downloading an
-              unchanged feed</td>
+              unchanged feed, and so a snoozed alert comes back when you
+              asked</td>
         </tr>
         <tr>
           <td><code>storage.sync</code></td>
