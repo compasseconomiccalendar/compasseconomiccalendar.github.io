@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-25T16:41:03Z",
+  "generated_at_utc": "2026-12-26T15:45:23Z",
   "window": {
-    "start": "2026-12-25",
-    "end": "2028-01-25"
+    "start": "2026-12-26",
+    "end": "2028-01-26"
   },
   "timezone_note": "All timestamps are UTC. Eastern release times were converted via the IANA America/New_York zone, so DST is already accounted for.",
   "disclaimer": "For informational and educational purposes only. Not investment advice. Times are subject to change; verify against official sources before trading.",
@@ -47,12 +47,12 @@
     }
   ],
   "counts": {
-    "total": 256,
+    "total": 255,
     "by_event_type": {
-      "market_holiday": 12,
       "treasury_auction": 12,
       "fomc_minutes": 9,
       "macro_release_jobless_claims": 56,
+      "market_holiday": 11,
       "ism_manufacturing_pmi": 13,
       "ism_services_pmi": 13,
       "macro_release_employment_situation": 12,
@@ -75,13 +75,13 @@
       "market_early_close": 1
     },
     "by_market_impact": {
-      "low": 38,
+      "low": 37,
       "medium": 112,
       "high": 106
     }
   },
   "coverage": {
-    "window_end": "2028-01-25",
+    "window_end": "2028-01-26",
     "families": {
       "fomc": {
         "horizon": "reported",
@@ -129,8 +129,8 @@
       },
       "market_sessions": {
         "horizon": "computed",
-        "event_count": 13,
-        "first_event": "2026-12-25",
+        "event_count": 12,
+        "first_event": "2027-01-01",
         "confirmed_through": "2028-01-17",
         "complete_to_window_end": true
       },
@@ -157,9 +157,9 @@
       }
     },
     "warnings": [
-      "fomc: upstream has published dates only through 2027-12-08, 48 days short of the window end 2028-01-25. Treat later months as incomplete, not empty.",
-      "macro_releases: upstream has published dates only through 2026-12-31, 390 days short of the window end 2028-01-25. Treat later months as incomplete, not empty.",
-      "treasury_auctions: upstream has published dates only through 2027-01-05, 385 days short of the window end 2028-01-25. Treat later months as incomplete, not empty.",
+      "fomc: upstream has published dates only through 2027-12-08, 49 days short of the window end 2028-01-26. Treat later months as incomplete, not empty.",
+      "macro_releases: upstream has published dates only through 2026-12-31, 391 days short of the window end 2028-01-26. Treat later months as incomplete, not empty.",
+      "treasury_auctions: upstream has published dates only through 2027-01-05, 386 days short of the window end 2028-01-26. Treat later months as incomplete, not empty.",
       "macro_releases: jobless claims dates continue through 2028-01-20, computed from the weekly Thursday pattern (holiday weeks flagged approximate).",
       "macro_releases: retail sales dates continue through 2027-12-15 from the published Census schedule (census.gov/retail/release_schedule.html).",
       "macro_releases: gdp, pce dates continue through 2027-12-22 from the published BEA schedule (bea.gov/news/schedule).",
@@ -184,22 +184,6 @@
     }
   },
   "events": [
-    {
-      "id": "market-holiday-2026-12-25",
-      "event_type": "market_holiday",
-      "title": "Market Closed — Christmas Day",
-      "start_utc": "2026-12-25T00:00:00Z",
-      "end_utc": null,
-      "all_day": true,
-      "date_et": "2026-12-25",
-      "time_et": null,
-      "market_impact": "low",
-      "source": "computed",
-      "source_url": "https://www.nyse.com/markets/hours-calendars",
-      "note": "US equity markets are closed for Christmas Day. CME equity index futures are also closed or on a holiday schedule -- check CME's calendar for the exact session.",
-      "holiday_name": "Christmas Day",
-      "computed": true
-    },
     {
       "id": "treasury-auction-912797XP7-2026-12-28",
       "event_type": "treasury_auction",
